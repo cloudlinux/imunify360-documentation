@@ -1347,9 +1347,13 @@ All results can be saved in a temporary file before handler invocation and then 
       * started / int / unixtime when cleanup started
       * total_files / int / number of files that were sent for cleanup
       * total_cleaned / int / number of files that were successfully cleaned
+      * total_failed / int / number of files that failed to clean: the cleanup did not clean them or refused to. Each one has `cleanup_details` with its `reason` in the `tmp_filename` file. A file that no longer exists, or that needs MyImunify protection to be cleaned, is not counted as failed
+      * failed_by_reason / object / number of failed files by reason, for example `{"write_error": 2}`
       * tmp_filename / string / path to a temporary file with a list of results.
-      * error / string / error message if any occurred during cleanup
-      * status / string / status of scan (“ok”, “failed”)
+      * error / string / error message if the cleanup process itself failed
+      * status / string / status of the cleanup: “ok” if no file failed to clean, “failed” if the cleanup process failed (`error` is set) or any file failed to clean (`total_failed` is above 0)
+
+    Older versions do not send `total_failed` and `failed_by_reason`, and their `status` is “ok” whenever the cleanup process did not fail, even if files failed to clean.
 
     <div class="notranslate">
 
@@ -1359,9 +1363,11 @@ All results can be saved in a temporary file before handler invocation and then 
         "started": 1587365282,
         "total_files": 873535,
         "total_cleaned": 872835,
+        "total_failed": 700,
+        "failed_by_reason": {"write_error": 650, "read_error": 50},
         "tmp_filename": "/var/imunify/tmp/malware_cleanup_finished_slkj2f.json",
         "error": null,
-        "status": "ok"
+        "status": "failed"
     }
     ```
 
