@@ -36,6 +36,7 @@ cPanel + Apache or Nginx (module loaded) only.
 ## Prerequisites
 
 - WebShield version >= 1.45.0 installed and running in an environment where UAM is available (see the note above). The core rule commands and the service toggle have been available since 1.44.2; the per-rule challenge-cookie lifetime and the <span class="notranslate">`uam test`</span> command described below were added in 1.45.0.
+- Domain wildcards and the <span class="notranslate">`wildcard`</span> path condition require WebShield 1.47.0 or later.
 - Root access to the server. The <span class="notranslate">`imunify360-wsctl uam`</span> command described below must be run as `root`. Site owners manage their own rules from the control panel instead.
 
 ## Enabling and disabling UAM
@@ -76,7 +77,7 @@ A rule is created from a small JSON payload. The fields are:
 
 | Field | Required | Description |
 |-|-|-|
-|<span class="notranslate">`domain`</span>|yes|Hostname to put under attack (up to 253 characters). A leading wildcard is accepted: <span class="notranslate">`*.example.com`</span> matches the subdomains of <span class="notranslate">`example.com`</span> but not <span class="notranslate">`example.com`</span> itself, while <span class="notranslate">`.example.com`</span> matches both. Hostnames are compared verbatim, so write the domain in lower case.|
+|<span class="notranslate">`domain`</span>|yes|Hostname to put under attack (up to 253 characters). A leading wildcard is accepted: <span class="notranslate">`*.example.com`</span> matches the subdomains of <span class="notranslate">`example.com`</span> but not <span class="notranslate">`example.com`</span> itself, while <span class="notranslate">`.example.com`</span> matches both. Hostnames are compared verbatim, so write the domain in lower case. See [Domain wildcards](#domain-wildcards) below.|
 |<span class="notranslate">`cookie_ttl`</span>|yes|How long a visitor's clearance cookie stays valid after they solve the challenge, before they are challenged again. A Go-style duration string using the units <span class="notranslate">`s`</span>, <span class="notranslate">`m`</span>, <span class="notranslate">`h`</span> (compound values such as <span class="notranslate">`1h30m`</span> are allowed), between **10 seconds and 3 days**.|
 |<span class="notranslate">`label`</span>|no|Free-text note (up to 128 characters).|
 |<span class="notranslate">`paths`</span>|no|Path-scoping block (see [Path scoping](#path-scoping) below). Omit it to cover the whole domain.|
@@ -94,6 +95,35 @@ imunify360-wsctl uam add '{"domain":"shop.example.com","cookie_ttl":"30m","paths
 ```
 
 </div>
+
+### Domain wildcards
+
+The <span class="notranslate">`domain`</span> of a rule is compared with the host name of the request as it is written. A rule for <span class="notranslate">`example.com`</span> therefore does not cover <span class="notranslate">`www.example.com`</span> or any other subdomain. To cover several host names with a single rule, start the domain with a wildcard:
+
+| <span class="notranslate">`domain`</span> value | <span class="notranslate">`example.com`</span> | Subdomains, such as <span class="notranslate">`www.example.com`</span> |
+|-|-|-|
+|<span class="notranslate">`example.com`</span>|matched|not matched|
+|<span class="notranslate">`*.example.com`</span>|not matched|matched|
+|<span class="notranslate">`.example.com`</span>|matched|matched|
+
+:::tip Note
+If a site answers on both <span class="notranslate">`example.com`</span> and <span class="notranslate">`www.example.com`</span>, use <span class="notranslate">`.example.com`</span>. A rule for <span class="notranslate">`example.com`</span> alone leaves the requests to <span class="notranslate">`www.example.com`</span> unchallenged.
+:::
+
+<div class="notranslate">
+
+```
+# Put example.com and all of its subdomains under attack with a single rule:
+imunify360-wsctl uam add '{"domain":".example.com","cookie_ttl":"1h","label":"Whole site"}'
+
+# Check that both host names are covered (see "Testing which rule matches a URL" below):
+imunify360-wsctl uam test example.com/
+imunify360-wsctl uam test www.example.com/
+```
+
+</div>
+
+Both <span class="notranslate">`uam test`</span> commands print the rule. With <span class="notranslate">`*.example.com`</span> as the domain, the first command prints <span class="notranslate">`No matching rule`</span> instead, because that form does not cover <span class="notranslate">`example.com`</span> itself.
 
 List the current rules (a table by default, `--json` for raw output, `--domain` and `--owner` to filter by exact domain or by rule owner):
 
