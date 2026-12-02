@@ -51,9 +51,20 @@ Individual features need newer versions of both the plugin and the Imunify agent
 | <span class="notranslate">[Whitelisted IPs skip AI Bot Management](#exempting-ip-addresses-with-the-whitelist)</span> | <span class="notranslate">`wp-4.1.1-1`</span> | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.14.1`</span> | Not available |
 | <span class="notranslate">[Partner REST APIs skip AI Bot Management](/wordpress_plugin/#traffic-that-is-never-limited)</span> | <span class="notranslate">`wp-4.1.3-1`</span> | <span class="notranslate">`8.13.6-6`</span> | <span class="notranslate">`av-8.8.3-6`</span> |
 | <span class="notranslate">[Site-owner allowlist](/wordpress_plugin/#allowlist)</span> | <span class="notranslate">`wp-4.1.4-2`</span> | <span class="notranslate">`8.13.6-6`</span> | <span class="notranslate">`av-8.8.3-6`</span> |
+| <span class="notranslate">[Whitelist hidden from site owners](#exempting-ip-addresses-with-the-whitelist)</span> | <span class="notranslate">`wp-4.2.0-1`</span> | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.14.1`</span> | Not available |
 | <span class="notranslate">[Restoring a removed plugin](#when-a-site-owner-removes-the-plugin)</span> | — | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.14.1`</span> | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.14.1`</span> |
 
 The plugin is updated by the Imunify agent, so keeping the agent current is enough. <span class="notranslate">`imunify-core`</span> is a shared package that both <span class="notranslate">Imunify360</span> and <span class="notranslate">ImunifyAV</span> install, and it is updated on its own schedule.
+
+To get a new plugin version sooner, run this command as <span class="notranslate">`root`</span>. It starts the component updates, including the plugin, right away:
+
+<div class="notranslate">
+
+```
+/opt/imunify360/venv/share/imunify360/scripts/update_components_versions.py
+```
+
+</div>
 
 ::: warning
 WordPress multisite networks are only partly supported and have not been fully tested. Some features may not behave as documented on multisite.
@@ -266,7 +277,7 @@ How it works:
 * Entries with an expiration time stop counting when they expire.
 * The agent checks the whitelist every minute and copies changes to the WordPress sites.
 * Whitelisted traffic is still counted in the <span class="notranslate">[Bot Traffic](/wordpress_plugin/#bot-traffic-report)</span> report, under <span class="notranslate">_Allowlisted_</span>.
-* Site owners see these entries in their <span class="notranslate">[allowlist](/wordpress_plugin/#allowlist)</span> under <span class="notranslate">_Set by your hosting provider in Imunify360_</span>. They cannot change or remove them.
+* Site owners do not see these entries. Since plugin <span class="notranslate">`wp-4.2.0-1`</span>, their <span class="notranslate">[allowlist](/wordpress_plugin/#allowlist)</span> shows only one line that says that the hosting provider also trusts some IP addresses, with no addresses, count, or expiry dates. <span class="notranslate">_Check a request_</span> says when an IP address is trusted by the hosting provider, but does not show the matching entry. Site owners cannot change or remove these entries.
 
 This needs plugin <span class="notranslate">`wp-4.1.1-1`</span> and <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.14.1`</span> or later, and AI Bot Management must be on. It is not available on <span class="notranslate">ImunifyAV</span> and <span class="notranslate">ImunifyAV+</span>, which have no IP whitelist. See also the <span class="notranslate">[Whitelist](/command_line_interface/#whitelist)</span> command reference.
 
