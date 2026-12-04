@@ -431,13 +431,13 @@ where PATHS are the absolute paths to files or folders divided by a whitespace.
 | | |
 |-|-|
 |<span class="notranslate">`list`</span>|list all on-demand scans performed|
-|<span class="notranslate">`start --path PATH`</span>|starts an on-demand scan for a specified PATH|
+|<span class="notranslate">`start --path PATH`</span>|deprecated, use <span class="notranslate">`queue put`</span> instead; starts an on-demand scan for a specified PATH|
 |<span class="notranslate">`status`</span>|show the on-demand malware scanner status|
 |<span class="notranslate">`stop`</span>|stop on-demand malware scanner process|
 |<span class="notranslate">`queue put`</span>|put file PATHS to the queue for on-demand scan|
 |<span class="notranslate">`queue remove`</span>|remove scans from the queue for on-demand scan|
 
-The optional arguments for <span class="notranslate">`on-demand start`</span> and <span class="notranslate">`on-demand queue put`</span> are:
+The optional arguments for <span class="notranslate">`on-demand queue put`</span> (and the deprecated <span class="notranslate">`on-demand start`</span>) are:
 
 | |
 |-|
@@ -468,12 +468,12 @@ The optional arguments for <span class="notranslate">`on-demand start`</span> an
 
 **Examples**
 
-1. The following command starts on-demand scanner for the path specified after the <span class="notranslate">`start`</span> command:
+1. The following command queues an on-demand scan of the path specified after <span class="notranslate">`queue put`</span>:
 
 <div class="notranslate">
 
 ```
-imunify-antivirus malware on-demand start --path /home/<username>/public_html/
+imunify-antivirus malware on-demand queue put /home/<username>/public_html/
 ```
 </div>
 
@@ -482,7 +482,7 @@ imunify-antivirus malware on-demand start --path /home/<username>/public_html/
 <div class="notranslate">
 
 ```
-imunify-antivirus malware on-demand start --path='/var/www/vhosts/d*' --ignore-mask='/var/www/vhosts/dixon77w.com/*,/var/www/vhosts/dunnrrr.com/*'
+imunify-antivirus malware on-demand queue put '/var/www/vhosts/d*' --ignore-mask='/var/www/vhosts/dixon77w.com/*,/var/www/vhosts/dunnrrr.com/*'
 ```
 </div>
 
