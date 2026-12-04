@@ -199,6 +199,24 @@ The feature runs as a *must-use* plugin, so it evaluates each request before the
 
 Human visitors are never rate-limited. The check is *fail-open*: if anything goes wrong (for example, the backing storage is unavailable), the request is allowed through, so the feature can never take a site down.
 
+### The honeypot link
+
+AI Bot Management adds a hidden link to <span class="notranslate">`/imunify-bot-check`</span> at the bottom of each page. Real visitors never see it. A bot that follows the link is classified as a malicious bot and blocked.
+
+So that search engines do not follow the link, AI Bot Management also adds this line to your site's <span class="notranslate">`robots.txt`</span>:
+
+<div class="notranslate">
+
+```
+Disallow: /imunify-bot-check
+```
+
+</div>
+
+* **Google Search Console** lists <span class="notranslate">`/imunify-bot-check`</span> as <span class="notranslate">_Blocked by robots.txt_</span>. This is expected and does not affect your ranking.
+* **Do not remove the line** from <span class="notranslate">`robots.txt`</span>. Without it, search engine crawlers follow the link and are blocked as malicious bots.
+* **Search results.** Since plugin version <span class="notranslate">`4.2.0`</span>, the link has no text, so it does not appear in search result snippets.
+
 ### Traffic that is never limited
 
 AI Bot Management never limits or blocks these requests:
@@ -246,6 +264,8 @@ The header is used only when the request really comes from that CDN's published 
 | <span class="notranslate">_Malicious bots_</span> | Known-bad clients, and clients caught by the honeypot. Blocked in every preset except <span class="notranslate">_Monitor only_</span>. |
 | <span class="notranslate">_Humans_</span> | Regular visitors. Never rate-limited. |
 | <span class="notranslate">_Allowlisted_</span> | Requests that matched an [allowlist](#allowlist) rule, including IP addresses on the server's whitelist. They skip bot checks, so they are not counted as humans or bots. Never rate-limited or blocked. See <span class="notranslate">[Traffic that is never limited](#traffic-that-is-never-limited)</span>. |
+
+A bot name in the user-agent matches only as a whole word. For example, a tool named <span class="notranslate">`Screaming Frog SEO Spider`</span> is not counted as the bot <span class="notranslate">`Spider`</span>. The code editors <span class="notranslate">VS Code</span>, <span class="notranslate">Cursor</span>, and <span class="notranslate">Trae</span> are not counted as AI crawlers when you open your site from them. Their built-in AI agents send the same user-agent as the editor, so they are not counted as AI crawlers either.
 
 ### Protection presets
 
@@ -306,7 +326,7 @@ At the top of the page you see:
 * <span class="notranslate">_Preset_</span> — the active preset. The info icon shows its rate limits.
 * <span class="notranslate">_Reporting window_</span> — the time range of the report (the last 24 hours) and the total number of requests in it.
 * <span class="notranslate">_Statistics collection_</span> — whether the plugin is collecting statistics right now.
-* <span class="notranslate">_Allowlist_</span> — how many allowlist rules are in effect, and how many you added. Click it to open the [allowlist](#allowlist) settings.
+* <span class="notranslate">_Allowlist_</span> — how many allowlist rules are in effect, and how many you added. The IP addresses that your hosting provider trusts are not counted. Click it to open the [allowlist](#allowlist) settings.
 * Three figures that add up to all requests: <span class="notranslate">_Human visitors_</span>, <span class="notranslate">_Allowlisted_</span>, and <span class="notranslate">_Bot requests_</span>. The <span class="notranslate">_Bot requests_</span> figure also shows how many bot requests were <span class="notranslate">_Allowed_</span>, <span class="notranslate">_Rate-limited (429)_</span>, and <span class="notranslate">_Blocked (403)_</span>.
 
 Below that, the report has these sections:
@@ -329,9 +349,9 @@ At the bottom of the page, you can click <span class="notranslate">_Stop collect
 
 The allowlist lets you choose traffic that AI Bot Management always lets through. A request that matches an allowlist rule skips bot checks and rate limits. Use it for a service your site needs, such as an uptime monitor, a payment webhook, or a tool that calls your REST API.
 
-Only WordPress administrators can change the allowlist. It needs plugin version <span class="notranslate">`4.1.4`</span> or later. On <span class="notranslate">ImunifyAV</span> and <span class="notranslate">ImunifyAV+</span>, the <span class="notranslate">_Set by your hosting provider in Imunify360_</span> group is empty, because these products have no IP whitelist.
+Only WordPress administrators can change the allowlist. It needs plugin version <span class="notranslate">`4.1.4`</span> or later. On <span class="notranslate">ImunifyAV</span> and <span class="notranslate">ImunifyAV+</span>, the line about IP addresses that your hosting provider trusts is not shown, because these products have no IP whitelist.
 
-To open it, click the <span class="notranslate">_Allowlist_</span> card at the top of the <span class="notranslate">[Bot Traffic](#bot-traffic-report)</span> page, or <span class="notranslate">_Manage allowlist_</span> under the <span class="notranslate">_Allowlisted_</span> row in <span class="notranslate">_By classification_</span>. The card shows how many rules are in effect and how many of them you added.
+To open it, click the <span class="notranslate">_Allowlist_</span> card at the top of the <span class="notranslate">[Bot Traffic](#bot-traffic-report)</span> page, or <span class="notranslate">_Manage allowlist_</span> under the <span class="notranslate">_Allowlisted_</span> row in <span class="notranslate">_By classification_</span>. The card shows how many rules are in effect and how many of them you added. The IP addresses that your hosting provider trusts are not counted.
 
 ![](/images/wordpress-plugin/bot-allowlist-card.png)
 *The <span class="notranslate">_Allowlist_</span> card on the Bot Traffic page.*
@@ -353,7 +373,7 @@ The allowlist has one tab for each kind of rule:
 Each entry can have an optional note of up to 60 characters, for example "Office" or "Payment webhook". The note helps you and your hosting provider's support team see why the entry exists.
 
 ![](/images/wordpress-plugin/bot-allowlist-ip-tab.png)
-*The <span class="notranslate">_IP addresses_</span> tab: your entries first, then the rules set by your hosting provider.*
+*The <span class="notranslate">_IP addresses_</span> tab: your entries, then a line that says your hosting provider also trusts some IP addresses.*
 
 To add an entry, fill in the fields and click <span class="notranslate">_Add_</span>. To remove one, click <span class="notranslate">_Remove_</span>. Changes are not applied until you click <span class="notranslate">_Save changes_</span>, which saves all four lists at once. If any entry is not valid, nothing is saved, and the entries to fix are marked in red. After saving, the new rules apply from the next request.
 
@@ -361,7 +381,7 @@ To add an entry, fill in the fields and click <span class="notranslate">_Add_</s
 
 Below your own entries, each tab lists the rules that are already in effect. You can see them, but you cannot change or remove them. They are grouped by who manages them:
 
-* <span class="notranslate">_Set by your hosting provider in Imunify360_</span> — IP addresses on the server's whitelist (<span class="notranslate">Imunify360</span> only). The list can be long, so you can search it. Ask your hosting provider to change these.
+* <span class="notranslate">_Set by your hosting provider in Imunify360_</span> — IP addresses on the server's whitelist (<span class="notranslate">Imunify360</span> only). Since plugin version <span class="notranslate">`4.2.0`</span>, the list is not shown. The <span class="notranslate">_IP addresses_</span> tab shows only one line: <span class="notranslate">_Your hosting provider also trusts some IP addresses in Imunify360._</span> There are no addresses, count, or expiry dates. Requests from these addresses are still allowed. Ask your hosting provider if you need to know whether an address is on the list.
 * <span class="notranslate">_Maintained by Imunify Security_</span> — rules that keep your site working: the REST APIs of partner plugins, WordPress internals (scheduled tasks, Site Health checks, and the REST API root), WooCommerce cart, checkout, and store requests, and common uptime monitors. They are updated automatically.
 
 Your entries are always added to these rules. They never replace or hide them. Requests that your server sends to itself are also always allowed.
@@ -405,7 +425,7 @@ Other entries are allowed, but show a warning first. Click <span class="notransl
 
 #### Check a request
 
-At the bottom of the allowlist settings, <span class="notranslate">_Check a request_</span> shows whether a request would be allowlisted. Enter a <span class="notranslate">_URL_</span>, an <span class="notranslate">_IP address_</span>, and a <span class="notranslate">_User agent_</span>, then click <span class="notranslate">_Check_</span>. The result shows the rule that matched and who manages it, or <span class="notranslate">_Not allowlisted_</span>.
+At the bottom of the allowlist settings, <span class="notranslate">_Check a request_</span> shows whether a request would be allowlisted. Enter a <span class="notranslate">_URL_</span>, an <span class="notranslate">_IP address_</span>, and a <span class="notranslate">_User agent_</span>, then click <span class="notranslate">_Check_</span>. The result shows the rule that matched and who manages it, or <span class="notranslate">_Not allowlisted_</span>. When the IP address is on your hosting provider's whitelist, the result says so, but it does not show the matching address or range.
 
 The check uses the same rules as real requests, and includes changes that you have not saved yet, so you can test an entry before you save it. It does not send a request to your site.
 
