@@ -4,7 +4,7 @@
 
 ## Overview
 
-By default, Imunify360 uses iptables and ipset to filter traffic. Starting with imunify360-firewall 8.17.2, it can use nftables instead. On nftables, Imunify360 keeps its rules in the <span class="notranslate">`inet imunify360`</span> table and its IP lists in nftables sets.
+By default, Imunify360 uses iptables and ipset to filter traffic. Starting with imunify360-firewall 8.17.2, it can use nftables instead. With the nftables backend, Imunify360 keeps its rules in the <span class="notranslate">`inet imunify360`</span> table and its IP lists in nftables sets.
 
 iptables remains the default. A server switches to nftables only if the administrator enables it and the server can run it. Otherwise, the server stays on iptables and Imunify360 reports the reason.
 
@@ -17,17 +17,17 @@ iptables remains the default. A server switches to nftables only if the administ
 * the nftables package (the <span class="notranslate">`nft`</span> command)
 
 :::warning Note
-Imunify360 packages do not depend on these WebShield and OSSEC versions. Update them before switching to nftables.
+Package dependencies do not enforce the WebShield and OSSEC versions above. Update these packages before switching to nftables.
 :::
 
-nftables is tested on:
+The nftables backend has been tested on the following operating systems:
 
 * <span class="notranslate">CloudLinux</span> OS 9, 10
 * <span class="notranslate">AlmaLinux</span> 9, 10
 * <span class="notranslate">Ubuntu</span> 22.04, 24.04, 26.04
 * <span class="notranslate">Debian</span> 11, 12, 13
 
-<span class="notranslate">CentOS/CloudLinux</span> OS 7, <span class="notranslate">AlmaLinux/CloudLinux</span> OS 8, <span class="notranslate">Virtuozzo</span>, <span class="notranslate">Debian</span> 10, and <span class="notranslate">Ubuntu</span> 18.04 and 20.04 stay on iptables: their kernels lack features the nftables backend needs. On other systems, [check whether the server can run nftables](#checking-whether-the-server-can-run-nftables).
+<span class="notranslate">CentOS/CloudLinux</span> OS 7, <span class="notranslate">AlmaLinux/CloudLinux</span> OS 8, <span class="notranslate">Virtuozzo</span>, <span class="notranslate">Debian</span> 10, and <span class="notranslate">Ubuntu</span> 18.04 and 20.04 stay on iptables. Their kernels lack features that the nftables backend needs. On other systems, [check whether the server can run nftables](#checking-whether-the-server-can-run-nftables).
 
 ## Checking whether the server can run nftables
 
@@ -49,12 +49,12 @@ nftables: supported
 |11|An error message|Imunify360 did not respond. Check that it is running and try again.|
 
 :::tip Note
-Imunify360 keeps the result until it restarts. After fixing a cause, for example by installing the nftables package, run <span class="notranslate">`systemctl restart imunify360`</span> before checking again.
+Imunify360 caches the probe result until the next restart. After fixing a cause, for example by installing the nftables package, run <span class="notranslate">`systemctl restart imunify360`</span> before checking again.
 :::
 
 ## Enabling nftables
 
-There is no installer option. Install Imunify360 as usual, then run the following commands:
+The installer does not provide an option to select the backend. Install Imunify360 as usual, then run the following commands:
 
 <div class="notranslate">
 
@@ -65,12 +65,12 @@ systemctl restart imunify360
 
 </div>
 
-The change takes effect only at the restart: Imunify360 does not restart on its own to apply it. Until then, <span class="notranslate">`imunify360-agent firewall status`</span> shows <span class="notranslate">`restart pending: yes`</span>. After the restart, it shows <span class="notranslate">`backend: nftables`</span> and <span class="notranslate">`reason: config`</span>.
+The change takes effect only after Imunify360 restarts. Imunify360 does not restart automatically to apply it. Until then, <span class="notranslate">`imunify360-agent firewall status`</span> shows <span class="notranslate">`restart pending: yes`</span>. After the restart, it shows <span class="notranslate">`backend: nftables`</span> and <span class="notranslate">`reason: config`</span>.
 
 Imunify360 tries each change only once:
 
 * If the server cannot run nftables, it stays on iptables (<span class="notranslate">`outcome: refused`</span>). Fixing the cause and rebooting does not retry the switch. To retry, run both commands again.
-* If adding the rules fails, the server stays on nftables and does not fall back to iptables on its own (<span class="notranslate">`outcome: failed`</span>). [Switch back to iptables](#switching-back-to-iptables) and contact CloudLinux support.
+* If adding the rules fails, the server stays on nftables and does not fall back to iptables automatically (<span class="notranslate">`outcome: failed`</span>). [Switch back to iptables](#switching-back-to-iptables) and contact CloudLinux support.
 
 CloudLinux can also enable nftables on a server remotely. This also takes effect at the next restart of Imunify360.
 
@@ -87,7 +87,7 @@ systemctl restart imunify360
 
 </div>
 
-If CloudLinux switches a server back to iptables remotely, Imunify360 restarts on its own within an hour. To return to nftables after that, contact CloudLinux support.
+If CloudLinux switches a server back to iptables remotely, Imunify360 restarts automatically within an hour. To return to nftables after that, contact CloudLinux support.
 
 ## Checking which backend is in use
 
@@ -109,8 +109,8 @@ outcome: succeeded
 |<span class="notranslate">`backend`</span>|The backend in use, followed by <span class="notranslate">`(switching to …)`</span> during a switch. Right after a reboot, before Imunify360 starts, it is <span class="notranslate">`iptables`</span>.|
 |<span class="notranslate">`reason`</span>|Why this backend is in use. See [Reasons](#reasons).|
 |<span class="notranslate">`requested`</span>|The value of <span class="notranslate">`FIREWALL.backend`</span>.|
-|<span class="notranslate">`restart pending`</span>|<span class="notranslate">`yes`</span> if a change waits for a restart of Imunify360.|
-|<span class="notranslate">`outcome`</span>|The result of the last change:<br><span class="notranslate">`pending`</span> - waits for a restart of Imunify360<br><span class="notranslate">`applying`</span> - the rules are being added to the new backend<br><span class="notranslate">`succeeded`</span> - the change was applied<br><span class="notranslate">`refused`</span> - the server cannot run nftables, or CloudLinux switched it to iptables remotely<br><span class="notranslate">`failed`</span> - adding the rules failed; the server stays on the new backend<br><span class="notranslate">`forced`</span> - CloudLinux is switching the server to iptables remotely; if this persists, restart Imunify360|
+|<span class="notranslate">`restart pending`</span>|<span class="notranslate">`yes`</span> if a change is waiting for a restart of Imunify360.|
+|<span class="notranslate">`outcome`</span>|The result of the last change:<br><span class="notranslate">`pending`</span> - waiting for a restart of Imunify360<br><span class="notranslate">`applying`</span> - the rules are being added to the new backend<br><span class="notranslate">`succeeded`</span> - the change was applied<br><span class="notranslate">`refused`</span> - the server cannot run nftables, or CloudLinux switched it to iptables remotely<br><span class="notranslate">`failed`</span> - adding the rules failed; the server stays on the new backend<br><span class="notranslate">`forced`</span> - CloudLinux is switching the server to iptables remotely; if this persists, restart Imunify360|
 |<span class="notranslate">`error`</span>|Why the last change failed. Shown only after a failure.|
 |<span class="notranslate">`next step`</span>|What to do next. Shown only when an action is needed.|
 
