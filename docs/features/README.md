@@ -1353,9 +1353,9 @@ All results can be saved in a temporary file before handler invocation and then 
       * error / string / error message for a cleanup-wide error or refusal, for example “Cleanup skipped. The malware is inside an archive”; null when only individual files failed
       * status / string / status of the cleanup: “ok” if no file failed to clean, “failed” if the whole cleanup failed or was refused (`error` is set) or any file failed to clean (`total_failed` is above 0)
 
-    Older versions do not send `total_failed` and `failed_by_reason`, and their `status` is “ok” whenever `error` is null, even if files failed to clean.
+    Before imunify-antivirus 8.12.1, the event has no `total_failed` and `failed_by_reason`, and its `status` is “ok” whenever `error` is null, even if files failed to clean.
 
-    A hook script written for older versions must not assume that “failed” comes with an `error`: it can now come with `error: null` and `total_cleaned` above 0, for example `{"status": "failed", "error": null, "total_files": 2, "total_cleaned": 1, "total_failed": 1, "failed_by_reason": {"write_error": 1}}`, so take the reason from `error` (the whole cleanup) or `failed_by_reason` (individual files), and decide retries from the per-file results in the `tmp_filename` file (an entry with `cleanup_details` failed, for its `reason`) rather than from `status`.
+    A hook script written for versions before 8.12.1 must not assume that “failed” comes with an `error`: it can now come with `error: null` and `total_cleaned` above 0, for example `{"status": "failed", "error": null, "total_files": 2, "total_cleaned": 1, "total_failed": 1, "failed_by_reason": {"write_error": 1}}`, so take the reason from `error` (the whole cleanup) or `failed_by_reason` (individual files), and decide retries from the per-file results in the `tmp_filename` file (an entry with `cleanup_details` failed, for its `reason`) rather than from `status`.
 
     <div class="notranslate">
 
