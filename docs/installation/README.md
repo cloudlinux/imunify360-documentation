@@ -46,6 +46,10 @@
 * <span class="notranslate">LiteSpeed</span>
 * <span class="notranslate">Nginx</span> (fully supported in the [<span class="notranslate">Standalone mode</span>](/control_panel_integration/#introduction))
 
+**Firewall backend**
+
+Imunify360 uses iptables and ipset by default. On supported systems, it can use nftables instead (beta). See [nftables Firewall Backend](/features/nftables_backend/).
+
 **ModSecurity Lua support (DirectAdmin)**
 
 Lua scripting support in ModSecurity is **not required** for Imunify360. Imunify360 is designed and tested to run with a ModSecurity build that does not include Lua.

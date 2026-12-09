@@ -820,6 +820,66 @@ All existing <span class="notranslate">Features Management</span> settings will 
 <span class="notranslate">`feature-management enable/disable --feature av`</span> and <span class="notranslate">`feature-management enable/disable --feature proactive`</span> commands will stop functioning.
 :::
 
+## Firewall
+
+This command shows the firewall backend (iptables or nftables) Imunify360 uses and checks whether the server can run nftables. See [nftables Firewall Backend](/features/nftables_backend/).
+
+**Usage:**
+
+<div class="notranslate">
+
+```
+imunify360-agent firewall [command] [--optional arguments]
+```
+
+</div>
+
+<span class="notranslate">`command`</span> can be one of the following:
+
+| | |
+|-|-|
+|<span class="notranslate">`status`</span>|show the firewall backend in use and why|
+|<span class="notranslate">`probe`</span>|check whether the server can run nftables|
+
+**Optional arguments:**
+
+| | |
+|-|-|
+|<span class="notranslate">`--json`</span>|Returns data in JSON format|
+|<span class="notranslate">`-v`, `--verbose`</span>|Allows to return data in good-looking view if the <span class="notranslate">`--json`</span> option is used.|
+
+**Examples:**
+
+1. The following command shows the firewall backend in use:
+
+<div class="notranslate">
+
+```
+imunify360-agent firewall status
+backend: nftables
+reason: config
+requested: nftables
+restart pending: no
+outcome: succeeded
+```
+
+</div>
+
+See [Checking which backend is in use](/features/nftables_backend/#checking-which-backend-is-in-use) for the description of the fields.
+
+2. The following command checks whether the server can run nftables:
+
+<div class="notranslate">
+
+```
+imunify360-agent firewall probe
+nftables: supported
+```
+
+</div>
+
+See [Checking whether the server can run nftables](/features/nftables_backend/#checking-whether-the-server-can-run-nftables) for the output and exit codes.
+
 ## Fix modsec directives
 	
 Fixes the non-recommended values (sets them to ones recommended by Imunify360)
