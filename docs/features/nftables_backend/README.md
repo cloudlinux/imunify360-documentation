@@ -6,12 +6,12 @@
 
 By default, Imunify360 uses iptables and ipset to filter traffic. Starting with imunify360-firewall 8.17.2, it can use nftables instead. With the nftables backend, Imunify360 keeps its rules in the <span class="notranslate">`inet imunify360`</span> table and its IP lists in nftables sets.
 
-iptables remains the default. A server switches to nftables only if the administrator enables it and the server can run it. Otherwise, the server stays on iptables and Imunify360 reports the reason.
+iptables remains the default. A server switches to nftables only if the administrator or CloudLinux enables it and the server can run it. Otherwise, the server stays on iptables and Imunify360 reports the reason.
 
 ## Prerequisites
 
 * imunify360-firewall 8.17.2 or later
-* imunify-core 8.16.2 or later
+* imunify-core 8.17.0 or later
 * imunify360-webshield-bundle 1.52.0 or later
 * imunify360-ossec-server 3.7.0-15 or later
 * the nftables package (the <span class="notranslate">`nft`</span> command)
@@ -49,7 +49,7 @@ nftables: supported
 |11|An error message|Imunify360 did not respond. Check that it is running and try again.|
 
 :::tip Note
-Imunify360 caches the probe result until the next restart. After fixing a cause, for example by installing the nftables package, run <span class="notranslate">`systemctl restart imunify360`</span> before checking again.
+Imunify360 checks the kernel once and caches the result until the next restart. After fixing a kernel cause, run <span class="notranslate">`systemctl restart imunify360`</span> before checking again. Imunify360 checks for the <span class="notranslate">`nft`</span> command every time, so installing the nftables package does not require a restart.
 :::
 
 ## Enabling nftables
@@ -72,7 +72,7 @@ Imunify360 tries each change only once:
 * If the server cannot run nftables, it stays on iptables (<span class="notranslate">`outcome: refused`</span>). Fixing the cause and rebooting does not retry the switch. To retry, run both commands again.
 * If adding the rules fails, the server stays on nftables and does not fall back to iptables automatically (<span class="notranslate">`outcome: failed`</span>). [Switch back to iptables](#switching-back-to-iptables) and contact CloudLinux support.
 
-CloudLinux can also enable nftables on a server remotely. This also takes effect at the next restart of Imunify360.
+CloudLinux can also enable nftables on a server remotely with a feature flag. If the server can run nftables, Imunify360 restarts automatically once the flag takes effect. Otherwise, the change waits for the next restart of Imunify360, and <span class="notranslate">`imunify360-agent firewall status`</span> shows <span class="notranslate">`restart pending: yes`</span>.
 
 ## Switching back to iptables
 
@@ -87,7 +87,9 @@ systemctl restart imunify360
 
 </div>
 
-If CloudLinux switches a server back to iptables remotely, Imunify360 restarts automatically within an hour. To return to nftables after that, contact CloudLinux support.
+These commands also work if CloudLinux enabled nftables remotely. The remote setting does not switch the server to nftables again.
+
+If CloudLinux switches a server back to iptables remotely with a feature flag, Imunify360 restarts automatically once the flag takes effect. To return to nftables after that, contact CloudLinux support.
 
 ## Checking which backend is in use
 
@@ -134,6 +136,7 @@ A server with a <span class="notranslate">`probe:`</span> reason other than <spa
 
 * **The switch was refused.** Fix the cause from [Reasons](#reasons), then [enable nftables](#enabling-nftables) again.
 * **<span class="notranslate">`outcome: failed`</span>.** [Switch back to iptables](#switching-back-to-iptables) and contact CloudLinux support.
+* **CloudLinux enabled nftables remotely, but the server stays on iptables with <span class="notranslate">`restart pending: yes`</span>.** Run <span class="notranslate">`imunify360-agent firewall probe`</span>. If the server can run nftables, run <span class="notranslate">`systemctl restart imunify360`</span>. Otherwise, fix the cause from [Reasons](#reasons) first.
 
 When contacting support, include:
 
