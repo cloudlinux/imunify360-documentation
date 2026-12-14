@@ -69,6 +69,11 @@ Exact ports and port-ranges to be allowed can be configured by the following fie
 Changes of config files will be applied automatically. You don’t need to restart the server or Imunify360.<br><br>
 <em><b>Please note that CSF needs to be disabled due to conflicts.</b></em></td></tr>
 <tr>
+<td width="250px;"><span class="notranslate">backend: iptables</span></td><td># allows to set the firewall backend.<br><br>
+<b>iptables (default)</b> - iptables and ipset.<br>
+<b>nftables</b> - nftables (beta), if the server can run it.<br><br>
+Changes are applied only after restarting Imunify360 (<span class="notranslate">systemctl restart imunify360</span>). See <a href="/features/nftables_backend/">nftables Firewall Backend</a>.</td></tr>
+<tr>
 <th colspan="2" align="left"><span class="notranslate">INCIDENT_LOGGING:</span></th>
 </tr>
 <tr>

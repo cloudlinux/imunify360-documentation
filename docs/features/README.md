@@ -56,6 +56,10 @@ See also: [“IP whitelisting/port blocking precedence”](/faq_and_known_issues
 :::
 
 
+## nftables Firewall Backend <Badge text="Beta" type="note"/>
+
+Imunify360 can use nftables instead of iptables and ipset to filter traffic. See [nftables Firewall Backend](/features/nftables_backend/).
+
 ## Global Ignore List
 
 The Global Ignore List feature allows you to exclude files from malware scanning based on their content instead of location.

@@ -952,6 +952,10 @@ imunify360-agent create-rbl-whitelist
 This will not remove the IP from our RBL lists, it just allows passing requests from the abuser's IP to your WEB server ignoring RBL, locally, only on the server where it was whitelisted.
 :::
 
+### 29. Which firewall backend does my server use?
+
+Run <span class="notranslate">`imunify360-agent firewall status`</span>. The <span class="notranslate">`backend`</span> line shows <span class="notranslate">`iptables`</span> or <span class="notranslate">`nftables`</span>. See [Checking which backend is in use](/features/nftables_backend/#checking-which-backend-is-in-use).
+
 ## Corner cases
 
 ### IP whitelisting/port blocking precedence

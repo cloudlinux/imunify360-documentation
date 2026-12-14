@@ -55,7 +55,8 @@ export default {
                     "/features/",
                     "/features/panel_notifications/",
                     "/features/under_attack_mode/",
-                    "/features/l7_rate_limiter/"
+                    "/features/l7_rate_limiter/",
+                    "/features/nftables_backend/"
                 ]
             },
         ],
