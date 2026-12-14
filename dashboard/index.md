@@ -1052,9 +1052,22 @@ Starting with the packages <span class="notranslate">imunify-antivirus 8.12.0</s
 * Imunify360 finds the malware in the content of the file when it cleans it.
 * Imunify360 has found the same infected file, owned by system accounts, in fewer than 10 places on the server.
 * Imunify360 could make a backup copy of the file first.
-* The license is a license with unlimited users.
+* The license is a license with unlimited users, or the file is in a website folder of the hosting panel user (see "On a license without unlimited users" below).
 
 If one of these is not true, Imunify360 does not clean the file, and History shows <span class="notranslate">**Unable to clean up**</span> for it. Then clean it by hand.
+
+**On a license without unlimited users**
+
+Starting with <span class="notranslate">imunify-antivirus 8.12.1</span> (December 2026), Imunify360 also cleans such a root-owned file on a license without unlimited users when both of these are true:
+
+* The file is inside the document root of a domain of the hosting panel user who owns the home or domain folder. The document root is this folder itself or is inside it. Imunify360 gets the document roots from the hosting panel.
+* No installed package (RPM or deb) owns the file, and every package database on the server confirms this.
+
+Imunify360 waits up to 10 seconds in total for document roots during one cleanup run. If a lookup fails or this time runs out, it uses only the document roots already confirmed and does not ask the panel again during that run. It does not clean a file whose document root it could not confirm.
+
+If a package database does not answer, Imunify360 does not clean the file or other root-owned files for the rest of that run. It also leaves a file alone if the package databases cannot confirm that no package owns it. It tries again in a later cleanup run when it finds the file again. With <span class="notranslate">imunify-antivirus 8.12.0</span>, a license without unlimited users never allows automatic cleanup of root-owned files.
+
+A root-owned file that is not cleaned because of the license has this message in <span class="notranslate">_/var/log/imunify360/console.log_</span>: <span class="notranslate">`Can't clean files for non panel user uid=0, since license is limited`</span>.
 
 When Imunify360 cleans such a file, it keeps the owner and the permissions of the file. Files of other system accounts, for example daemon or mail, are never cleaned automatically. To see the installed versions on CentOS, AlmaLinux or CloudLinux, run:
 
