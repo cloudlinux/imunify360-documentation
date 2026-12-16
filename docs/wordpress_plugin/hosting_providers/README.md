@@ -53,6 +53,9 @@ Individual features need newer versions of both the plugin and the Imunify agent
 | <span class="notranslate">[Site-owner allowlist](/wordpress_plugin/#allowlist)</span> | <span class="notranslate">`wp-4.1.4-2`</span> | <span class="notranslate">`8.13.6-6`</span> | <span class="notranslate">`av-8.8.3-6`</span> |
 | <span class="notranslate">[Whitelist no longer shown in the plugin](#exempting-ip-addresses-with-the-whitelist)</span> | <span class="notranslate">`wp-4.2.0-1`</span> | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.14.1`</span> | Not available |
 | <span class="notranslate">[Restoring a removed plugin](#when-a-site-owner-removes-the-plugin)</span> | — | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.14.1`</span> | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.14.1`</span> |
+| <span class="notranslate">[Copies installed by site owners stay when the plugin is turned off](#turning-the-plugin-off)</span> | — | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span> | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span> |
+| <span class="notranslate">[Per-account WAF setting while the plugin is turned off](#per-account-settings)</span> | — | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span>, <span class="notranslate">`imunify-antivirus`</span> <span class="notranslate">`8.13.0`</span> | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span>, <span class="notranslate">`imunify-antivirus`</span> <span class="notranslate">`8.13.0`</span> |
+| <span class="notranslate">[Agent data files removed when Imunify is removed](#removing-imunify-from-the-server)</span> | — | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span>, <span class="notranslate">`imunify-antivirus`</span> <span class="notranslate">`8.13.0`</span> | <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span>, <span class="notranslate">`imunify-antivirus`</span> <span class="notranslate">`8.13.0`</span> |
 
 The plugin is updated by the Imunify agent, so keeping the agent current is enough. <span class="notranslate">`imunify-core`</span> is a shared package that both <span class="notranslate">Imunify360</span> and <span class="notranslate">ImunifyAV</span> install, and it is updated on its own schedule.
 
@@ -97,7 +100,7 @@ imunify360-agent config update '{"WORDPRESS":{"security_plugin_enabled": true}}'
 
 On <span class="notranslate">ImunifyAV</span> and <span class="notranslate">ImunifyAV+</span>, use <span class="notranslate">`imunify-antivirus`</span> instead of <span class="notranslate">`imunify360-agent`</span>.
 
-<span class="notranslate">`security_plugin_enabled`</span> is the master switch for the plugin, its Web Application Firewall, and AI Bot Management. Setting it to <span class="notranslate">`false`</span> removes the plugin from the sites again.
+<span class="notranslate">`security_plugin_enabled`</span> is the master switch for the plugin that the agent installs, its Web Application Firewall, and AI Bot Management. For what happens to the sites when you set it to <span class="notranslate">`false`</span>, see <span class="notranslate">[Turning the plugin off](#turning-the-plugin-off)</span>.
 
 See also <span class="notranslate">[WordPress plugin settings in the admin interface](/dashboard/#wordpress-plugin)</span>.
 
@@ -157,6 +160,21 @@ Both commands need root and <span class="notranslate">`imunify-core`</span> <spa
 Talk to the site owner before you restore the plugin. They removed it on purpose.
 :::
 
+### Turning the plugin off
+
+Unticking `Install WordPress plugin`, or setting <span class="notranslate">`security_plugin_enabled`</span> to <span class="notranslate">`false`</span>:
+
+* uninstalls the plugin from the sites where the agent installed it and removes the agent's data folder there. The agent then writes the settings file described below again;
+* leaves copies that site owners installed themselves installed and active. The agent removes its data files there, except the settings file described below, and stops managing those sites.
+
+Copies that the agent started managing before <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span> count as installed by the agent: the first switch-off after the update still uninstalls them.
+
+Turning it back on installs the plugin again, and the daily job starts managing the copies that site owners installed and that are still there. The server-wide and per-account WAF settings stay as they are. AI Bot Management is turned off for the server, unless the same command sets <span class="notranslate">`ai_bot_protection`</span>.
+
+On every WordPress site the agent detects, also where the plugin is not installed and while it is turned off, the agent keeps a small settings file, <span class="notranslate">`wp-content/imunify-security/plugin_config.php`</span>. It carries the server's Imunify product and the account's WAF setting, for copies of the plugin that site owners install themselves.
+
+The agent writes the settings file, and removes it when Imunify is removed, only in the <span class="notranslate">`wp-content`</span> folder directly in the site's folder. On a site that has no such folder and uses another content folder (set with <span class="notranslate">`WP_CONTENT_DIR`</span>), a copy that the agent installed gets no settings file after the plugin is turned off, and a copy that the site owner installed loses its settings file. The removal of Imunify skips the site and leaves its files.
+
 ## Web Application Firewall
 
 The WordPress WAF provides virtual patching against known vulnerabilities (CVEs) in WordPress plugins, themes, and core, without modifying site files. In <span class="notranslate">Imunify360</span> matching requests are blocked with <span class="notranslate">HTTP 403</span>; in <span class="notranslate">ImunifyAV</span> and <span class="notranslate">ImunifyAV+</span> they are logged only.
@@ -213,6 +231,10 @@ imunify360-agent config update --user user1 '{"WORDPRESS":{"waf_enabled": false}
 ```
 
 </div>
+
+Both commands also work while the plugin is [turned off](#turning-the-plugin-off). The agent passes the setting on to copies that site owners installed themselves, and it stays in place when you turn the plugin on again. Both need <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span> and <span class="notranslate">`imunify-antivirus`</span> <span class="notranslate">`8.13.0`</span> or later.
+
+This applies to the WAF only. <span class="notranslate">`wordpress-plugin ai-bot set`</span> still refuses while the plugin is turned off.
 
 For all options, and for enabling or disabling individual WAF rules server-side, see the <span class="notranslate">[WordPress plugin CLI commands](/command_line_interface/#wordpress-plugin)</span>.
 
@@ -303,15 +325,21 @@ When a site is behind a CDN, AI Bot Management uses the real visitor IP address 
 | Setting | Controlled by you | Site owner can override |
 |---|---|---|
 | Plugin installed (<span class="notranslate">`security_plugin_enabled`</span>) | Server-wide | A site owner can delete the plugin from their site manually. It does not come back by itself, but you can restore it — see <span class="notranslate">[When a site owner removes the plugin](#when-a-site-owner-removes-the-plugin)</span>. |
-| Web Application Firewall | Server-wide and per hosting account | The hosting account owner can turn it off for their own account, unless you have locked it server-wide. The setting then shows *This value is set by server administrator*. |
-| AI Bot Management | Server-wide only | Yes — the WordPress administrator turns it on or off for their own site from the widget. Setting <span class="notranslate">`IMUNIFY_AI_BOT_PROTECTION`</span> in the <span class="notranslate">`wp-config.php`</span> file overrides both. |
-| AI Bot Management preset | You set the server default | Yes — from the widget, or by setting <span class="notranslate">`IMUNIFY_AI_BOT_PROTECTION_PRESET`</span> in the <span class="notranslate">`wp-config.php`</span> file. On <span class="notranslate">ImunifyAV</span> and <span class="notranslate">ImunifyAV+</span>, the preset is always <span class="notranslate">_Monitor only_</span>. |
+| Web Application Firewall | Server-wide and per hosting account | The hosting account owner can turn it off for their own account, unless you have locked it server-wide. The setting then shows *This value is set by server administrator*. From <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span>, while the plugin is [turned off](#turning-the-plugin-off), the hosting account owner cannot change it. |
+| AI Bot Management | Server-wide only | Yes — the WordPress administrator turns it on or off for their own site from the widget. Setting <span class="notranslate">`IMUNIFY_AI_BOT_PROTECTION`</span> in the <span class="notranslate">`wp-config.php`</span> file overrides both. From <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span>, while the plugin is [turned off](#turning-the-plugin-off), the hosting account owner cannot change it. |
+| AI Bot Management preset | You set the server default | Yes — from the widget, or by setting <span class="notranslate">`IMUNIFY_AI_BOT_PROTECTION_PRESET`</span> in the <span class="notranslate">`wp-config.php`</span> file. On <span class="notranslate">ImunifyAV</span> and <span class="notranslate">ImunifyAV+</span>, the preset is always <span class="notranslate">_Monitor only_</span>. From <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span>, while the plugin is [turned off](#turning-the-plugin-off), the hosting account owner cannot change it. |
 | Individual WAF rules | You can disable rules server-side | A site owner can disable a rule for their own site from the <span class="notranslate">Imunify Security</span> page in WordPress. |
 | AI Bot Management allowlist | You set the server whitelist | Yes — the WordPress administrator adds their own IP addresses, REST API routes, paths, and user agents on the <span class="notranslate">Bot Traffic</span> page. These entries apply only to their site and are added to your whitelist. On multisite, only a network administrator can change them. |
 
 Site owners can solve most common problems themselves. The Site Owner Guide covers them in <span class="notranslate">[Something is not working. What can I do?](/wordpress_plugin/#something-is-not-working-what-can-i-do)</span> — blocked traffic, a WAF false positive, and Bot Protection refusing a tool they use. You can link to it from your own help pages.
 
 If Bot Protection refuses a tool that a site owner needs, the site owner can add it to their own <span class="notranslate">[allowlist](/wordpress_plugin/#allowlist)</span>. You can also add the tool's IP addresses to the server whitelist, so that it is allowed on every site. See <span class="notranslate">[Exempting IP addresses with the whitelist](#exempting-ip-addresses-with-the-whitelist)</span>.
+
+## Removing Imunify from the server
+
+When the <span class="notranslate">`imunify-antivirus`</span> package is removed (<span class="notranslate">ImunifyAV</span>, <span class="notranslate">ImunifyAV+</span> and <span class="notranslate">Imunify360</span> all include it), the agent removes its data files from the <span class="notranslate">`wp-content/imunify-security/`</span> folder of every WordPress site it detects, <span class="notranslate">`plugin_config.php`</span> included. It removes the folder itself only when nothing but its own protection files is left there: files that the site owner keeps in the folder stay. Sites without a <span class="notranslate">`wp-content`</span> folder directly in the site's folder are skipped, and their files stay. The plugin copies stay installed.
+
+This does not happen when only <span class="notranslate">`imunify360-firewall`</span> is removed (the server then keeps running <span class="notranslate">ImunifyAV</span>) or when the package is upgraded. If the cleanup fails or takes longer than 10 minutes, the removal prints a warning and goes on.
 
 ## Reference
 
