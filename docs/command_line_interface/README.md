@@ -2843,7 +2843,10 @@ imunify360-agent wordpress-plugin [command] [subcommand] [--option] <value>
 
 ### Enable or disable the WAF for accounts
 
-Use <span class="notranslate">`waf set`</span> to enable or disable the WordPress WAF for hosting accounts in bulk. The plugin must be installed first (see <span class="notranslate">`security_plugin_enabled`</span> below); otherwise the command reports <span class="notranslate">_WordPress Security Plugin is disabled. Enable it before changing WAF settings._</span>
+Use <span class="notranslate">`waf set`</span> to enable or disable the WordPress WAF for hosting accounts in bulk. From <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span> and <span class="notranslate">`imunify-antivirus`</span> <span class="notranslate">`8.13.0`</span>, it also works while <span class="notranslate">`security_plugin_enabled`</span> is off. With older versions, the command refuses while the plugin is off:
+
+* with <span class="notranslate">`imunify-core`</span> older than <span class="notranslate">`8.17.0`</span>: <span class="notranslate">_WordPress Security Plugin is disabled. Enable it before changing WAF settings._</span>
+* with <span class="notranslate">`imunify-core`</span> <span class="notranslate">`8.17.0`</span> and <span class="notranslate">`imunify-antivirus`</span> older than <span class="notranslate">`8.13.0`</span>: <span class="notranslate">_WordPress Security Plugin is disabled, and the installed imunify-antivirus cannot keep an account's WAF setting then. Update imunify-antivirus, or enable the plugin first._</span>
 
 | | |
 |-|-|
