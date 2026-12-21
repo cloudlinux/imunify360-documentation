@@ -1,44 +1,8 @@
-# Stand-alone version of ImunifyAV(+) (non-panel, generic panel integration)
+# ImunifyAV custom integration reference
 
-Below you can find the steps to install and run ImunifyAV(+), in stand-alone mode, or within any hosting panel.
+To install ImunifyAV(+), start with [ImunifyAV for custom panels and servers without a panel](/imunifyav/custom_or_no_panel/). This page describes every option you can set in `/etc/sysconfig/imunify360/integration.conf`, and the format of each integration script, whether you connect your own control panel or run a server without one.
 
-
-#### Requirements
-
-**Operating system**
-
-* The same list as [here](/imunifyav/#requirements).
-
-#### Prerequisites
-
-* PHP with `proc_open` function enabled (remove it from the `disable_functions` list in `php.ini`)
-
-
-There are some basic steps to run ImunifyAV as a stand-alone application:
-
-1. Define a way to serve web-based UI
-2. Provide ImunifyAV with an actual list of users in the system
-3. Configure a user authentication process
-
-:::warning Warning
-Imunify Web-UI PHP code has to be executed under a non-root user which has access to `/var/run/defence360agent/non_root_simple_rpc.sock`. If it runs in CageFS, you'll need to configure it accordingly.
-:::
-
-To allow non-root user in CageFS access to the socket, this workaround should be applied:
-
-```
-# create directory for moun-point
-mkdir /imunify-ui-shared
-# add symlink for user which belong to UI backend `imunify-web` in this example)
-ln -s /var/run/defence360agent /imunify-ui-shared/imunify-web
-# add symlink to cagefs skeleton
-rm -f /usr/share/cagefs-skeleton/var/run/defence360agent
-ln -s /imunify-ui-shared/imunify-web /usr/share/cagefs-skeleton/var/run/defence360agent
-# add mount point to cagefs
-echo "%/imunify-ui-shared" >> /etc/cagefs/cagefs.mp
-# remount all
-cagefsctl --remount-all
-```
+`ui_path` is the only option the installer requires. The web-based UI also needs a web server and PHP with the `proc_open` function enabled (remove it from the `disable_functions` list in `php.ini`). Scanning and the [CLI](/imunifyav/cli/) need neither.
 
 #### How to configure ImunifyAV UI
 
@@ -54,6 +18,46 @@ ui_path = /var/www/vhosts/imav/imav.example-hosting.com/html/imav
 
 Ensure that the domain you are going to use for the ImunifyAV web-based UI refers to this path and that there are no other scripts or files under `ui_path`, as they might be overridden by ImunifyAV installation.
 
+The installer requires `ui_path`, also when you do not plan to serve the UI. It stops when `ui_path` is missing from `integration.conf`, when it is a symlink, or when it is a non-empty directory that does not hold an earlier Imunify UI installation. When the directory does not exist, the installer creates it with mode 0700; its parent directory must already exist. Without a web server, use the [CLI](/imunifyav/cli/) with the `--json` option to start scans and read results.
+
+:::warning Warning
+Imunify Web-UI PHP code has to be executed under a non-root user which has access to `/var/run/defence360agent/non_root_simple_rpc.sock`. If it runs in CageFS, you'll need to configure it accordingly.
+:::
+
+To allow non-root user in CageFS access to the socket, this workaround should be applied:
+
+```
+# create directory for mount point
+mkdir /imunify-ui-shared
+# add symlink for user which belong to UI backend `imunify-web` in this example)
+ln -s /var/run/defence360agent /imunify-ui-shared/imunify-web
+# add symlink to cagefs skeleton
+rm -f /usr/share/cagefs-skeleton/var/run/defence360agent
+ln -s /imunify-ui-shared/imunify-web /usr/share/cagefs-skeleton/var/run/defence360agent
+# add mount point to cagefs
+echo "%/imunify-ui-shared" >> /etc/cagefs/cagefs.mp
+# remount all
+cagefsctl --remount-all
+```
+
+#### How to specify panel information (recommended)
+
+Use the `panel_info` option to tell ImunifyAV which control panel the server runs:
+
+```
+[integration_scripts]
+panel_info = /etc/sysconfig/imunify360/get-panel-info.sh
+```
+
+The script must print JSON with `data.name` and `data.version`. On a server without a control panel, print a fixed name:
+
+```
+#!/bin/sh
+echo '{"data": {"name": "none", "version": "0"}, "metadata": {"result": "ok"}}'
+```
+
+Today the installer only prints a warning when `panel_info` is missing; a future version will require it. When `panel_info` is set, an invalid script stops the installation. See [Specifying panel information](/control_panel_integration/#_2-1-specifying-panel-information) for the format.
+
 
 #### How to provide ImunifyAV with an actual list of users (optional)
 
@@ -66,7 +70,7 @@ If you want to see a specific list of users (note, that all of them must be real
 users = /path/to/get-users-script.sh
 ```
 
-It should point to an executable file that generates a JSON file similar to the following (see details [here](/stand_alone_mode/#integration-config-file)):
+It should point to an executable file that generates a JSON file similar to the following (see details [here](/imunifyav/stand_alone_mode/#integration-config-file)):
 
 ```json
 {
@@ -123,7 +127,7 @@ By default, `root` is considered to be the only "admin" user.
 #### How to define administrators for ImunifyAV
 
 :::tip Note
-This list applies only to the stand-alone (generic panel or no-panel) integration described on this page. On cPanel, Plesk and DirectAdmin, ImunifyAV takes its administrators from the control panel, and the `auth.admin` file and the `admins` integration script have no effect.
+This list applies only to the custom integration described on this page. On cPanel, Plesk and DirectAdmin, ImunifyAV takes its administrators from the control panel, and the `auth.admin` file and the `admins` integration script have no effect.
 :::
 
 The administrators have full access to ImunifyAV UI and its settings.
@@ -156,7 +160,7 @@ It should point to an executable file that generates a JSON file similar to the 
       "locale_code": "Ru_ru",
       "email": "admin2@domain.zone",
       "is_main": false
-    },
+    }
   ],
   "metadata": {
     "result": "ok"
@@ -180,12 +184,12 @@ A JSON file should be similar to the following:
     "example.com": {
       "document_root": "/home/username/public_html/",
       "is_main": true,
-      "owner": "username",
+      "owner": "username"
     },
     "subdomain.example.com": {
       "document_root": "/home/username/public_html/subdomain/",
       "is_main": false,
-      "owner": "username",
+      "owner": "username"
     }
   },
   "metadata": {
@@ -194,12 +198,6 @@ A JSON file should be similar to the following:
 }
 ```
 
-
-#### How to install ImunifyAV
-
-Now everything is ready to install ImunifyAV.
-
-The installation instructions are the same as for cPanel/DirectAdmin version, and can be found in the technical documentation: [https://docs.imunifyav.com/imunifyav/#installation-instructions](/imunifyav/#installation-instructions).
 
 #### How to open ImunifyAV UI
 
@@ -212,7 +210,7 @@ or
 * `http://imav.example-hosting.com/`
 
 ## Integration config file
-The documentation for the ImunifyAV stand-alone version integration configuration file format.
+The format of the integration configuration file.
 
 **Location** `/etc/sysconfig/imunify360/integration.conf`
 
@@ -318,19 +316,22 @@ It should point to an executable file that generates a JSON file similar to the 
 
 | | | |
 |-|-|-|
-|Key|Nullable|Description|
-|`id`|`False`|ID of the UNIX account in the system.|
-|`username`|`False`|The name of the UNIX account in the system.|
-|`owner`|`True`|The name of the account owner. The owner can be an administrator (in this case he should be included in the `admins()` output).|
-|`locale_code`|`True`|The locale selected by a user.|
-|`email`|`True`|Email of the account user. If there is no email, it should return null.|
-|`domain`|`True`|The main domain of a user.|
-|`package`|`True`|Information about the package to which a user belongs to. If the user doesn’t belong to any package, it should return null.|
-|`package.name`|`False`|The name of the package to which a user belongs to.|
-|`package.owner`|`True`|The owner of the package to which a user belongs to (administrator).|
+|Key|Required|Description|
+|`username`|Yes|The name of the UNIX account in the system.|
+|`home`|No|The home directory of the account. ImunifyAV uses it to tie a user scan, and the events of that scan, to the account. When it is absent, the home directory from `/etc/passwd` is used.|
+|`id`|No|ID of the UNIX account in the system.|
+|`owner`|No|The name of the account owner. The owner can be an administrator (in this case he should be included in the `admins()` output).|
+|`locale_code`|No|The locale selected by a user.|
+|`email`|No|Email of the account user. If there is no email, it should return null.|
+|`domain`|No|The main domain of a user.|
+|`package`|No|Information about the package to which a user belongs to. If the user doesn’t belong to any package, it should return null.|
+|`package.name`|Yes, when `package` is set|The name of the package to which a user belongs to.|
+|`package.owner`|No|The owner of the package to which a user belongs to (administrator).|
+
+Only `username` is required. Other keys are optional.
 
 ```json
-[integration_sctipts]
+[integration_scripts]
 domains = /path/to/get-domains-script.sh
 ```
 

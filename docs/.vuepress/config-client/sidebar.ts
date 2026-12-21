@@ -140,7 +140,8 @@ export default {
                     "/imunifyav/imunifyav_for_ispmanager/",
                     "/imunifyav/imunifyav_for_webuzo/",
                     "/imunifyav/imunifyav_for_openpanel/",
-                    "/imunifyav/stand_alone_mode/",
+                    ["/imunifyav/custom_or_no_panel/", "Custom panel or no panel"],
+                    ["/imunifyav/stand_alone_mode/", "Integration reference"],
                     "/imunifyav/cli/",
                     "/imunifyav/config_file_description/",
                     "/imunifyav/faq_and_known_issues/"
