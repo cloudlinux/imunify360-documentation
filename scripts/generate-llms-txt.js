@@ -23,6 +23,33 @@ const baseUrl = "https://docs.imunify360.com";
 const siteTitle = "Imunify360 Documentation";
 const siteSummary =
   "Imunify360 is a security solution for Linux web servers based on machine learning technology. It provides advanced firewall, intrusion detection, malware scanning, patch management, and proactive defense against zero-day attacks.";
+const siteDetails = [
+  "This site also documents ImunifyAV, a malware scanner that installs without a license key, and ImunifyAV+, its paid edition. Both run on servers with cPanel, Plesk, DirectAdmin, a custom control panel, or no control panel.",
+];
+
+// Short factual notes appended to a page's link, keyed by sidebar route.
+const linkNotes = {
+  "/control_panel_integration/":
+    "integration.conf and the panel_info, users, domains and admins scripts that connect Imunify360 and ImunifyAV to a custom control panel or a server without a panel",
+  "/control_panel_integration/cp_integrator_skill":
+    "using the cp-integrator agent skill to build the generic panel integration for a control panel",
+  "/imunifyav/stand_alone_mode/":
+    "every ImunifyAV integration.conf option and script format, for custom control panels and servers without a panel",
+  "/imunifyav/custom_or_no_panel/":
+    "install, first scan and JSON results for ImunifyAV on a custom control panel or a server without a panel",
+};
+
+// Resources outside this site, listed in their own llms.txt section.
+const externalLinks = {
+  title: "Integration resources",
+  links: [
+    {
+      title: "imunify360-cp-integrator",
+      url: "https://github.com/cloudlinux/imunify360-cp-integrator",
+      note: "source of the cp-integrator agent skill, which builds the generic panel integration (integration.conf and the integration scripts) for a control panel on a test server",
+    },
+  ],
+};
 
 const normalizeRouteKey = (route) => (route.endsWith("/") ? route : `${route}/`);
 
@@ -32,27 +59,34 @@ const parseExportDefault = (content) => {
   return new Function(`return (${withoutSemicolon})`)();
 };
 
+// A sidebar route without a trailing slash, such as
+// "/control_panel_integration/cp_integrator_skill", names a page file
+// (cp_integrator_skill.md), not a directory with a README.md.
+const isPageFileRoute = (route) =>
+  route.endsWith(".md") || !route.endsWith("/");
+
+const withMdExtension = (route) =>
+  route.endsWith(".md") ? route : `${route}.md`;
+
 const routeToDocPath = (route) => {
-  const cleaned = route.replace(/^\//, "");
-  if (route.endsWith(".md")) {
-    return path.join(docsDir, cleaned);
+  if (isPageFileRoute(route)) {
+    return path.join(docsDir, withMdExtension(route).replace(/^\//, ""));
   }
   const withSlash = route.endsWith("/") ? route : `${route}/`;
   return path.join(docsDir, withSlash.replace(/^\//, ""), "README.md");
 };
 
 const routeToMdUrl = (route) => {
-  if (route.endsWith(".md")) {
-    return `${baseUrl}${route}`;
+  if (isPageFileRoute(route)) {
+    return `${baseUrl}${withMdExtension(route)}`;
   }
   const withSlash = route.endsWith("/") ? route : `${route}/`;
   return `${baseUrl}${withSlash}index.md`;
 };
 
 const routeToDistMarkdownPath = (route) => {
-  const cleaned = route.replace(/^\//, "");
-  if (route.endsWith(".md")) {
-    return path.join(distDir, cleaned);
+  if (isPageFileRoute(route)) {
+    return path.join(distDir, withMdExtension(route).replace(/^\//, ""));
   }
   const withSlash = route.endsWith("/") ? route : `${route}/`;
   return path.join(distDir, withSlash.replace(/^\//, ""), "index.md");
@@ -138,8 +172,12 @@ const buildLlmsTxt = async () => {
     ])
   );
 
-  const lines = [`# ${siteTitle}`, "", `> ${siteSummary}`, ""];
-  const fullLines = [`# ${siteTitle}`, "", `> ${siteSummary}`, ""];
+  const header = [`# ${siteTitle}`, "", `> ${siteSummary}`, ""];
+  for (const paragraph of siteDetails) {
+    header.push(paragraph, "");
+  }
+  const lines = [...header];
+  const fullLines = [...header];
 
   for (const doc of documents) {
     const heading = doc.title;
@@ -166,7 +204,10 @@ const buildLlmsTxt = async () => {
       await writeMarkdownCopy(docPath, route);
       const rawTitle = await getMarkdownTitle(docPath);
       const title = sanitizeMarkdownTitle(rawTitle);
-      lines.push(`- [${title}](${routeToMdUrl(route)})`);
+      const note = linkNotes[route];
+      lines.push(
+        `- [${title}](${routeToMdUrl(route)})${note ? `: ${note}` : ""}`
+      );
 
       const content = await readMarkdownContent(docPath);
       fullLines.push(`### ${title}`, "", content.trimEnd(), "");
@@ -175,6 +216,16 @@ const buildLlmsTxt = async () => {
     lines.push("");
     fullLines.push("");
   }
+
+  lines.push(`## ${externalLinks.title}`, "");
+  fullLines.push(`## ${externalLinks.title}`, "");
+  for (const link of externalLinks.links) {
+    const entry = `- [${link.title}](${link.url}): ${link.note}`;
+    lines.push(entry);
+    fullLines.push(entry);
+  }
+  lines.push("");
+  fullLines.push("");
 
   const outputPath = path.join(distDir, "llms.txt");
   lines.push(
