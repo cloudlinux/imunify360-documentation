@@ -84,7 +84,8 @@ This site also documents ImunifyAV, a malware scanner that installs without a li
 - [ImunifyAV(+) for ISPmanager](https://docs.imunify360.com/imunifyav/imunifyav_for_ispmanager/index.md)
 - [ImunifyAV(+) for Webuzo](https://docs.imunify360.com/imunifyav/imunifyav_for_webuzo/index.md)
 - [ImunifyAV(+) for OpenPanel](https://docs.imunify360.com/imunifyav/imunifyav_for_openpanel/index.md)
-- [Stand-alone version of ImunifyAV(+) (non-panel, generic panel integration)](https://docs.imunify360.com/imunifyav/stand_alone_mode/index.md): every ImunifyAV integration.conf option and script format, for custom control panels and servers without a panel
+- [ImunifyAV for custom panels and servers without a panel](https://docs.imunify360.com/imunifyav/custom_or_no_panel/index.md): install, first scan and JSON results for ImunifyAV on a custom control panel or a server without a panel
+- [ImunifyAV custom integration reference](https://docs.imunify360.com/imunifyav/stand_alone_mode/index.md): every ImunifyAV integration.conf option and script format, for custom control panels and servers without a panel
 - [Command-Line Interface](https://docs.imunify360.com/imunifyav/cli/index.md)
 - [Config File Description](https://docs.imunify360.com/imunifyav/config_file_description/index.md)
 - [FAQ and Known Issues](https://docs.imunify360.com/imunifyav/faq_and_known_issues/index.md)

@@ -73,7 +73,7 @@ ImunifyAV provides malware scanning for Linux servers with cPanel, Plesk, Direct
 * cPanel
 * Plesk
 * DirectAdmin
-* [No hosting panel systems](/imunifyav/stand_alone_mode/)
+* [Custom panels and servers without a panel](/imunifyav/custom_or_no_panel/)
 
 **Required browsers**
 
@@ -84,6 +84,10 @@ ImunifyAV provides malware scanning for Linux servers with cPanel, Plesk, Direct
 * Internet Explorer version 11 or later
 
 ### Installation Instructions
+
+:::tip Note
+Building your own panel, or not using one? Follow [ImunifyAV for custom panels and servers without a panel](/imunifyav/custom_or_no_panel/). The installer needs `/etc/sysconfig/imunify360/integration.conf` there before it runs.
+:::
 
 :::warning Warning
  - On **DirectAdmin**, Imunify UI requires the `proc_open` PHP function to be enabled. If you are unable to open the Imunify UI, you might see a related message in the `errror.log` of the web-server. If so, please remove it from the `disable_functions` list in `php.ini`.  
