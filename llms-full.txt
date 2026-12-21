@@ -2,6 +2,8 @@
 
 > Imunify360 is a security solution for Linux web servers based on machine learning technology. It provides advanced firewall, intrusion detection, malware scanning, patch management, and proactive defense against zero-day attacks.
 
+This site also documents ImunifyAV, a malware scanner that installs without a license key, and ImunifyAV+, its paid edition. Both run on servers with cPanel, Plesk, DirectAdmin, a custom control panel, or no control panel.
+
 ## Introduction to Imunify360
 
 ### Introduction
@@ -1190,6 +1192,32 @@ ln -s /etc/sysconfig/imunify360/integration.conf /opt/cpvendor/etc/integration.i
 * Standalone Mode on CentOS with Nginx
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/kpOFu6EWKpM?si=F8Bns-w-Wbkz6xCX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+### Integrate your panel with the cp-integrator skill
+
+# Integrate your panel with the cp-integrator skill
+
+The [cp-integrator skill](https://github.com/cloudlinux/imunify360-cp-integrator) lets an AI agent build the [generic panel integration](/control_panel_integration/) for a control panel that Imunify360 does not support natively. The agent studies your panel on a test server, writes the integration scripts and `integration.conf`, installs Imunify360, checks that it works, and gives you an installable package.
+
+The skill's [README](https://github.com/cloudlinux/imunify360-cp-integrator#readme) explains how to install and run it.
+
+## What you need
+
+* An AI agent that runs skills, such as Claude Code.
+* A disposable test server with your panel, reachable over SSH as root. The run creates panel accounts and websites, installs packages, and changes the web server configuration. Never use a production server.
+* An Imunify360 license key. A trial key works.
+
+## What you get
+
+* `facts.md`. It lists what the agent found about your panel, each fact with the server output that proves it, and the plan of what the agent will install and change. You review and approve it before the agent installs anything.
+* `report.md`. It shows that Imunify360 sees the panel's users and domains, detects malware in their sites, serves its UI to panel users, and applies its WAF.
+* An installable integration package with install, update, and uninstall steps, configuration recommendations, and known limits.
+
+The run directory quotes live server output. Keep it private.
+
+## Who owns the integration
+
+You own the integration that you build with the skill. CloudLinux does not ship, own, or support it. Report problems with the skill itself in the [skill's GitHub issues](https://github.com/cloudlinux/imunify360-cp-integrator/issues).
 
 
 ## Other Integrations
@@ -11839,6 +11867,140 @@ Version checks are performed automatically:
 
 **Last Updated:** 08 Feb 2026
 
+### Upgrade Guide
+
+# Upgrade Guide
+
+## Overview
+
+This guide provides step-by-step instructions for upgrading the CloudLinux Monetize WHMCS module. Following these steps will ensure a smooth upgrade process while minimizing the risk of data loss or unexpected issues.
+
+:::warning Important
+Always back up your WHMCS installation and database before proceeding with any upgrade.
+:::
+
+## Prerequisites
+
+Before starting the upgrade, make sure you have:
+
+- Complete backup of your WHMCS files and database
+- Close all tabs with WHMCS admin in your browser
+- Full administrator access to your WHMCS installation
+- Access to download the latest module version from the [CloudLinux repository](https://repo.whmcs.cloudlinux.com/whmcs-cloudlinux-monetize-plugin-latest.zip) or from the [CloudLinux website](https://repo.whmcs.cloudlinux.com/)
+
+## Upgrade Steps
+
+### Step 1: Download Latest Version
+
+Download the latest version of the CloudLinux Monetize module from the [CloudLinux repository](https://repo.whmcs.cloudlinux.com/whmcs-cloudlinux-monetize-plugin-latest.zip) or select a specific version from the [CloudLinux website](https://repo.whmcs.cloudlinux.com/)
+
+Extract the archive to a temporary location on your computer.
+The extracted files should contain:
+   - `modules/addons/CloudLinuxMonetize/` directory
+   - `modules/servers/CloudLinuxMonetize/` directory
+
+### Step 2: Enable Maintenance Mode (Optional but Recommended)
+
+**We suggest enabling Maintenance Mode in WHMCS** to prevent users from accessing the system during the upgrade process.
+
+1. Log in to your WHMCS admin area
+2. Navigate to **Setup > General Settings > General**
+3. Enable **Maintenance Mode**
+4. Optionally, configure a maintenance message for your users
+
+![](/images/whmcs_cloudlinux_monetize/enable_maintenance_mode.png)
+
+:::tip Note
+Maintenance mode prevents client access during upgrade, reducing the risk of data inconsistencies.
+:::
+
+### Step 3: Delete Old Module Files
+
+**Delete or rename module files from modules/addons and modules/servers.**
+
+   - Navigate to your WHMCS root directory
+   - Delete the entire `modules/addons/CloudLinuxMonetize/` directory
+   - Navigate to your WHMCS root directory
+   - Delete the entire `modules/servers/CloudLinuxMonetize/` directory
+
+### Step 4: Upload New Module Files
+
+:::warning Important
+Before you begin, close all open WHMCS browser tabs. Once the file upload is complete, immediately log into the WHMCS Admin Dashboard and navigate directly to the Module Dashboard first (this is critical to trigger the upgrade).
+:::
+
+1. **Upload Addon Module:**
+   - Upload the contents of `modules/addons/CloudLinuxMonetize/` from the downloaded archive to:
+     ```
+     /path/to/whmcs/modules/addons/CloudLinuxMonetize/
+     ```
+
+2. **Upload Server Module:**
+   - Upload the contents of `modules/servers/CloudLinuxMonetize/` from the downloaded archive to:
+     ```
+     /path/to/whmcs/modules/servers/CloudLinuxMonetize/
+     ```
+
+### Step 5: Trigger Module Upgrade
+
+**Enter the Admin area dashboard to trigger the upgrade. Successful upgrade should leave a note in logs.**
+
+1. Log in to your WHMCS admin area
+
+2. Navigate to **Addons > CloudLinux Monetize** (the module dashboard)
+
+3. The module will automatically detect the version change and trigger the upgrade process
+
+4. **Verify Upgrade Success:**
+   - Check **Utilities > Logs > Module Log** for upgrade confirmation
+   - Look for a log entry indicating successful upgrade from the previous version to the new version
+   - The log entry should read: *"Module has been upgraded successfully from version X.X.X to Y.Y.Y"*
+
+   ![](/images/whmcs_cloudlinux_monetize/log_module_upgrade.png)
+
+5. If the upgrade was successful, you should see the module listed with the new version number
+
+   ![](/images/whmcs_cloudlinux_monetize/addon_module_list_after_upgrade.png)
+
+:::tip Note
+The upgrade function is automatically triggered when WHMCS detects a version change. No manual deactivation/reactivation is required.
+:::
+
+### Step 6: Register New Hooks
+
+Navigate to **Setup > Addon Modules** (or **System Settings > Addon Modules**)
+
+Locate **CloudLinux Monetize** in the list
+
+Click **Configure** next to CloudLinux Monetize
+
+Click **Save Changes** (even if no configuration changes are needed)
+
+:::tip Note
+This step ensures that any new or modified hooks introduced in the upgrade are properly registered with WHMCS. WHMCS registers hooks when module configuration is saved.
+:::
+
+### Step 7: Disable Maintenance Mode
+
+If you enabled maintenance mode in Step 2:
+
+1. Navigate to **Setup > General Settings > Other**
+2. Disable **Maintenance Mode**
+3. Verify your WHMCS installation is accessible to clients
+
+## Post-Upgrade
+
+### Clear WHMCS Cache
+
+After upgrading, it's recommended to clear WHMCS cache:
+
+1. Navigate to **Utilities > System > Clear Cache**
+2. Or manually delete contents of `/path/to/whmcs/templates_c/` directory (except `index.php`)
+
+---
+
+**Last Updated:** 08 Feb 2026
+
 
 ## FAQ and Known Issues
 
@@ -22009,3 +22171,8 @@ If Bot Protection refuses a tool that a site owner needs, the site owner can add
 * <span class="notranslate">[WordPress plugin CLI commands](/command_line_interface/#wordpress-plugin)</span>
 * <span class="notranslate">[Configuration file: WORDPRESS section](/config_file_description/)</span>
 * <span class="notranslate">[Site Owner Guide](/wordpress_plugin/)</span>
+
+
+## Integration resources
+
+- [imunify360-cp-integrator](https://github.com/cloudlinux/imunify360-cp-integrator): source of the cp-integrator agent skill, which builds the generic panel integration (integration.conf and the integration scripts) for a control panel on a test server

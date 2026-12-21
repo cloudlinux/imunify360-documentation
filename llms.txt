@@ -2,6 +2,8 @@
 
 > Imunify360 is a security solution for Linux web servers based on machine learning technology. It provides advanced firewall, intrusion detection, malware scanning, patch management, and proactive defense against zero-day attacks.
 
+This site also documents ImunifyAV, a malware scanner that installs without a license key, and ImunifyAV+, its paid edition. Both run on servers with cPanel, Plesk, DirectAdmin, a custom control panel, or no control panel.
+
 ## Introduction to Imunify360
 
 - [Introduction](https://docs.imunify360.com/introduction/index.md)
@@ -20,7 +22,8 @@
 
 ## Non-Supported Panel Integration
 
-- [Generic panels and no-panel installation and integration](https://docs.imunify360.com/control_panel_integration/index.md)
+- [Generic panels and no-panel installation and integration](https://docs.imunify360.com/control_panel_integration/index.md): integration.conf and the panel_info, users, domains and admins scripts that connect Imunify360 and ImunifyAV to a custom control panel or a server without a panel
+- [Integrate your panel with the cp-integrator skill](https://docs.imunify360.com/control_panel_integration/cp_integrator_skill.md): using the cp-integrator agent skill to build the generic panel integration for a control panel
 
 ## Other Integrations
 
@@ -64,6 +67,7 @@
 ## CloudLinux Monetize WHMCS plugin
 
 - [CloudLinux Monetize WHMCS Module](https://docs.imunify360.com/whmcs_cloudlinux_monetize/index.md)
+- [Upgrade Guide](https://docs.imunify360.com/whmcs_cloudlinux_monetize/UPGRADE.md)
 
 ## FAQ and Known Issues
 
@@ -80,7 +84,7 @@
 - [ImunifyAV(+) for ISPmanager](https://docs.imunify360.com/imunifyav/imunifyav_for_ispmanager/index.md)
 - [ImunifyAV(+) for Webuzo](https://docs.imunify360.com/imunifyav/imunifyav_for_webuzo/index.md)
 - [ImunifyAV(+) for OpenPanel](https://docs.imunify360.com/imunifyav/imunifyav_for_openpanel/index.md)
-- [Stand-alone version of ImunifyAV(+) (non-panel, generic panel integration)](https://docs.imunify360.com/imunifyav/stand_alone_mode/index.md)
+- [Stand-alone version of ImunifyAV(+) (non-panel, generic panel integration)](https://docs.imunify360.com/imunifyav/stand_alone_mode/index.md): every ImunifyAV integration.conf option and script format, for custom control panels and servers without a panel
 - [Command-Line Interface](https://docs.imunify360.com/imunifyav/cli/index.md)
 - [Config File Description](https://docs.imunify360.com/imunifyav/config_file_description/index.md)
 - [FAQ and Known Issues](https://docs.imunify360.com/imunifyav/faq_and_known_issues/index.md)
@@ -112,6 +116,10 @@
 
 - [Imunify Security Plugin for WordPress: Site Owner Guide](https://docs.imunify360.com/wordpress_plugin/index.md)
 - [Imunify Security Plugin for WordPress: Hosting Provider Guide](https://docs.imunify360.com/wordpress_plugin/hosting_providers/index.md)
+
+## Integration resources
+
+- [imunify360-cp-integrator](https://github.com/cloudlinux/imunify360-cp-integrator): source of the cp-integrator agent skill, which builds the generic panel integration (integration.conf and the integration scripts) for a control panel on a test server
 
 ---
 
