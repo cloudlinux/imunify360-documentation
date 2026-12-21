@@ -75,7 +75,7 @@
 
 ## ImunifyAV/AV+ Product
 
-- [ImunifyAV(+) for cPanel, Plesk and DirectAdmin](https://docs.imunify360.com/imunifyav/index.md)
+- [ImunifyAV(+)](https://docs.imunify360.com/imunifyav/index.md)
 - [ImunifyAV(+) for Plesk [DEPRECATED]](https://docs.imunify360.com/imunifyav/imunifyav_for_plesk/index.md)
 - [ImunifyAV(+) for ISPmanager](https://docs.imunify360.com/imunifyav/imunifyav_for_ispmanager/index.md)
 - [ImunifyAV(+) for Webuzo](https://docs.imunify360.com/imunifyav/imunifyav_for_webuzo/index.md)

@@ -1,16 +1,17 @@
-# ImunifyAV(+) for cPanel, Plesk and DirectAdmin
+# ImunifyAV(+)
 
 
 ::: tip Note
-This ImunifyAV documentation is applicable for **cPanel**, **Plesk** and **DirectAdmin** control panels only.
+This page covers ImunifyAV and ImunifyAV+ on servers with **cPanel**, **Plesk** or **DirectAdmin**. ImunifyAV(+) also runs with other control panels, including your own, and on servers without a panel: see [custom panels and servers without a panel](/imunifyav/stand_alone_mode/).
 
 :::
 
 * You can find documentation for ImunifyAV for **Plesk (will be deprecated soon)** [here](/imunifyav/imunifyav_for_plesk/).
 * You can find documentation for ImunifyAV for **ISPmanager** [here](https://docs.ispsystem.com/ispmanager6-lite/integrations/integration-with-imunifyav)
-* You can find documentation for **stand-alone (no-panel)** version of ImunifyAV [here](/imunifyav/stand_alone_mode/)
+* You can find documentation for ImunifyAV for **Webuzo** [here](/imunifyav/imunifyav_for_webuzo/) and for **OpenPanel** [here](/imunifyav/imunifyav_for_openpanel/)
+* You can find documentation for ImunifyAV on **custom panels and servers without a panel** [here](/imunifyav/stand_alone_mode/)
 
-ImunifyAV provides malware scanning features for cPanel, Plesk and DirectAdmin control panels.
+ImunifyAV provides malware scanning for Linux servers with cPanel, Plesk, DirectAdmin or a custom control panel, and for servers without a panel.
 
 * [Installation Guide](/imunifyav/#installation-guide)
   * [Requirements](/imunifyav/#requirements)

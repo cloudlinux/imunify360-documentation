@@ -91,7 +91,7 @@ All integrations set in the integration config file like <span class="notranslat
 To specify information about your hosting panel in Imunify360/ImunifyAV, use the `panel_info` option in the `[integration_scripts]` section of `integration.conf` file.
 
 :::warning
-This is a mandatory field and must be specified prior to the start of the installation.
+Set `panel_info` before you run the installer. Today the installer only prints a warning when `panel_info` is missing and goes on; a future version will require it. When `panel_info` is set, the script must be executable and print valid JSON with `data.name` and `data.version`, or the installation stops.
 :::
 
 <div class="notranslate">
@@ -119,7 +119,17 @@ The option should contain a full path to the executable that prints JSON data in
 ```
 </div>
 
-The script can echo or print this information in JSON format, or you could configure the file in order to receive the actual information about the hosting panel in use. In case you don’t have a hosting panel at all, use the following stub file: [get-panel-info.sh](https://github.com/cloudlinux/imunify360-documentation/blob/master/docs/control_panel_integration/get-panel-info.sh)
+The script can echo or print this information in JSON format, or you could configure the file in order to receive the actual information about the hosting panel in use.
+
+The example script [get-panel-info.sh](https://github.com/cloudlinux/imunify360-documentation/blob/master/docs/control_panel_integration/get-panel-info.sh) detects some panels by their open ports. When it finds no panel, or when `nc` is not installed, it prints no `data` object, and the installation stops. On a server without a hosting panel, print a fixed name instead:
+
+<div class="notranslate">
+
+```
+#!/bin/sh
+echo '{"data": {"name": "none", "version": "0"}, "metadata": {"result": "ok"}}'
+```
+</div>
 
 ### 2.2 Integration with web server for serving UI
       
@@ -136,7 +146,9 @@ ui_path = /var/www/vhosts/imunify360/imunify360.hosting.example.com/html/im360
 ```
 </div>
 
-Ensure that the domain you are going to use for the Imunify360 web-based UI refers to this path and that there are no other scripts or files under <span class="notranslate">`ui_path`</span>, to avoid overwriting the files Imunify360 installation will abort.
+Ensure that the domain you are going to use for the Imunify360 web-based UI refers to this path and that there are no other scripts or files under <span class="notranslate">`ui_path`</span>.
+
+The installer requires <span class="notranslate">`ui_path`</span>, also when you do not plan to serve the UI. It stops when <span class="notranslate">`ui_path`</span> is missing from <span class="notranslate">`integration.conf`</span>, when it is a symlink, or when it is a non-empty directory that does not hold an earlier Imunify UI installation. When the directory does not exist, the installer creates it with mode 0700; its parent directory must already exist.
 
 ### 2.3 Web engine and Interaction with ModSecurity
 
@@ -750,21 +762,24 @@ Imunify360 will now protect **only** the users returned by your script.
 
 | | | |
 |-|-|-|
-|Key|Nullable|Description|
-|<span class="notranslate">`id`</span>|<span class="notranslate">`False`</span>|ID of the UNIX account in the system.|
-|<span class="notranslate">`username`</span>|<span class="notranslate">`False`</span>|The name of the UNIX account in the system.|
-|<span class="notranslate">`owner`</span>|<span class="notranslate">`True`</span>|The name of the account owner. The owner can be an administrator (in this case he should be included in the <span class="notranslate">`admins()`</span> output) or a reseller (in this case he should be included in the <span class="notranslate">`resellers()`</span> output).|
-|<span class="notranslate">`locale_code`</span>|<span class="notranslate">`True`</span>|The locale selected by a user.|
-|<span class="notranslate">`email`</span>|<span class="notranslate">`True`</span>|Email of the account user. If there is no email, it should return null.|
-|<span class="notranslate">`domain`</span>|<span class="notranslate">`True`</span>|The main domain of a user.|
-|<span class="notranslate">`package`</span>|<span class="notranslate">`True`</span>|Information about the package to which a user belongs to. If the user doesn’t belong to any package, it should return null.|
-|<span class="notranslate">`package.name`</span>|<span class="notranslate">`False`</span>|The name of the package to which a user belongs to.|
-|<span class="notranslate">`package.owner`</span>|<span class="notranslate">`True`</span>|The owner of the package to which a user belongs to (reseller or administrator).|
+|Key|Required|Description|
+|<span class="notranslate">`username`</span>|Yes|The name of the UNIX account in the system.|
+|<span class="notranslate">`home`</span>|No|The home directory of the account. Imunify360 uses it to tie a user scan, and the events of that scan, to the account. When it is absent, the home directory from <span class="notranslate">`/etc/passwd`</span> is used.|
+|<span class="notranslate">`id`</span>|No|ID of the UNIX account in the system.|
+|<span class="notranslate">`owner`</span>|No|The name of the account owner. The owner can be an administrator (in this case he should be included in the <span class="notranslate">`admins()`</span> output) or a reseller (in this case he should be included in the <span class="notranslate">`resellers()`</span> output).|
+|<span class="notranslate">`locale_code`</span>|No|The locale selected by a user.|
+|<span class="notranslate">`email`</span>|No|Email of the account user. If there is no email, it should return null.|
+|<span class="notranslate">`domain`</span>|No|The main domain of a user.|
+|<span class="notranslate">`package`</span>|No|Information about the package to which a user belongs to. If the user doesn’t belong to any package, it should return null.|
+|<span class="notranslate">`package.name`</span>|Yes, when <span class="notranslate">`package`</span> is set|The name of the package to which a user belongs to.|
+|<span class="notranslate">`package.owner`</span>|No|The owner of the package to which a user belongs to (reseller or administrator).|
+
+Only <span class="notranslate">`username`</span> is required. Other keys are optional.
 
 <div class="notranslate">
 
 ```
-[integration_sctipts]
+[integration_scripts]
 domains = /path/to/get-domains-script.sh
 ```
 </div>
