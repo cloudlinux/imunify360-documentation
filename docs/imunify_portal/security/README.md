@@ -15,7 +15,7 @@ The Portal shows what the agents reported. Make changes in Imunify on the affect
 
 **Which servers reported the same rule?**
 
-1. Open <span class="notranslate">**Security Events → Overview**</span> and select a period. Check the UTC range and the **as of** time under each table title. The latest events may still be arriving.
+1. Open <span class="notranslate">**Security Events → Overview**</span> and select a period. Read the UTC range under each table title. The **as of** label tells you how long ago that range ended. Events after that time are excluded, even if they already appear in <span class="notranslate">**All events**</span>.
 2. In <span class="notranslate">**Most Common Incident Types**</span>, use the filter beside <span class="notranslate">**Plugin**</span> to focus on one source, such as WAF. Each table shows up to eight results and has its own filter.
 3. Check <span class="notranslate">**Servers qty**</span> to see how widespread the activity is. A rule name can cover several rule IDs. Hover over the ID followed by a plus sign to see the list.
 4. Select the number under <span class="notranslate">**Hits**</span>. The Portal opens <span class="notranslate">**All events**</span> with the filters and time range behind that number. Select one server to narrow the results.
@@ -31,7 +31,9 @@ Use <span class="notranslate">**Top Attacker IPs**</span> or <span class="notran
 
 **Where should I look first?** In <span class="notranslate">**Malware → Overview**</span>, check <span class="notranslate">**Top Infected Servers**</span> for servers with the most affected accounts during the selected period. <span class="notranslate">**Top Infected Accounts**</span> ranks accounts by the number of files still reported as infected. The account ranking reflects the latest data even when you change the period.
 
-The infection chart shows the share of infected accounts per UTC day. An account affected on three days appears in each day's count and counts once in the distinct account total for the period. To look for the same malware on other servers, copy a signature from the malware families chart and search for it in <span class="notranslate">**Detections**</span>. The distribution by type compares the current week with the previous week.
+The <span class="notranslate">**Account Infection Rate Over Time**</span> chart shows the share of infected accounts per UTC day. It covers **7 to 15 UTC dates**. If you choose a shorter period, the chart shades the selected dates within the longer trend. The distinct account total covers the dates in the chart caption. An account infected on three days contributes to each daily count and only once to the total.
+
+To look for the same malware elsewhere, hover over a shortened signature in <span class="notranslate">**Top 7 Malware Families**</span> to see the full name. Search for the full signature or a distinctive part in <span class="notranslate">**Detections**</span>. Leave out the dots at the end of a shortened label. The distribution by type compares the current week with the previous week.
 
 **Was a particular file cleaned?**
 
@@ -41,13 +43,16 @@ The infection chart shows the share of infected accounts per UTC day. An account
 
 [![A cleaned file with its detection details expanded and the File History button visible](/images/imunify-portal/malware-detections.png)](/images/imunify-portal/malware-detections.png)
 
-For one scan, open <span class="notranslate">**Servers**</span>, select the server and choose <span class="notranslate">**Malware Scans → View Results**</span> beside a scan with findings. <span class="notranslate">**All retained detections**</span> means the scan or account link uses the available history for that selection. Clear the scan or account filter to choose dates again.
+**What does <span class="notranslate">All retained detections</span> cover?** Check the filter beside that label.
+
+* **Account.** Links from an account or domain show files from the **192 hours (eight days)** before the account counters were last updated. To look further back, open <span class="notranslate">**Malware → Detections**</span> from the sidebar, [choose a date range](/imunify_portal/reports/#choose-a-time-range) and search by server and file path or username.
+* **Scan.** In <span class="notranslate">**Servers**</span>, open the server and its <span class="notranslate">**Malware Scans**</span> tab. Select <span class="notranslate">**View Results**</span> beside a scan with findings. The list shows the results for that scan.
 
 Use the server's [Malware Scanner](/dashboard/#malware-scanner) to start a new scan or [restore a clean version from backup](/dashboard/#how-to-restore-file).
 
 ## Web Protection
 
-On <span class="notranslate">**Web Protection → Overview**</span>, the web application firewall (WAF) and Bot Protection cards show how many servers have each protection enabled. For example, the ModSecurity count excludes servers running ImunifyAV+. Select a bar in the activity charts to inspect the events for that day in <span class="notranslate">**Security Events**</span>.
+On <span class="notranslate">**Web Protection → Overview**</span>, the web application firewall (WAF) and Bot Protection cards show how many servers have each protection enabled. Each card counts only servers whose product includes that protection. Both cards exclude ImunifyAV and ImunifyAV+ servers. When servers are excluded, a note below the count tells you how many. Select a bar in the activity charts to inspect the events for that day in <span class="notranslate">**Security Events**</span>.
 
 [![Web Protection overview with protection status cards and web application firewall activity](/images/imunify-portal/web-protection.png)](/images/imunify-portal/web-protection.png)
 
@@ -79,12 +84,12 @@ Use <span class="notranslate">**Intrusion Detection → Overview**</span> to com
 
 **Why did a login fail?** In <span class="notranslate">**Brute-Force (PAM)**</span>, filter by server, source IP and service, such as SSH. Check events around the reported time.
 
-* <span class="notranslate">**Failed Login**</span> records an unsuccessful attempt. The account name may be a guess. An unlinked name can also mean the Portal could not verify it against the account list.
+* <span class="notranslate">**Failed Login**</span> records an unsuccessful attempt. The account name may be a guess. A name can also appear without a link if the account was created after the latest account report or the Portal could not check the list.
 * <span class="notranslate">**Account Locked**</span>, <span class="notranslate">**IP Locked**</span> and <span class="notranslate">**Account+IP Locked**</span> identify the scope of a lock. Check the server's [PAM protection settings](/dashboard/#pam-brute-force-attack-protection) and confirm whether the lock is still active.
 
 ## Proactive Defense
 
-**Which PHP script triggered protection?** Open <span class="notranslate">**Proactive Defense → Overview**</span>. Coverage includes servers in <span class="notranslate">**Log Only**</span> mode. Use the mode table's <span class="notranslate">**View**</span> link to identify these servers. The activity charts show blocked executions and terminated processes. The Portal has no separate activity chart for log-only reports. Compare the totals above the charts, since the two vertical scales can differ.
+**Which PHP script triggered protection?** Open <span class="notranslate">**Proactive Defense → Overview**</span>. Coverage includes servers in <span class="notranslate">**Log Only**</span> mode. Use the mode table's <span class="notranslate">**View**</span> link to identify these servers. The activity charts show blocked executions and terminated processes. For detections that the agent only logged, check Imunify on the server. The charts and <span class="notranslate">**Detected Events**</span> omit those detections. Compare the totals above the charts, since the two vertical scales can differ.
 
 [![Proactive Defense overview showing the Blocked and Killed charts and protection coverage](/images/imunify-portal/proactive-defense.png)](/images/imunify-portal/proactive-defense.png)
 

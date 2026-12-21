@@ -13,12 +13,12 @@ If a visitor reports an access problem, ask which site they tried to reach, when
 
 1. Open <span class="notranslate">**IP Reputation**</span>, enter the visitor's address and select <span class="notranslate">**Investigate**</span>. Alternatively, select an address under <span class="notranslate">**Top attacker IPs**</span>.
 2. Choose a period that includes the reported time. If you followed an IP link from a log, the report may already show that log's time range. Select the **×** beside the range to choose another period.
-3. Choose the server from <span class="notranslate">**All Servers**</span> if it appears in the results. The selector offers servers where the IP appeared. Check the server and period again after starting a new search.
+3. Choose a server from <span class="notranslate">**All Servers**</span> to narrow the report. The selector lists up to 1,000 servers where the IP had incidents or access attempts during the selected period. If a server recorded only a firewall list decision, keep <span class="notranslate">**All Servers**</span> selected and look for the server in the <span class="notranslate">**Server**</span> column of <span class="notranslate">**Block Log**</span>.
 4. Compare the incident details, firewall decisions and access attempts below. Match the time and, for web requests, the request path to the visitor's report.
 
 The screenshots use fictional activity for `198.51.100.77`.
 
-[![IP Reputation showing incident totals and affected servers for 198.51.100.77](/images/imunify-portal/ip-reputation.png)](/images/imunify-portal/ip-reputation.png)
+[![IP Reputation for 198.51.100.77 showing two WAF rules with 140 and 130 denied hits](/images/imunify-portal/ip-reputation.png)](/images/imunify-portal/ip-reputation.png)
 
 ### Did a rule deny the request?
 
@@ -32,19 +32,22 @@ Use <span class="notranslate">**IP Hits in Incidents**</span> to compare times, 
 
 ### Why does a blacklisted IP have an empty log?
 
-The <span class="notranslate">**Blacklisted**</span> badge reflects a recorded block on **any visible server** today or during the previous 14 UTC dates. Check <span class="notranslate">**Last blocked**</span>, select <span class="notranslate">**All Servers**</span> and adjust the period to include that date. A block on Monday can explain the badge even when Tuesday's log is empty.
+The <span class="notranslate">**Blacklisted**</span> badge and <span class="notranslate">**Last blocked**</span> time use the latest firewall list record across **all visible servers** for today and the previous 14 UTC dates. A decision on Monday can explain the badge even if you are looking at Tuesday's log. A challenge or a whitelist entry can also produce this badge. The timestamp alone cannot confirm a block.
+
+To check what happened, select <span class="notranslate">**All Servers**</span>, include the date shown beside <span class="notranslate">**Last blocked**</span> and find the address in the [Blocked IPs Log](#blocked-ips-log). Read the <span class="notranslate">**Action**</span> column before concluding that the server dropped the traffic.
 
 <span class="notranslate">**Block Log**</span> shows up to 500 recent list decisions. Compare the trigger, lifetime and delist time with <span class="notranslate">**Unblock History**</span>, which shows up to 100 recent removals across servers. Check the [server firewall](/dashboard/#firewall) to see whether the block is still in effect. The Portal cannot change IP lists or port rules in the public beta. If the status is <span class="notranslate">**Unknown**</span> or a section is unavailable, retry before ruling out a block.
 
 ## Blocked IPs Log
 
-Open <span class="notranslate">**Network Protection → Overview**</span> to see daily activity by action. <span class="notranslate">**Recent Blocked IPs**</span> shows up to five recent decisions independently of the selected period. For a specific investigation, open <span class="notranslate">**Blocked IPs Log**</span> and search by IP. You can filter by server, action and triggering plugin.
+Open <span class="notranslate">**Network Protection → Overview**</span> to see daily activity by action. <span class="notranslate">**Recent Blocked IPs**</span> shows up to five recent groups of decisions from today and yesterday in UTC, independently of the selected period. For a specific investigation, open <span class="notranslate">**Blocked IPs Log**</span> and search by IP. You can filter by server, action and triggering plugin.
 
 | Action | What the visitor may experience |
 | --- | --- |
 | <span class="notranslate">Drop</span> | Traffic is dropped. |
 | <span class="notranslate">Captcha</span> | The visitor must complete a challenge. |
 | <span class="notranslate">SplashScreen</span> | The browser receives a verification page. |
+| <span class="notranslate">White</span> | The address was added to a whitelist. Keep <span class="notranslate">**All Actions**</span> selected to include these entries. |
 
 A row groups decisions for one IP, action, plugin and rule. In the example, the first row for `198.51.100.77` groups **five** drops. Expand it to see that the WAF triggered the latest block with a lifetime (<span class="notranslate">TTL</span>) of one day. <span class="notranslate">**Last blocked on**</span> identifies the server of that decision. Select one server to see how many decisions it contributed.
 
@@ -58,7 +61,7 @@ With all servers selected, both <span class="notranslate">Blocked IPs Log</span>
 
 ## RBL Blocks
 
-An external real-time blocklist (RBL) can list an address even if it never contacted your servers. <span class="notranslate">**IP Reputation → RBL Status**</span> shows IPv4 membership by day for the last seven UTC dates, including today. For older periods, check which dates the section covers. <span class="notranslate">**Not covered**</span> means the list history is unavailable for that period.
+An external real-time blocklist (RBL) can list an address even if it never contacted your servers. <span class="notranslate">**IP Reputation → RBL Status**</span> shows which lists included an IPv4 address on each day of the selected period. The Portal keeps the latest seven UTC dates, including today. For a longer report, the section shows only the dates still available. <span class="notranslate">**Not covered**</span> means the entire period falls outside those dates.
 
 To check what your servers dropped, open <span class="notranslate">**Network Protection → RBL Blocks**</span>. Search for the IP and choose a block reason. Each row groups drops for that IP and reason. With all servers selected, the <span class="notranslate">**Server**</span> column names the host that reported the latest drop.
 

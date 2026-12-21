@@ -27,7 +27,7 @@ The Portal evaluates <span class="notranslate">**High Risk**</span> first. With 
 
 * The seven-day infection rate exceeds **both 2% and twice the fleet average**. For a fleet average of 1.5%, the server must exceed 3% to meet this condition.
 * At least five hosting accounts have a critical vulnerability and they represent at least half the server's accounts. A server with 20 accounts needs 10 affected accounts to meet this condition.
-* At least two recommended protections included in the product are disabled. This check covers WAF, Proactive Defense, Malware Scanner, Brute Force Protection and OSSEC. The <span class="notranslate">**Active**</span> count on the overview also includes Bot Protection when the product offers it. Turning off Bot Protection alone does not affect the server’s risk rating.
+* At least two recommended protections are disabled. The Portal checks WAF, Proactive Defense, Malware Scanner, Brute Force Protection and OSSEC. Of these, only Proactive Defense and Brute Force Protection have an on/off state in the report. In practice, both must be off for this condition to apply. ImunifyAV and ImunifyAV+ servers cannot meet this condition. Bot Protection contributes to the <span class="notranslate">**Active**</span> count on the overview but does not affect the risk rating.
 
 If no High Risk condition applies, the default <span class="notranslate">**Warning**</span> conditions include an infection rate above both 1% and 1.5 times the fleet average, one account with a critical vulnerability, or at least two accounts with high-severity vulnerabilities. <span class="notranslate">**Secure**</span> means the server met none of the enabled risk conditions. Individual accounts can still need attention.
 
@@ -56,13 +56,13 @@ Use <span class="notranslate">**Security Activity Over Time**</span> to locate a
 
 ### How the infection rate works
 
-For each day, the Portal counts accounts with confirmed malware once per account. It divides each day's count by the server's current account count, caps the rate at 100% and averages the daily percentages. A day without detections contributes zero. For example, on a server with 100 accounts, daily counts of 3, 0 and 0 give a three-day rate of **1%**.
+For each day, the Portal counts accounts with confirmed malware once per account. It averages the daily counts, including zero for days without detections. It then divides that average by the server's current account count and caps the resulting percentage at 100%. For example, on a server with 100 accounts, daily counts of 3, 0 and 0 give a three-day rate of **1%**.
 
 The server status uses the last seven UTC dates, including today. The <span class="notranslate">**Infection Rate**</span> card uses the number of days in the selected period, rounded up to whole days and ending on its last UTC date. Choose <span class="notranslate">**Last 7 days**</span> to compare it with the server list. Selecting the rate opens the fleet malware overview. Use <span class="notranslate">**Malware Activity**</span> to stay on one server.
 
 ### Check a scan
 
-Open <span class="notranslate">**Malware Scans**</span> to review the scan type, status, objects scanned and results. Choose <span class="notranslate">**View Results**</span> for a scan with detections to [inspect its findings](/imunify_portal/security/#malware). The list shows up to the latest 5,000 scans in the period. Narrow the period to find older scans. The server’s <span class="notranslate">**Ignore List**</span> tab is marked <span class="notranslate">Coming Soon</span>. Start new scans and review exclusions in [Malware Scanner](/dashboard/#malware-scanner) on the server.
+Open <span class="notranslate">**Malware Scans**</span> to review the scan type, status, objects scanned and results. Choose <span class="notranslate">**View Results**</span> for a scan with detections to [inspect its findings](/imunify_portal/security/#malware). The list shows the latest 5,000 scans in the selected period. To find an older scan, choose a range that ends earlier. The server’s <span class="notranslate">**Ignore List**</span> tab is marked <span class="notranslate">Coming Soon</span>. Start new scans and review exclusions in [Malware Scanner](/dashboard/#malware-scanner) on the server.
 
 ## Accounts
 
@@ -72,7 +72,7 @@ By default, an active infection or a critical vulnerability makes an account <sp
 
 [![Hosting account overview with its primary domain, server, malware counts, vulnerabilities and hosted domains](/images/imunify-portal/account-details.png)](/images/imunify-portal/account-details.png)
 
-* **Malware.** A list value of **2 / 5** means two infected items and five cleaned items. Select <span class="notranslate">**Malware Detected**</span> or <span class="notranslate">**Malware Cleaned**</span> on the account overview to inspect all retained detections with that status. The period beside <span class="notranslate">**Recent Malware Activity**</span> applies to the recent list only.
+* **Malware.** A list value of **2 / 5** means two infected items and five cleaned items. The counts cover the **192 hours (eight days)** before the last counter update. Select <span class="notranslate">**Malware Detected**</span> or <span class="notranslate">**Malware Cleaned**</span> to see the files behind that count. The period beside <span class="notranslate">**Recent Malware Activity**</span> applies only to the list on the account page. <span class="notranslate">**View all**</span> opens the [account's eight-day results](/imunify_portal/security/#malware).
 * **Domains.** The overview previews up to five domains, with the primary domain first. Select <span class="notranslate">**View all domains**</span> to see the account's full list.
 * **Vulnerabilities.** The tab counts distinct advisories. Each finding represents a combination of advisory, domain and version. The same issue on two sites can give one vulnerability and two findings. Search by domain or CVE to identify the affected application.
 
@@ -84,15 +84,15 @@ Search by domain, account or server and filter by server or domain type. <span c
 
 Select a domain to see its hosting username, primary domain and server. Under <span class="notranslate">**Quick Actions**</span>, choose <span class="notranslate">**View Account Details**</span> to investigate the user or <span class="notranslate">**View Server Details**</span> to compare other sites on the server.
 
-<span class="notranslate">**With Malware**</span> lists domains whose hosting account has an uncleaned detection. Five domains on one account can all show the same detection. Select <span class="notranslate">**Malware Detections**</span> and check the file path to identify the affected site. <span class="notranslate">**Security Events**</span> opens events for the entire server. Confirm the site and time before attributing an event to the domain.
+<span class="notranslate">**With Malware**</span> lists domains whose hosting account has an uncleaned detection. Five domains on one account can all show the same detection. Select <span class="notranslate">**Malware Detections**</span> to see the account's eight-day results. Check the file path to identify the affected site. <span class="notranslate">**Security Events**</span> opens events for the entire server. Confirm the site and time before attributing an event to the domain.
 
 ## Review server configuration
 
-1. Open <span class="notranslate">**Servers**</span>, select the server and choose <span class="notranslate">**Configuration**</span>. Hover over <span class="notranslate">**Last synced**</span> for the report time. A report can be several hours old.
+1. Open <span class="notranslate">**Servers**</span>, select the server and choose <span class="notranslate">**Configuration**</span>. Hover over <span class="notranslate">**Last synced**</span> for the report time. A report can be hours or days old. Confirm recent changes on the server.
 2. Turn on <span class="notranslate">**Show only settings to review**</span>. In the example, 21 of 28 settings match, leaving seven to review. A setting marked <span class="notranslate">**Not reported**</span> also needs review.
 3. Expand <span class="notranslate">**Raw Configuration**</span> to find the exact keys and values the agent sent.
 
-[![Configuration report with 21 of 28 recommended settings, the last sync and two settings to review](/images/imunify-portal/server-configuration.png)](/images/imunify-portal/server-configuration.png)
+[![Configuration report showing the last sync, 21 of 28 settings matching recommendations and two of the seven settings to review](/images/imunify-portal/server-configuration.png)](/images/imunify-portal/server-configuration.png)
 
 The comparison covers settings for the installed product. A protection marked <span class="notranslate">**Not in ImunifyAV+**</span> on the overview falls outside that product. <span class="notranslate">**Disabled**</span> on a switch in the configuration means the agent reported it as off. An included protection can be active and still differ from the recommendation. For example, Proactive Defense in `LOG` mode records events, while the recommended `KILL` mode stops malicious PHP processes.
 

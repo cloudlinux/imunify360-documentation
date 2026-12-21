@@ -27,20 +27,20 @@ Some reports count whole UTC dates. For example, the fleet-wide [Blocked IPs Log
 
 Most history covers today and the previous 14 calendar days in UTC. A single report can span **up to 14 days**. For example, at noon UTC on May 15, the last 14 days reach back to noon on May 1. That interval touches 15 calendar dates.
 
-The agent reports activity to Imunify. Events usually appear within minutes, but delivery can take longer. If a table shows an **as of** time, use that time when checking how much of the day the report includes. A daily chart can include partial days at either end.
+The agent reports activity to Imunify. Events usually appear within minutes, but delivery can take longer. On <span class="notranslate">**Security Events → Overview**</span>, the **as of** label shows the age of the data. The UTC range beside it ends at the last instant counted, which can be hours before the time you open the report. A daily chart can include partial days at either end.
 
-Inventory and protection status reflect the latest available reports. Changing the activity period does not reconstruct the inventory on a past date. A configuration report can be several hours old. Check <span class="notranslate">**Last synced**</span> on the [server's Configuration tab](/imunify_portal/fleet/#review-server-configuration) and confirm recent changes on the server.
+Inventory and protection status reflect the latest available reports. Changing the activity period does not reconstruct the inventory on a past date. A configuration report can be hours or days old. Check <span class="notranslate">**Last synced**</span> on the [server's Configuration tab](/imunify_portal/fleet/#review-server-configuration) and confirm recent changes on the server.
 
 ## Filter and compare results
 
 Start with the server and period, then narrow the results by the fields available on that page. For example, in <span class="notranslate">**Security Events → All events**</span>, select a server and severity, then search for a rule name or IP. Wait for the list and its footer to update. Some searches require at least three characters.
 
-* **Sort** by selecting a sortable column heading. Use the arrow to check the direction and select the heading again to reverse it.
+* **Sort** by selecting a sortable column heading. Use the arrow to check the direction. Select the heading again to change the order. Some tables return to their default order after you cycle through both directions.
 * **Clear a filter** using the **×** beside it or choosing the corresponding **All** option. Check for additional filters inherited from the link you followed, such as a plugin or rule name.
 * **Check the unit** beside the total. The [events list](/imunify_portal/security/#investigate-security-events) paginates events and also reports hits. [Access Attempts](/imunify_portal/network/#access-attempts) shows event rows and the number of times the activity occurred.
 * **Check the scope** when switching tabs. A domain can lead to detections for its whole hosting account or events for its whole server. Check the active filters on the page you opened.
 
-A report marked partial may be missing some records. If a section is unavailable, retry before treating an empty area as evidence that nothing happened.
+If part of a report is unavailable, retry before interpreting the results. For example, an IP Reputation report can show incidents even when its block log failed to load. Check the log again before ruling out a firewall block.
 
 ## Customize a table
 
