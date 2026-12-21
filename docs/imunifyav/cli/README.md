@@ -5,7 +5,7 @@
 ImunifyAV(+) command-line interface (CLI) makes working with ImunifyAV(+) basics and features from your terminal even simpler.
 
 ::: tip Note
-CLI commands are available only for cPanel and DirectAdmin control panels. Plesk and ISPmanager CLI support is coming soon.
+The `imunify-antivirus` CLI is installed with ImunifyAV(+) and works on cPanel, Plesk, DirectAdmin, [custom panels and servers without a panel](/imunifyav/stand_alone_mode/).
 :::
 
 #### Usage
@@ -865,6 +865,10 @@ There are two script examples you can download:
 * [Python script](/hook_script.py)
 
 You can use these scripts as a reference and customize them.
+
+:::tip Note
+The Python example is shared with Imunify360. Its `REALTIME_MALWARE_FOUND` and `SCRIPT_BLOCKED` handlers never run on ImunifyAV(+), which does not generate these events. Its first line points to `/opt/alt/python38/bin/python3`, which exists only on CloudLinux OS; on other systems, point it to another Python 3 interpreter, such as `/usr/bin/python3`.
+:::
 
 :::warning Note
 Set the `+x` bits to your script file to make it executable. Your script also has to be readable by the special <span class="notranslate">`_imunify`</span> user, so make sure of setting group's permission accordingly:
