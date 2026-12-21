@@ -84,6 +84,8 @@ If your server's settings differ from the recommended, the Imunify Advisor will 
 </div>
 
 
+To see reporting servers in your CloudLinux Network account without adding server keys, [sign in to the hosted Imunify Portal](/imunify_portal/#sign-in-with-cln). The steps below apply to the Dashboard in your server control panel.
+
 <span class="notranslate">Dashboard</span> can display Imunify360 performance data for a number of specified servers. 
 * You can add a specified server using its server key – a unique server id that identifies an installed Imunify360 instance.
 

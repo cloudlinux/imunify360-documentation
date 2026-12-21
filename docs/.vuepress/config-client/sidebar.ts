@@ -75,6 +75,21 @@ export default {
                 ]
             },
         ],
+        '/imunify_portal/': [
+            {
+                collapsable: false,
+                children: [
+                    ["/imunify_portal/", "Getting started"],
+                    ["/imunify_portal/dashboard/", "Dashboard"],
+                    ["/imunify_portal/fleet/", "Servers, accounts and domains"],
+                    ["/imunify_portal/security/", "Security operations"],
+                    ["/imunify_portal/network/", "Network protection and IP reputation"],
+                    ["/imunify_portal/software/", "Software inventory"],
+                    ["/imunify_portal/reports/", "Working with reports"],
+                    ["/imunify_portal/troubleshooting/", "Troubleshooting and common scenarios"]
+                ]
+            },
+        ],
         '/user_interface/': [
             {
                 collapsable: false,
