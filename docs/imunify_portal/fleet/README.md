@@ -5,14 +5,14 @@ description: See why a server or hosting account has a risk rating, find the sit
 
 # Servers, accounts and domains
 
-Choose the starting point that matches the information you have. Open <span class="notranslate">**Servers**</span> for a hostname or server IP, <span class="notranslate">**Accounts**</span> for a hosting username, or <span class="notranslate">**Domains**</span> for a website. A server can host many accounts, and one account can own several domains. The links between these pages let you check how far a problem extends.
+Open <span class="notranslate">**Servers**</span> for a hostname or server IP, <span class="notranslate">**Accounts**</span> for a hosting username, or <span class="notranslate">**Domains**</span> for a website. One server can host many accounts, each with several domains.
 
 [[toc]]
 
 ## Servers
 
 1. Open <span class="notranslate">**Servers**</span> and search by name, IP address or full server ID. Use the control panel filter to narrow the results.
-2. If you have several CLN accounts, check the <span class="notranslate">**CLN Account**</span> filter. If it is locked to one account, choose <span class="notranslate">**All accounts**</span> in <span class="notranslate">**Account settings**</span> and save before comparing servers across accounts.
+2. If you have several CLN accounts, check the <span class="notranslate">**CLN Account**</span> filter. If it is locked to one account, choose <span class="notranslate">**All Accounts**</span> in <span class="notranslate">**Account Settings**</span> and save before comparing servers across accounts.
 3. Select <span class="notranslate">**High Risk**</span> or <span class="notranslate">**Warning**</span> to focus on those servers. Select a server name to open its <span class="notranslate">**Overview**</span>. To go straight to settings that need review, select the fraction in <span class="notranslate">**Config Compliance**</span>.
 
 [![Servers list with the control panel, product, infection rate, configuration compliance, account count and status for each server](/images/imunify-portal/servers.png)](/images/imunify-portal/servers.png)
@@ -27,7 +27,7 @@ The Portal evaluates <span class="notranslate">**High Risk**</span> first. With 
 
 * The seven-day infection rate exceeds **both 2% and twice the fleet average**. For a fleet average of 1.5%, the server must exceed 3% to meet this condition.
 * At least five hosting accounts have a critical vulnerability and they represent at least half the server's accounts. A server with 20 accounts needs 10 affected accounts to meet this condition.
-* At least two recommended protections are disabled. The Portal checks WAF, Proactive Defense, Malware Scanner, Brute Force Protection and OSSEC. Of these, only Proactive Defense and Brute Force Protection have an on/off state in the report. In practice, both must be off for this condition to apply. ImunifyAV and ImunifyAV+ servers cannot meet this condition. Bot Protection contributes to the <span class="notranslate">**Active**</span> count on the overview but does not affect the risk rating.
+* At least two recommended protections are disabled. The Portal checks WAF, Proactive Defense, Malware Scanner, Brute Force Protection and OSSEC. Only Proactive Defense and Brute Force Protection report an on/off state, so both must be off. This condition cannot apply to ImunifyAV or ImunifyAV+. Bot Protection contributes to the <span class="notranslate">**Active**</span> count but does not affect the risk rating.
 
 If no High Risk condition applies, the default <span class="notranslate">**Warning**</span> conditions include an infection rate above both 1% and 1.5 times the fleet average, one account with a critical vulnerability, or at least two accounts with high-severity vulnerabilities. <span class="notranslate">**Secure**</span> means the server met none of the enabled risk conditions. Individual accounts can still need attention.
 
@@ -48,7 +48,7 @@ Open a server and select <span class="notranslate">**Activity**</span>. Choose a
 | Card | What to check |
 | --- | --- |
 | <span class="notranslate">**Incidents**</span> | Open the event list to identify which rules triggered. |
-| <span class="notranslate">**Network Protection**</span> | Check the [Blocked IPs Log](/imunify_portal/network/) for drops and challenges. |
+| <span class="notranslate">**Network Protection**</span> | Check the [Blocked IPs Log](/imunify_portal/network/) for the server’s decisions, including challenges. Check the [IP status](/imunify_portal/network/#what-does-the-ip-status-mean) separately. |
 | <span class="notranslate">**Proactive Defense**</span> | Compare the total number of detections with the number blocked. |
 | <span class="notranslate">**Malware Activity**</span> | Read the two counts as infected and cleaned. Open the list to check paths and timestamps. |
 
@@ -88,7 +88,7 @@ Select a domain to see its hosting username, primary domain and server. Under <s
 
 ## Review server configuration
 
-1. Open <span class="notranslate">**Servers**</span>, select the server and choose <span class="notranslate">**Configuration**</span>. Hover over <span class="notranslate">**Last synced**</span> for the report time. A report can be hours or days old. Confirm recent changes on the server.
+1. Open <span class="notranslate">**Servers**</span>, select the server and choose <span class="notranslate">**Configuration**</span>. Hover over <span class="notranslate">**Last synced**</span> for the report time. The agent sends a report at startup, every eight hours and when settings change. Confirm recent changes on the server if the report is old.
 2. Turn on <span class="notranslate">**Show only settings to review**</span>. In the example, 21 of 28 settings match, leaving seven to review. A setting marked <span class="notranslate">**Not reported**</span> also needs review.
 3. Expand <span class="notranslate">**Raw Configuration**</span> to find the exact keys and values the agent sent.
 

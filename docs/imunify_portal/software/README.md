@@ -5,9 +5,9 @@ description: Find installed versions of web applications, plugins and themes. Re
 
 # Software inventory
 
-Use <span class="notranslate">**Software Inventory**</span> to answer two questions when a vendor publishes a security advisory. Which versions do your servers run? Which sites need attention?
+Use <span class="notranslate">**Software Inventory**</span> to find which versions your servers run and which sites need attention.
 
-The inventory shows which versions your servers last reported. Each row represents one application and version. If a plugin has two versions installed across 40 servers, it takes two rows in the inventory. The [Dashboard](/imunify_portal/dashboard/) also counts each vulnerable version once.
+Each row represents one reported application and version. Two versions of a plugin across 40 servers take two rows. The [Dashboard](/imunify_portal/dashboard/) also counts each vulnerable version once.
 
 [[toc]]
 
@@ -16,11 +16,11 @@ The inventory shows which versions your servers last reported. Each row represen
 1. Open <span class="notranslate">**Software Inventory**</span> and select <span class="notranslate">**Vulnerable**</span>. You can also start from the <span class="notranslate">**Vulnerable Software**</span> card on the Dashboard.
 2. Enter at least three characters of the software name. If the advisory concerns a plugin, choose <span class="notranslate">**Plugin**</span> under <span class="notranslate">**All Types**</span>. The other options cover content management systems (CMS), themes, scripts and other software.
 3. Check <span class="notranslate">**Platform**</span> and <span class="notranslate">**Version**</span> against the advisory. If you cannot find a version, select <span class="notranslate">**All**</span> to include versions with no known vulnerabilities in the current catalog.
-4. The list opens with the most installations first. To restore this order after sorting by another column, select <span class="notranslate">**Installations**</span> until the arrow points down. Use the row's <span class="notranslate">**Servers**</span> action to identify the hosts to update.
+4. The list opens with the most installations first. The down arrow on <span class="notranslate">**Installations**</span> shows that order. Select the heading to reverse it. <span class="notranslate">**Table settings → Reset**</span> restores the default order and layout. Choose <span class="notranslate">**Servers**</span> on a row to identify the hosts to update.
 
 The screenshots use fictional data. In the second row, the demo plugin **Mass Findings 1.0.0** has **120 installations** on a single server under one hosting account. One advisory applies to that version.
 
-[![Software Inventory showing 120 installations of Mass Findings 1.0.0 under one account on one server](/images/imunify-portal/software-inventory.png)](/images/imunify-portal/software-inventory.png)
+[![Software Inventory sorted by Installations, with 120 copies of Mass Findings 1.0.0 on one server](/images/imunify-portal/software-inventory.png)](/images/imunify-portal/software-inventory.png)
 
 ## Read the risk status
 

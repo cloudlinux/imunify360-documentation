@@ -5,7 +5,7 @@ description: Choose UTC dates, compare totals, filter and sort records, customiz
 
 # Working with reports
 
-Before comparing two numbers, check the selected CLN account, server, dates and unit. For example, one rule can have thousands of hits across the fleet and just two event rows on a particular server.
+Check the CLN account, server, dates and unit before comparing report totals.
 
 [[toc]]
 
@@ -27,9 +27,9 @@ Some reports count whole UTC dates. For example, the fleet-wide [Blocked IPs Log
 
 Most history covers today and the previous 14 calendar days in UTC. A single report can span **up to 14 days**. For example, at noon UTC on May 15, the last 14 days reach back to noon on May 1. That interval touches 15 calendar dates.
 
-The agent reports activity to Imunify. Events usually appear within minutes, but delivery can take longer. On <span class="notranslate">**Security Events → Overview**</span>, the **as of** label shows the age of the data. The UTC range beside it ends at the last instant counted, which can be hours before the time you open the report. A daily chart can include partial days at either end.
+The agent reports activity to Imunify. Events often appear within 4 to 15 minutes. Delays can be longer. On <span class="notranslate">**Security Events → Overview**</span>, the **as of** label shows the age of the data. The UTC range beside it ends at the last instant counted, which can be hours before the time you open the report. A daily chart can include partial days at either end.
 
-Inventory and protection status reflect the latest available reports. Changing the activity period does not reconstruct the inventory on a past date. A configuration report can be hours or days old. Check <span class="notranslate">**Last synced**</span> on the [server's Configuration tab](/imunify_portal/fleet/#review-server-configuration) and confirm recent changes on the server.
+Inventory and protection status reflect the latest available reports. Changing the activity period does not reconstruct the inventory on a past date. A new configuration report typically reaches the data store within a minute or two of receipt. The server list can take up to five more minutes to refresh. Check <span class="notranslate">**Last synced**</span> on the [server's Configuration tab](/imunify_portal/fleet/#review-server-configuration) and confirm recent changes on the server.
 
 ## Filter and compare results
 
@@ -40,7 +40,9 @@ Start with the server and period, then narrow the results by the fields availabl
 * **Check the unit** beside the total. The [events list](/imunify_portal/security/#investigate-security-events) paginates events and also reports hits. [Access Attempts](/imunify_portal/network/#access-attempts) shows event rows and the number of times the activity occurred.
 * **Check the scope** when switching tabs. A domain can lead to detections for its whole hosting account or events for its whole server. Check the active filters on the page you opened.
 
-If part of a report is unavailable, retry before interpreting the results. For example, an IP Reputation report can show incidents even when its block log failed to load. Check the log again before ruling out a firewall block.
+If a section fails to load, use <span class="notranslate">**Retry**</span> where available. For example, IP Reputation can show incidents while the block log is unavailable. Retry the log before ruling out a firewall block.
+
+When you open a result in the same tab, use the list link in the breadcrumb or the browser’s Back button to return to the same filters, sort order and page.
 
 ## Customize a table
 
@@ -64,4 +66,8 @@ Drag a heading to reorder columns or drag its right edge to resize it where avai
 
 The per-file limit depends on the table. <span class="notranslate">**Servers**</span> allows 10,000 rows and <span class="notranslate">**Accounts**</span> allows 250,000. If the total exceeds the limit, use separate filters or non-overlapping date ranges and export each group. Moving to the next page and exporting again would repeat the first rows.
 
-Check the CSV headers and UTC timestamps before sharing a report. Remove any customer information the recipient does not need.
+CSV files use English headings and status labels in every interface language. Times are in UTC.
+
+[Access Attempts](/imunify_portal/network/#access-attempts) exports up to 10,000 rows. The file adds 16 columns after the visible ones, regardless of the window width. They include the agent time, first seen time, destination ports, packet counts by protocol and TCP flag counts. Packet fields are empty for WebShield requests.
+
+Remove unrelated customer information before sharing a report.

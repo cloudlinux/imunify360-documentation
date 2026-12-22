@@ -5,9 +5,9 @@ description: Trace a security event to a server, check malware cleanup history a
 
 # Security operations
 
-Start with <span class="notranslate">**Security Events**</span> to see which rules trigger most often across your servers. If you already have a file path, a failed login or a specific web request to investigate, go directly to the relevant section below. If a visitor cannot reach a site, follow the [blocked website checklist](/imunify_portal/troubleshooting/#my-website-is-blocked).
+Use <span class="notranslate">**Security Events**</span> to find the most frequent rules. For a visitor who cannot reach a site, follow the [blocked website checklist](/imunify_portal/troubleshooting/#my-website-is-blocked).
 
-The Portal shows what the agents reported. Make changes in Imunify on the affected server. Controls marked <span class="notranslate">**Coming Soon**</span> have no effect on the server.
+Make changes in Imunify on the affected server. Controls marked <span class="notranslate">**Coming Soon**</span> have no effect.
 
 [[toc]]
 
@@ -17,15 +17,15 @@ The Portal shows what the agents reported. Make changes in Imunify on the affect
 
 1. Open <span class="notranslate">**Security Events → Overview**</span> and select a period. Read the UTC range under each table title. The **as of** label tells you how long ago that range ended. Events after that time are excluded, even if they already appear in <span class="notranslate">**All events**</span>.
 2. In <span class="notranslate">**Most Common Incident Types**</span>, use the filter beside <span class="notranslate">**Plugin**</span> to focus on one source, such as WAF. Each table shows up to eight results and has its own filter.
-3. Check <span class="notranslate">**Servers qty**</span> to see how widespread the activity is. A rule name can cover several rule IDs. Hover over the ID followed by a plus sign to see the list.
+3. Check <span class="notranslate">**Servers Qty**</span> to see how widespread the activity is. A rule name can cover several rule IDs. Hover over the ID followed by a plus sign to see the list.
 4. Select the number under <span class="notranslate">**Hits**</span>. The Portal opens <span class="notranslate">**All events**</span> with the filters and time range behind that number. Select one server to narrow the results.
 5. Expand an event to check the rule ID, scanner and message. For web requests, check the host, request URI and HTTP method when available. To change the period, select the **×** beside <span class="notranslate">**Overview window**</span>. The other filters stay in place.
 
-Each row represents one **event**. The agent can group repeated occurrences into one event. The <span class="notranslate">**Count**</span> column tells you how many **hits** it represents. In this example, the server reported **2 events** with **438 + 714 = 1,152 hits**. The footer gives both totals for all matching rows.
+An **event** is one row. Its <span class="notranslate">**Count**</span> includes repeated **hits** grouped by the agent. The two rows below have counts of 438 and 714. The footer shows **2 events** and **1,152 hits**.
 
 [![All events filtered by server and WAF rule, with counts of 438 and 714 and a footer showing 2 events and 1,152 hits](/images/imunify-portal/filtered-events.png)](/images/imunify-portal/filtered-events.png)
 
-Use <span class="notranslate">**Top Attacker IPs**</span> or <span class="notranslate">**Most Attacked Servers**</span> to start with an address or server instead. Select its hit count to see the events. Selecting the IP address itself opens <span class="notranslate">**IP Reputation**</span>. A rule can trigger many times without the firewall blocking the source IP. Look for a block record on the same server at the time of the request before attributing an outage to the firewall.
+In <span class="notranslate">**Top Attacker IPs**</span> and <span class="notranslate">**Most Attacked Servers**</span>, select a hit count to see the events. Selecting an IP opens [IP Reputation](/imunify_portal/network/). Check the firewall action separately. A rule match alone does not establish a block.
 
 ## Malware
 
@@ -62,7 +62,7 @@ On <span class="notranslate">**Web Protection → Overview**</span>, the web app
 
 ## WordPress WAF
 
-**Does a site have protection?** On <span class="notranslate">**WordPress WAF → Overview**</span>, <span class="notranslate">**Servers Enabled**</span> counts servers that last reported the setting enabled. <span class="notranslate">**Sites Protected**</span> counts WordPress sites with the Imunify Security plugin. Both show current coverage. The mode banner summarizes what happened to requests during the selected period. <span class="notranslate">**Partly blocking**</span> means some events were blocked and others logged.
+**Does a site have protection?** On <span class="notranslate">**WordPress WAF → Overview**</span>, <span class="notranslate">**Servers Enabled**</span> counts servers that last reported the setting enabled. <span class="notranslate">**Sites Protected**</span> counts WordPress sites with the Imunify Security plugin. Both show current coverage. A dash means there are no sites or servers to measure. A value of 0% means none of those counted has protection. The mode banner summarizes what happened to requests during the selected period. <span class="notranslate">**Partly blocking**</span> means some events were blocked and others logged.
 
 [![WordPress WAF overview showing server and site coverage alongside incident counts](/images/imunify-portal/wordpress-waf.png)](/images/imunify-portal/wordpress-waf.png)
 
@@ -80,7 +80,7 @@ Use <span class="notranslate">**Intrusion Detection → Overview**</span> to com
 
 [![Intrusion Detection overview showing OSSEC and brute-force protection coverage and alert activity](/images/imunify-portal/intrusion-detection.png)](/images/imunify-portal/intrusion-detection.png)
 
-**What triggered a system alert?** In <span class="notranslate">**OSSEC Alerts**</span>, select the server and search by IP or event text. Filter by severity and expand the row for the rule ID, event name and available alert details. Follow the IP link to check for other activity from that address.
+**What triggered a system alert?** In <span class="notranslate">**OSSEC Alerts**</span>, select the server and search by IP or event text. Filter by severity and expand the row for the rule ID, event name and available alert details. If the IP is missing, the row shows a dash and offers no IP actions. Otherwise, follow the IP link to check related activity.
 
 **Why did a login fail?** In <span class="notranslate">**Brute-Force (PAM)**</span>, filter by server, source IP and service, such as SSH. Check events around the reported time.
 
@@ -95,6 +95,6 @@ Use <span class="notranslate">**Intrusion Detection → Overview**</span> to com
 
 1. Open <span class="notranslate">**Detected Events**</span> and select the server. To search by site, switch the search field from <span class="notranslate">**General**</span> to <span class="notranslate">**Domain**</span>. General searches paths, descriptions, accounts and IPs.
 2. Check <span class="notranslate">**Action**</span>. <span class="notranslate">**Blocked**</span> means execution was prevented. <span class="notranslate">**Killed**</span> means a running process was terminated.
-3. Expand the row for the full script path and description. Select the address under <span class="notranslate">**First Call IP**</span> to investigate the source of the first call to the script.
+3. Expand the row for the full script path and description. When available, select <span class="notranslate">**First Call IP**</span> to investigate the source.
 
 To include full paths in a [CSV export](/imunify_portal/reports/), enable <span class="notranslate">**Table settings → Columns → Script Path**</span>. Review the operating mode and any ignore rules in [Proactive Defense on the server](/dashboard/#proactive-defense).

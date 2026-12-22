@@ -46,9 +46,9 @@ Choose the period beside the search box. In <span class="notranslate">**Security
 | <span class="notranslate">WAF Incidents</span> or <span class="notranslate">WordPress WAF Incidents</span> | The incident list for the corresponding firewall |
 | <span class="notranslate">OSSEC Detections</span> | OSSEC alerts under Intrusion Detection |
 | <span class="notranslate">Brute Force Incidents</span> or <span class="notranslate">Bot Protection Incidents</span> | Security events filtered by type |
-| <span class="notranslate">IP Blocks Applied</span> | The Blocked IPs Log for the whole UTC days covered by the period |
+| <span class="notranslate">IP Blocks Applied</span> | The Blocked IPs Log, including challenges, for the whole UTC days covered by the period |
 
-To see which rule, IP or server accounted for the most hits, select one of the three rankings below the totals. Each opens <span class="notranslate">**Security Events → Overview**</span>. Each ranking shows the row with the most hits for a single plugin. An IP can appear in separate rows for different plugins.
+To see which rule, IP or server accounted for the most hits, select one of the three rankings below the totals. Each opens <span class="notranslate">**Security Events → Overview**</span>. Each ranking shows the row with the most hits for a single plugin. One IP can appear under several plugins. Top attacker rankings exclude loopback and IPv6 link-local addresses.
 
 A single event can contain several hits. When comparing an incident tile with its [events list](/imunify_portal/security/), use the event total. When following a ranking, use the hits total. If a read fails, retry before interpreting a missing value as zero.
 
