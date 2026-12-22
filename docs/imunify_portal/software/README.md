@@ -18,9 +18,9 @@ Each row represents one reported application and version. Two versions of a plug
 3. Check <span class="notranslate">**Platform**</span> and <span class="notranslate">**Version**</span> against the advisory. If you cannot find a version, select <span class="notranslate">**All**</span> to include versions with no known vulnerabilities in the current catalog.
 4. The list opens with the most installations first. The down arrow on <span class="notranslate">**Installations**</span> shows that order. Select the heading to reverse it. <span class="notranslate">**Table settings → Reset**</span> restores the default order and layout. Choose <span class="notranslate">**Servers**</span> on a row to identify the hosts to update.
 
-The screenshots use fictional data. In the second row, the demo plugin **Mass Findings 1.0.0** has **120 installations** on a single server under one hosting account. One advisory applies to that version.
+In the demo, **Gravity Forms 2.4.16** has 24 installations on 24 servers. The Portal identified 18 hosting accounts. **+6** flags [unattributed installations](#affected-accounts).
 
-[![Software Inventory sorted by Installations, with 120 copies of Mass Findings 1.0.0 on one server](/images/imunify-portal/software-inventory.png)](/images/imunify-portal/software-inventory.png)
+[![Software Inventory showing 24 installations of Gravity Forms 2.4.16, 18 accounts and six unattributed installations](/images/imunify-portal/software-inventory.png)](/images/imunify-portal/software-inventory.png)
 
 ## Read the risk status
 
@@ -36,9 +36,11 @@ Under <span class="notranslate">**Vulnerable**</span>, the severity filter uses 
 
 ## Check a vulnerability
 
-Select an inventory row to open the version's details. On the <span class="notranslate">**Vulnerabilities**</span> tab, compare the severity, application and vulnerability title. The Portal uses the <span class="notranslate">Imunify Threat Intelligence</span> catalog. Open a linked <span class="notranslate">**Vuln ID**</span> to read the advisory. A linked <span class="notranslate">**CVE**</span> opens the National Vulnerability Database. An advisory can appear without a CVE.
+Select an inventory row to open the version's details. On the <span class="notranslate">**Vulnerabilities**</span> tab, check the severity, application and vulnerability title from the Imunify Threat Intelligence catalog.
 
-[![Mass Findings version 1.0.0 with one vulnerability listed on the Vulnerabilities tab](/images/imunify-portal/software-details.png)](/images/imunify-portal/software-details.png)
+If <span class="notranslate">**Vuln ID**</span> is a link, select it to read the advisory. A linked <span class="notranslate">**CVE**</span> opens the National Vulnerability Database. An advisory can appear without a CVE.
+
+[![Gravity Forms 2.4.16 with a linked CVE and 18 affected accounts on the Vulnerabilities tab](/images/imunify-portal/software-details.png)](/images/imunify-portal/software-details.png)
 
 A catalog match identifies potential exposure. To investigate a suspected compromise, check [security events and malware detections](/imunify_portal/security/) for the affected server and hosting account.
 
@@ -59,4 +61,4 @@ Open <span class="notranslate">**Servers**</span>, select a server and choose <s
 * <span class="notranslate">**Installations**</span> and <span class="notranslate">**Accounts**</span> count only that server. Use the row's <span class="notranslate">**Accounts**</span> action to keep the server filter.
 * The risk and vulnerability count describe the version wherever it is installed. Opening the version details or choosing <span class="notranslate">**Servers**</span> shows the version across your visible servers.
 
-Use [CSV export](/imunify_portal/reports/) to prepare a list for the administrator. After updating the software on the affected sites, check the reported versions again once the inventory refreshes.
+Use [CSV export](/imunify_portal/reports/) to prepare a list for the administrator. After an update, check the installed version again. The Portal checks for vulnerabilities on an hourly schedule, so the findings can take longer to refresh than the inventory.

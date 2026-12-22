@@ -40,7 +40,7 @@ Start with the server and period, then narrow the results by the fields availabl
 * **Check the unit** beside the total. The [events list](/imunify_portal/security/#investigate-security-events) paginates events and also reports hits. [Access Attempts](/imunify_portal/network/#access-attempts) shows event rows and the number of times the activity occurred.
 * **Check the scope** when switching tabs. A domain can lead to detections for its whole hosting account or events for its whole server. Check the active filters on the page you opened.
 
-If a section fails to load, use <span class="notranslate">**Retry**</span> where available. For example, IP Reputation can show incidents while the block log is unavailable. Retry the log before ruling out a firewall block.
+If a section fails to load, use <span class="notranslate">**Retry**</span> where available. If <span class="notranslate">**IP Reputation**</span> shows incidents but the <span class="notranslate">**Block Log**</span> is unavailable, reload the page and check the filters again. A missing log cannot rule out a firewall block.
 
 When you open a result in the same tab, use the list link in the breadcrumb or the browser’s Back button to return to the same filters, sort order and page.
 
@@ -52,7 +52,7 @@ Open <span class="notranslate">**Table settings**</span> at the right of the fil
 | --- | --- |
 | <span class="notranslate">**Layout**</span> | Select <span class="notranslate">Compact</span>, <span class="notranslate">Comfortable</span> or <span class="notranslate">Spacious</span> row spacing. |
 | <span class="notranslate">**Columns**</span> | Show or hide optional fields. For example, add the script path before exporting Proactive Defense events. |
-| <span class="notranslate">**Reset**</span> | Restore the table's default layout. |
+| <span class="notranslate">**Reset**</span> | Restore the table's default layout, sort order and page size. |
 
 Drag a heading to reorder columns or drag its right edge to resize it where available. The browser remembers the layout for that table. <span class="notranslate">**Rows per page**</span> controls how many rows you see at once. You choose the number to download separately.
 

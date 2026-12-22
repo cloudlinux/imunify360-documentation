@@ -7,7 +7,7 @@ description: Trace a security event to a server, check malware cleanup history a
 
 Use <span class="notranslate">**Security Events**</span> to find the most frequent rules. For a visitor who cannot reach a site, follow the [blocked website checklist](/imunify_portal/troubleshooting/#my-website-is-blocked).
 
-Make changes in Imunify on the affected server. Controls marked <span class="notranslate">**Coming Soon**</span> have no effect.
+Actions marked <span class="notranslate">**soon**</span> are unavailable. Make changes in Imunify on the affected server.
 
 [[toc]]
 
@@ -25,11 +25,11 @@ An **event** is one row. Its <span class="notranslate">**Count**</span> includes
 
 [![All events filtered by server and WAF rule, with counts of 438 and 714 and a footer showing 2 events and 1,152 hits](/images/imunify-portal/filtered-events.png)](/images/imunify-portal/filtered-events.png)
 
-In <span class="notranslate">**Top Attacker IPs**</span> and <span class="notranslate">**Most Attacked Servers**</span>, select a hit count to see the events. Selecting an IP opens [IP Reputation](/imunify_portal/network/). Check the firewall action separately. A rule match alone does not establish a block.
+Select a hit count in <span class="notranslate">**Top Attacker IPs**</span> or <span class="notranslate">**Most Attacked Servers**</span> to see events. Select an attacker IP for [IP Reputation](/imunify_portal/network/). Check the firewall action separately. A rule match alone does not establish a block.
 
 ## Malware
 
-**Where should I look first?** In <span class="notranslate">**Malware → Overview**</span>, check <span class="notranslate">**Top Infected Servers**</span> for servers with the most affected accounts during the selected period. <span class="notranslate">**Top Infected Accounts**</span> ranks accounts by the number of files still reported as infected. The account ranking reflects the latest data even when you change the period.
+<span class="notranslate">**Malware → Overview**</span> ranks <span class="notranslate">**Top Infected Servers**</span> by affected accounts in the selected period. <span class="notranslate">**Top Infected Accounts**</span> always counts uncleaned files detected in the 192 hours before the last counter update. A file can leave this ranking without cleanup.
 
 The <span class="notranslate">**Account Infection Rate Over Time**</span> chart shows the share of infected accounts per UTC day. It covers **7 to 15 UTC dates**. If you choose a shorter period, the chart shades the selected dates within the longer trend. The distinct account total covers the dates in the chart caption. An account infected on three days contributes to each daily count and only once to the total.
 
@@ -38,7 +38,7 @@ To look for the same malware elsewhere, hover over a shortened signature in <spa
 **Was a particular file cleaned?**
 
 1. Open <span class="notranslate">**Malware → Detections**</span>. Select the server and search for a file path, signature or hosting username. You can filter by file or database, scan type and status.
-2. Filter by <span class="notranslate">**Infected**</span> for items that still need review or <span class="notranslate">**Cleaned**</span> for recorded cleanups. Expand the row and compare the full path with the affected site's directory. One account may host several sites.
+2. Filter by <span class="notranslate">**Infected**</span> to review outstanding detections or <span class="notranslate">**Cleaned**</span> to check cleanups. Expand the row and compare the full path with the site's directory. The example shows `mal_00001.php` from [user32's account](/imunify_portal/fleet/#accounts).
 3. Select <span class="notranslate">**File History**</span>. Compare the detection and cleanup times with the time the problem started. Hover over a relative time to see the timestamp.
 
 [![A cleaned file with its detection details expanded and the File History button visible](/images/imunify-portal/malware-detections.png)](/images/imunify-portal/malware-detections.png)
@@ -52,11 +52,13 @@ Use the server's [Malware Scanner](/dashboard/#malware-scanner) to start a new s
 
 ## Web Protection
 
-On <span class="notranslate">**Web Protection → Overview**</span>, the web application firewall (WAF) and Bot Protection cards show how many servers have each protection enabled. Each card counts only servers whose product includes that protection. Both cards exclude ImunifyAV and ImunifyAV+ servers. When servers are excluded, a note below the count tells you how many. Select a bar in the activity charts to inspect the events for that day in <span class="notranslate">**Security Events**</span>.
+On <span class="notranslate">**Web Protection → Overview**</span>, the <span class="notranslate">**Bot Protection**</span> card counts servers with protection enabled. The web application firewall (WAF) card counts every server whose product includes WAF. Check the server to confirm that WAF is running. Both cards exclude ImunifyAV and ImunifyAV+ servers and report any exclusions.
+
+Select a chart bar to inspect that day's events in <span class="notranslate">**Security Events**</span>.
 
 [![Web Protection overview with protection status cards and web application firewall activity](/images/imunify-portal/web-protection.png)](/images/imunify-portal/web-protection.png)
 
-**Which rule matched a visitor's request?** Open <span class="notranslate">**WAF (ModSecurity)**</span>. Select the server, enter the visitor's IP and narrow the results by rule name or ID if you have it. Check <span class="notranslate">**Domain / Host**</span> and expand the matching row. For example, if a customer could browse a site but could not submit a form, compare the request URI and HTTP method with the form submission. Record the rule ID and time for the server administrator to review in [Incidents](/dashboard/#incidents).
+**Which rule matched a visitor's request?** In <span class="notranslate">**WAF (ModSecurity)**</span>, select the server and enter the visitor's IP or [IPv6 network](/imunify_portal/network/#access-attempts). Filter by rule name or ID if known. Check <span class="notranslate">**Domain / Host**</span> and expand the row. For a failed form submission, compare the request URI and HTTP method. Record the rule ID and time for review in [Incidents](/dashboard/#incidents).
 
 **Did the visitor pass the challenge?** Open <span class="notranslate">**Bot Protection**</span> and filter by server and IP. Check the time, user agent and result. If 80 events passed and 20 failed, the overview shows an incident pass rate of 80%. <span class="notranslate">**Grouped**</span> means the agent combined several messages without a single pass or fail outcome. These rows appear in the list and are excluded from the rate. For server settings, see [Anti-bot protection](/dashboard/#anti-bot-protection).
 
@@ -66,7 +68,9 @@ On <span class="notranslate">**Web Protection → Overview**</span>, the web app
 
 [![WordPress WAF overview showing server and site coverage alongside incident counts](/images/imunify-portal/wordpress-waf.png)](/images/imunify-portal/wordpress-waf.png)
 
-In <span class="notranslate">**Protected Sites**</span>, search by domain, server or account. Check the plugin version and protection mode. Hover over <span class="notranslate">**Not Protected**</span> for the reason when known. To find gaps in deployment, combine <span class="notranslate">**WP WAF Enabled**</span> with <span class="notranslate">**Not Protected**</span>. Check the listed sites against the [plugin installation and settings](/wordpress_plugin/hosting_providers/).
+In <span class="notranslate">**Protected Sites**</span>, search by domain, server or account. Check plugin version and status. Hover over <span class="notranslate">**Not Protected**</span> for the reason when available. Combine <span class="notranslate">**WP WAF Enabled**</span> with <span class="notranslate">**Not Protected**</span> to find [plugin installations to check](/wordpress_plugin/).
+
+<span class="notranslate">**Protection Mode**</span> describes **server** activity. <span class="notranslate">**Blocking**</span> means WordPress WAF blocked at least one event today or during the previous 14 UTC dates. Even a site marked <span class="notranslate">**Not Protected**</span> can show <span class="notranslate">**Blocking**</span> if another site on that server triggered a block. <span class="notranslate">**Monitoring**</span> covers servers with no recorded blocks, including servers with no events.
 
 **Was an exploit attempt blocked?** From the overview, select an event count in <span class="notranslate">**Top Triggered Rules**</span> or <span class="notranslate">**Top Targeted Plugins/Themes**</span>. In <span class="notranslate">**Incidents**</span>, filter by domain or CVE ID. Expand a row to check the target, site path, request and mode. <span class="notranslate">**Block**</span> means the plugin stopped the request. <span class="notranslate">**Monitor**</span> means it logged the request only.
 
@@ -76,7 +80,7 @@ The WordPress WAF table groups reports with the same server, domain, rule, CVE, 
 
 ## Intrusion Detection
 
-Use <span class="notranslate">**Intrusion Detection → Overview**</span> to compare OSSEC alerts with authentication activity. Select a daily bar to open the corresponding events. PAM (Pluggable Authentication Modules) events include successful logins as well as failures and lockouts.
+On <span class="notranslate">**Intrusion Detection → Overview**</span>, OSSEC coverage counts every server whose product includes OSSEC. Check the server to confirm that OSSEC is running. Select a daily bar to inspect events. PAM (Pluggable Authentication Modules) events include successful logins, failures and lockouts.
 
 [![Intrusion Detection overview showing OSSEC and brute-force protection coverage and alert activity](/images/imunify-portal/intrusion-detection.png)](/images/imunify-portal/intrusion-detection.png)
 
@@ -85,7 +89,7 @@ Use <span class="notranslate">**Intrusion Detection → Overview**</span> to com
 **Why did a login fail?** In <span class="notranslate">**Brute-Force (PAM)**</span>, filter by server, source IP and service, such as SSH. Check events around the reported time.
 
 * <span class="notranslate">**Failed Login**</span> records an unsuccessful attempt. The account name may be a guess. A name can also appear without a link if the account was created after the latest account report or the Portal could not check the list.
-* <span class="notranslate">**Account Locked**</span>, <span class="notranslate">**IP Locked**</span> and <span class="notranslate">**Account+IP Locked**</span> identify the scope of a lock. Check the server's [PAM protection settings](/dashboard/#pam-brute-force-attack-protection) and confirm whether the lock is still active.
+* <span class="notranslate">**Account Locked**</span>, <span class="notranslate">**IP Locked**</span> and <span class="notranslate">**Account+IP Locked**</span> identify the scope of a lock. <span class="notranslate">**IP Locked (RBL)**</span> means PAM reported a lock because the IP was on a blocklist. Check the server's [PAM protection settings](/dashboard/#pam-brute-force-attack-protection) and confirm whether the lock is still active.
 
 ## Proactive Defense
 

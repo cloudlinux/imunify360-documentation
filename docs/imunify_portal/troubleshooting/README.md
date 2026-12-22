@@ -11,15 +11,16 @@ Ask for the domain, time and time zone, and what the visitor tried to do. For ac
 
 ## My website is blocked
 
-1. Open [IP Reputation](/imunify_portal/network/#investigate-an-ip-address), enter the IP and select <span class="notranslate">**Investigate**</span>. Choose a period around the visit. Check whether the affected server appears in the results.
-2. In <span class="notranslate">**Network Protection → Blocked IPs Log**</span>, search for the address and select the server. Expand a matching row. Check the action, trigger, time and lifetime. A <span class="notranslate">**Drop**</span> can explain a timeout. A challenge calls for a [different investigation](#visitors-see-a-captcha).
-3. For an HTTP error, open <span class="notranslate">**Web Protection → WAF (ModSecurity)**</span>. Search by IP, select the server and compare the host, request path and time with the failed request. Check the denial information in [IP Incidents Summary](/imunify_portal/network/#investigate-an-ip-address).
+1. Open [IP Reputation](/imunify_portal/network/#investigate-an-ip-address), enter the visitor's IP and select <span class="notranslate">**Investigate**</span>. Choose a period around the visit.
+2. Open <span class="notranslate">**Network Protection → Access Attempts**</span>. Enter the full IP and select the server. For a timeout, check <span class="notranslate">**Reason**</span> for dropped packets and compare <span class="notranslate">**Agent Time**</span> with the visit. For IPv6, use the [network shown by Matches](/imunify_portal/network/#access-attempts) in the next steps.
+3. In <span class="notranslate">**Blocked IPs Log**</span>, filter by IP and server. Expand a row for the latest decision, trigger and lifetime. Earlier decisions may still apply. Check individual expiry times in <span class="notranslate">**IP Reputation → Block Log**</span>. For challenges, follow the [CAPTCHA checklist](#visitors-see-a-captcha).
+4. For HTTP errors, open <span class="notranslate">**Web Protection → WAF (ModSecurity)**</span>. Filter by IP and server. Match the host, path and time to the request. <span class="notranslate">**IP Incidents Summary**</span> omits host and path, so <span class="notranslate">**Denied**</span> alone cannot identify the failed request.
 
-**What you can tell the visitor.** A matching WAF denial explains a failed request. A 403 alone is inconclusive. The [IP status](/imunify_portal/network/#what-does-the-ip-status-mean) covers all visible servers at the last check. <span class="notranslate">**Greylisted**</span> indicates a challenge. <span class="notranslate">**Not Listed**</span> can follow an expired decision. Match the [recorded action](/imunify_portal/network/#blocked-ips-log) to the server and visit, then check the [server firewall](/dashboard/#firewall) for current enforcement.
+**What you can tell the visitor.** A matching WAF denial can explain the failure. A 403 alone is inconclusive. [IP status](/imunify_portal/network/#what-does-the-ip-status-mean) covers all visible servers at the last check. <span class="notranslate">**Greylisted**</span> indicates a challenge. <span class="notranslate">**Not Listed**</span> can follow an expired decision. If the cause is unclear, check server logs and the [firewall](/dashboard/#firewall).
 
 ## I cannot log in to WordPress
 
-1. In <span class="notranslate">**Web Protection → WAF (ModSecurity)**</span>, find the IP and server. Expand events around the login time. Compare the host, HTTP method and login path. A site may use a custom login URL.
+1. In <span class="notranslate">**Web Protection → WAF (ModSecurity)**</span>, select the server and enter the IP or [IPv6 network](/imunify_portal/network/#access-attempts). Expand events around the login time. Compare the host, HTTP method and login path. A site may use a custom login URL.
 2. Open <span class="notranslate">**WordPress WAF → Protected Sites**</span> and find the domain. In <span class="notranslate">**Incidents**</span>, check the same domain and time. Expand any matching incident. <span class="notranslate">**Block**</span> indicates intervention. <span class="notranslate">**Monitor**</span> records the match only.
 3. Check the [Blocked IPs Log](/imunify_portal/network/#blocked-ips-log) for a separate firewall action against the visitor's address.
 
@@ -35,7 +36,7 @@ Ask for the domain, time and time zone, and what the visitor tried to do. For ac
 
 ## Visitors see a CAPTCHA
 
-1. Open [Access Attempts](/imunify_portal/network/#access-attempts), enter the full IP and choose the server and period. Check <span class="notranslate">**Reason**</span>, <span class="notranslate">**Block Reasons**</span> and <span class="notranslate">**Times**</span>. In the example, one event records three requests answered with the verification page.
+1. Open [Access Attempts](/imunify_portal/network/#access-attempts), enter the full IP and choose the server and period. Check <span class="notranslate">**Reason**</span>, <span class="notranslate">**Block Reasons**</span> and <span class="notranslate">**Times**</span>. The example shows three requests answered with a verification page. For IPv6, use the network shown by <span class="notranslate">**Matches**</span> in the next two steps.
 2. In <span class="notranslate">**Blocked IPs Log**</span>, look for <span class="notranslate">**Captcha**</span> or <span class="notranslate">**SplashScreen**</span>. Expand the entry to identify the trigger.
 3. In <span class="notranslate">**Web Protection → Bot Protection**</span>, compare the IP, server, time and user agent. Look for <span class="notranslate">**Passed**</span> or <span class="notranslate">**Failed**</span>. A <span class="notranslate">**Grouped**</span> row has no single outcome.
 
@@ -63,11 +64,11 @@ Ask for the domain, time and time zone, and what the visitor tried to do. For ac
 
 ## Which servers have disabled protection?
 
-1. Choose the relevant overview. <span class="notranslate">**Web Protection**</span> shows WAF and Bot Protection coverage. <span class="notranslate">**Intrusion Detection**</span> shows OSSEC and brute-force protection. <span class="notranslate">**Proactive Defense**</span> groups servers by mode.
-2. Check the number of servers that include the protection. Follow the link for unprotected servers where available. For Proactive Defense, choose <span class="notranslate">**View**</span> on the disabled row.
-3. Open a server and confirm the module under <span class="notranslate">**Protection Status**</span>. Check [Configuration](/imunify_portal/fleet/#review-server-configuration) and the last sync time before requesting a change.
+1. In <span class="notranslate">**Proactive Defense → Overview**</span>, select <span class="notranslate">**View**</span> on the disabled row to list servers.
+2. For Bot Protection or brute-force protection, check <span class="notranslate">**Web Protection**</span> or <span class="notranslate">**Intrusion Detection**</span>. The cards open events. For individual settings, select a server under <span class="notranslate">**Servers**</span> and check <span class="notranslate">**Overview → Protection Status**</span>.
+3. Verify WAF and OSSEC on the server. The Portal counts every server whose product includes them. Check [Configuration](/imunify_portal/fleet/#review-server-configuration) and the last sync time before requesting changes.
 
-**What to report.** List servers where the product includes the feature and the agent reports it as disabled. Record missing reports separately. A module marked <span class="notranslate">**Not in ImunifyAV+**</span> is outside the product. A recommendation to change a setting can also apply to an active module.
+**What to report.** List servers with a confirmed disabled protection. Record missing reports separately. <span class="notranslate">**Not in ImunifyAV+**</span> means the product lacks the feature. An active module can still have a recommendation to change a setting.
 
 ## Sign-in and missing data
 
@@ -81,6 +82,6 @@ Ask for the domain, time and time zone, and what the visitor tried to do. For ac
 | <span class="notranslate">**No Imunify servers yet**</span> | Check that your CLN account holds the license and the agent is installed and reporting. Data usually appears within an hour of the first report. Select <span class="notranslate">**Check Again**</span>. |
 | One server is missing | Check the selected CLN account and clear any server filters. Confirm on the server that the agent has reported in the last 15 days. If another CLN account holds the license, ask Support to check the [account connection](/imunify_portal/#roles-and-account-selection). |
 | No matching results | Check the [UTC range and filters](/imunify_portal/reports/), including filters set by a link. Allow time for recent events to arrive. |
-| A section is unavailable | Retry before ruling out a problem. The missing section may have failed to load. |
+| A section is unavailable | Select <span class="notranslate">**Retry**</span> if available. For IP Reputation, reload the page and check the filters again. |
 
 If you [submit a support request](https://cloudlinux.zendesk.com/hc/en-us/requests/new), include **Imunify Portal** in the subject. Give the page name, UTC interval, filters and steps that led to the problem. Omit passwords, tokens, license keys and unrelated customer data.

@@ -19,7 +19,7 @@ Open <span class="notranslate">**Servers**</span> for a hostname or server IP, <
 
 ### Why did a server receive this status?
 
-On <span class="notranslate">**Overview**</span>, read <span class="notranslate">**Recommendations**</span> alongside <span class="notranslate">**Protection Status**</span>. A server can have a low infection rate and still need attention because many accounts run vulnerable software or a protection is off.
+On <span class="notranslate">**Overview**</span>, read <span class="notranslate">**Recommendations**</span> alongside <span class="notranslate">**Protection Status**</span>. A single disabled protection can trigger a recommendation even when the server's risk rating stays the same.
 
 To see the thresholds in effect, open the [Dashboard](/imunify_portal/dashboard/), hover over the <span class="notranslate">**Servers**</span> card and select its gear. <span class="notranslate">**Server Status Settings**</span> shows the conditions for each level. CLN users can inspect them but cannot change them. If <span class="notranslate">**The minimum is a floor**</span> is on, the rate must exceed both the fixed and fleet-based thresholds. With it off, exceeding either threshold is enough.
 
@@ -49,7 +49,7 @@ Open a server and select <span class="notranslate">**Activity**</span>. Choose a
 | --- | --- |
 | <span class="notranslate">**Incidents**</span> | Open the event list to identify which rules triggered. |
 | <span class="notranslate">**Network Protection**</span> | Check the [Blocked IPs Log](/imunify_portal/network/) for the server’s decisions, including challenges. Check the [IP status](/imunify_portal/network/#what-does-the-ip-status-mean) separately. |
-| <span class="notranslate">**Proactive Defense**</span> | Compare the total number of detections with the number blocked. |
+| <span class="notranslate">**Proactive Defense**</span> | In this example, 4 of 10 events were blocked. <span class="notranslate">**Active**</span> means the server recorded events in the period. Check <span class="notranslate">**Overview → Protection Status**</span> for the latest reported setting. |
 | <span class="notranslate">**Malware Activity**</span> | Read the two counts as infected and cleaned. Open the list to check paths and timestamps. |
 
 Use <span class="notranslate">**Security Activity Over Time**</span> to locate a spike. The bars cover whole UTC dates, so the first and last bars may include activity outside the hours you selected.
@@ -66,29 +66,29 @@ Open <span class="notranslate">**Malware Scans**</span> to review the scan type,
 
 ## Accounts
 
-Open <span class="notranslate">**Accounts**</span> and search by username, domain, server or IP address. If two servers have a user with the same name, filter by server and confirm the primary domain before opening the account.
+Search <span class="notranslate">**Accounts**</span> by username, primary domain, server name or server IP. Confirm the server if usernames repeat. For an addon, subdomain or parked domain, use [Domains](#domains) or [Dashboard search](/imunify_portal/dashboard/#find-a-server-account-or-domain).
 
 By default, an active infection or a critical vulnerability makes an account <span class="notranslate">**High Risk**</span>. Other vulnerabilities, including those of unknown severity, give it <span class="notranslate">**Warning**</span> if it has no High Risk condition. Inspect the active rules using the gear on the Dashboard's <span class="notranslate">**Accounts**</span> card.
 
-[![Hosting account overview with its primary domain, server, malware counts, vulnerabilities and hosted domains](/images/imunify-portal/account-details.png)](/images/imunify-portal/account-details.png)
+[![Account user32 with four infected items, 19 cleaned items, eight vulnerabilities and five domains](/images/imunify-portal/account-details.png)](/images/imunify-portal/account-details.png)
 
-* **Malware.** A list value of **2 / 5** means two infected items and five cleaned items. The counts cover the **192 hours (eight days)** before the last counter update. Select <span class="notranslate">**Malware Detected**</span> or <span class="notranslate">**Malware Cleaned**</span> to see the files behind that count. The period beside <span class="notranslate">**Recent Malware Activity**</span> applies only to the list on the account page. <span class="notranslate">**View all**</span> opens the [account's eight-day results](/imunify_portal/security/#malware).
+* **Malware.** In the account list, **4 / 19** for `user32` means four infected items and 19 cleaned items. Both counts cover detections in the **192 hours (eight days)** before the last counter update. Select <span class="notranslate">**Malware Detected**</span> or <span class="notranslate">**Malware Cleaned**</span> for details. The <span class="notranslate">**Recent Malware Activity**</span> period affects only that list. <span class="notranslate">**View all**</span> opens the [account's eight-day results](/imunify_portal/security/#malware).
 * **Domains.** The overview previews up to five domains, with the primary domain first. Select <span class="notranslate">**View all domains**</span> to see the account's full list.
 * **Vulnerabilities.** The tab counts distinct advisories. Each finding represents a combination of advisory, domain and version. The same issue on two sites can give one vulnerability and two findings. Search by domain or CVE to identify the affected application.
 
 ## Domains
 
-Search by domain, account or server and filter by server or domain type. <span class="notranslate">**Primary**</span> identifies the account's main domain, <span class="notranslate">**Addon**</span> an additional domain, <span class="notranslate">**Subdomain**</span> a name under another domain and <span class="notranslate">**Parked**</span> an alias.
+Search by domain, username or server name. To narrow the results, filter by server or domain type. <span class="notranslate">**Primary**</span> identifies the account's main domain, <span class="notranslate">**Addon**</span> an additional domain, <span class="notranslate">**Subdomain**</span> a name under another domain and <span class="notranslate">**Parked**</span> an alias.
 
-[![Domain details linking the site to its hosting account and server, with malware activity and quick actions](/images/imunify-portal/domain-details.png)](/images/imunify-portal/domain-details.png)
+[![shop.example.com on server4.example.com showing malware counts for the hosting account user32](/images/imunify-portal/domain-details.png)](/images/imunify-portal/domain-details.png)
 
 Select a domain to see its hosting username, primary domain and server. Under <span class="notranslate">**Quick Actions**</span>, choose <span class="notranslate">**View Account Details**</span> to investigate the user or <span class="notranslate">**View Server Details**</span> to compare other sites on the server.
 
-<span class="notranslate">**With Malware**</span> lists domains whose hosting account has an uncleaned detection. Five domains on one account can all show the same detection. Select <span class="notranslate">**Malware Detections**</span> to see the account's eight-day results. Check the file path to identify the affected site. <span class="notranslate">**Security Events**</span> opens events for the entire server. Confirm the site and time before attributing an event to the domain.
+<span class="notranslate">**With Malware**</span> lists domains whose account has an uncleaned detection. All five domains of `user32` share the same four detections. Open <span class="notranslate">**Malware Detections**</span> for the account's eight-day results and check file paths to identify the site. <span class="notranslate">**Security Events**</span> covers the entire server. Confirm the site and time.
 
 ## Review server configuration
 
-1. Open <span class="notranslate">**Servers**</span>, select the server and choose <span class="notranslate">**Configuration**</span>. Hover over <span class="notranslate">**Last synced**</span> for the report time. The agent sends a report at startup, every eight hours and when settings change. Confirm recent changes on the server if the report is old.
+1. In <span class="notranslate">**Servers**</span>, select the server and open <span class="notranslate">**Configuration**</span>. Hover over <span class="notranslate">**Last synced**</span> for the report time. By default, the agent reports every eight hours and when system settings change. Confirm recent changes on the server if the report is old.
 2. Turn on <span class="notranslate">**Show only settings to review**</span>. In the example, 21 of 28 settings match, leaving seven to review. A setting marked <span class="notranslate">**Not reported**</span> also needs review.
 3. Expand <span class="notranslate">**Raw Configuration**</span> to find the exact keys and values the agent sent.
 

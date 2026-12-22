@@ -29,9 +29,9 @@ Use the gear beside <span class="notranslate">**Summary**</span> to show or hide
 
 1. Enter a domain, hosting username, server name, full server ID or IP address in the search box below <span class="notranslate">**Summary**</span>. The Portal starts matching server names and server IPs from the first character. Account and domain searches start after three characters.
 2. Check the result type. A domain can match a server name and a hosting account as well as a website. Select the row marked <span class="notranslate">**Domain**</span> to see both the site's owner and its server. You can also use the arrow keys and press **Enter**.
-3. On the [domain page](/imunify_portal/fleet/#domains), confirm the username and server before following a link to malware or security events.
+3. For `shop.example.com`, select the exact domain, then confirm `user32` and `server4.example.com` on the [domain page](/imunify_portal/fleet/#domains).
 
-[![Search results for migrated-one.example.com showing the domain and its hosting account on migration-target.example.com](/images/imunify-portal/dashboard-search.png)](/images/imunify-portal/dashboard-search.png)
+[![Search results for shop.example.com showing its hosting account user32 on server4.example.com](/images/imunify-portal/dashboard-search.png)](/images/imunify-portal/dashboard-search.png)
 
 The dropdown shows up to ten results. If a short search matches many sites, enter the full domain or open the corresponding list in the sidebar. A complete IP address offers a shortcut to [IP Reputation](/imunify_portal/network/) unless it matches a server's own IP address.
 
@@ -48,7 +48,9 @@ Choose the period beside the search box. In <span class="notranslate">**Security
 | <span class="notranslate">Brute Force Incidents</span> or <span class="notranslate">Bot Protection Incidents</span> | Security events filtered by type |
 | <span class="notranslate">IP Blocks Applied</span> | The Blocked IPs Log, including challenges, for the whole UTC days covered by the period |
 
-To see which rule, IP or server accounted for the most hits, select one of the three rankings below the totals. Each opens <span class="notranslate">**Security Events → Overview**</span>. Each ranking shows the row with the most hits for a single plugin. One IP can appear under several plugins. Top attacker rankings exclude loopback and IPv6 link-local addresses.
+Select a ranking to open <span class="notranslate">**Security Events → Overview**</span>. Each shows the top result by hits for one plugin. One IP can appear under several plugins. The attacker ranking excludes loopback and IPv6 link-local addresses.
+
+Rankings omit PAM events and some OSSEC alerts, including levels 3 and 4 (<span class="notranslate">**Medium**</span>). A rise in <span class="notranslate">**Brute Force Incidents**</span> can leave rankings unchanged.
 
 A single event can contain several hits. When comparing an incident tile with its [events list](/imunify_portal/security/), use the event total. When following a ranking, use the hits total. If a read fails, retry before interpreting a missing value as zero.
 
@@ -60,4 +62,6 @@ A single event can contain several hits. When comparing an incident tile with it
 
 **How widespread was the malware?** Hover over a day in the <span class="notranslate">**Infection Rate**</span> chart to see the daily infected account count and the current account total used for the percentage. Ten confirmed detections on one account on the same day contribute one infected account. A rise in detections with little change in the rate can point to repeated detections on a few accounts.
 
-**Did visitors pass their challenges?** In <span class="notranslate">**Bot Protection Overview**</span>, the pass rate uses answered challenges. For example, suppose 20 of 100 challenges received an answer. With 18 <span class="notranslate">**Passed**</span> and 2 <span class="notranslate">**Blocked**</span>, the pass rate is 18 out of 20, or **90%**. Unanswered challenges contribute only to <span class="notranslate">**Challenges Served**</span>. Select <span class="notranslate">**View all incidents**</span> to review the bot events for the [selected period](/imunify_portal/reports/).
+**Did visitors pass their challenges?** <span class="notranslate">**Bot Protection Overview**</span> calculates the pass rate from answered challenges. With 18 <span class="notranslate">**Passed**</span> and 2 <span class="notranslate">**Blocked**</span> out of 100 served, the rate is 18 out of 20, or **90%**. The other 80 count only toward <span class="notranslate">**Challenges Served**</span>.
+
+The card counts challenges by whole UTC date. <span class="notranslate">**View all incidents**</span> opens bot events, including grouped events, for the [exact period](/imunify_portal/reports/). Totals can differ.
