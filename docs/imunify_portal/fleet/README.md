@@ -15,7 +15,7 @@ Open <span class="notranslate">**Servers**</span> for a hostname or server IP, <
 2. If you have several CLN accounts, check the <span class="notranslate">**CLN Account**</span> filter. If it is locked to one account, choose <span class="notranslate">**All Accounts**</span> in <span class="notranslate">**Account Settings**</span> and save before comparing servers across accounts.
 3. Select <span class="notranslate">**High Risk**</span> or <span class="notranslate">**Warning**</span> to focus on those servers. Select a server name to open its <span class="notranslate">**Overview**</span>. To go straight to settings that need review, select the fraction in <span class="notranslate">**Config Compliance**</span>.
 
-[![Servers list with the control panel, product, infection rate, configuration compliance, account count and status for each server](/images/imunify-portal/servers.png)](/images/imunify-portal/servers.png)
+[![High Risk servers with control panel, infection rate, configuration compliance and account count](/images/imunify-portal/servers.png)](/images/imunify-portal/servers.png)
 
 ### Why did a server receive this status?
 
@@ -70,9 +70,9 @@ Search <span class="notranslate">**Accounts**</span> by username, primary domain
 
 By default, an active infection or a critical vulnerability makes an account <span class="notranslate">**High Risk**</span>. Other vulnerabilities, including those of unknown severity, give it <span class="notranslate">**Warning**</span> if it has no High Risk condition. Inspect the active rules using the gear on the Dashboard's <span class="notranslate">**Accounts**</span> card.
 
-[![Account user32 with four infected items, 19 cleaned items, eight vulnerabilities and five domains](/images/imunify-portal/account-details.png)](/images/imunify-portal/account-details.png)
+[![Account user32 with five infected items, 19 cleaned items, eight vulnerabilities and five domains](/images/imunify-portal/account-details.png)](/images/imunify-portal/account-details.png)
 
-* **Malware.** In the account list, **4 / 19** for `user32` means four infected items and 19 cleaned items. Both counts cover detections in the **192 hours (eight days)** before the last counter update. Select <span class="notranslate">**Malware Detected**</span> or <span class="notranslate">**Malware Cleaned**</span> for details. The <span class="notranslate">**Recent Malware Activity**</span> period affects only that list. <span class="notranslate">**View all**</span> opens the [account's eight-day results](/imunify_portal/security/#malware).
+* **Malware.** In the account list, **5 / 19** for `user32` means five infected items and 19 cleaned items. Both counts cover detections in the **192 hours (eight days)** before the last counter update. Select <span class="notranslate">**Malware Detected**</span> or <span class="notranslate">**Malware Cleaned**</span> for details. The <span class="notranslate">**Recent Malware Activity**</span> period affects only that list. <span class="notranslate">**View all**</span> opens the [account's eight-day results](/imunify_portal/security/#malware).
 * **Domains.** The overview previews up to five domains, with the primary domain first. Select <span class="notranslate">**View all domains**</span> to see the account's full list.
 * **Vulnerabilities.** The tab counts distinct advisories. Each finding represents a combination of advisory, domain and version. The same issue on two sites can give one vulnerability and two findings. Search by domain or CVE to identify the affected application.
 
@@ -84,7 +84,7 @@ Search by domain, username or server name. To narrow the results, filter by serv
 
 Select a domain to see its hosting username, primary domain and server. Under <span class="notranslate">**Quick Actions**</span>, choose <span class="notranslate">**View Account Details**</span> to investigate the user or <span class="notranslate">**View Server Details**</span> to compare other sites on the server.
 
-<span class="notranslate">**With Malware**</span> lists domains whose account has an uncleaned detection. All five domains of `user32` share the same four detections. Open <span class="notranslate">**Malware Detections**</span> for the account's eight-day results and check file paths to identify the site. <span class="notranslate">**Security Events**</span> covers the entire server. Confirm the site and time.
+<span class="notranslate">**With Malware**</span> lists domains whose account has an uncleaned detection. Each domain of `user32` shows the same five account-level detections. Open <span class="notranslate">**Malware Detections**</span> for the account's eight-day results and check file paths to identify the site. <span class="notranslate">**Security Events**</span> covers the entire server. Confirm the site and time.
 
 ## Review server configuration
 

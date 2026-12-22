@@ -40,7 +40,7 @@ Select an inventory row to open the version's details. On the <span class="notra
 
 If <span class="notranslate">**Vuln ID**</span> is a link, select it to read the advisory. A linked <span class="notranslate">**CVE**</span> opens the National Vulnerability Database. An advisory can appear without a CVE.
 
-[![Gravity Forms 2.4.16 with a linked CVE and 18 affected accounts on the Vulnerabilities tab](/images/imunify-portal/software-details.png)](/images/imunify-portal/software-details.png)
+[![Gravity Forms 2.4.16 showing the vulnerability title, linked CVE and Affected Accounts tab with 18 accounts](/images/imunify-portal/software-details.png)](/images/imunify-portal/software-details.png)
 
 A catalog match identifies potential exposure. To investigate a suspected compromise, check [security events and malware detections](/imunify_portal/security/) for the affected server and hosting account.
 

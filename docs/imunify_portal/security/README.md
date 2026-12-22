@@ -95,7 +95,7 @@ On <span class="notranslate">**Intrusion Detection → Overview**</span>, OSSEC 
 
 **Which PHP script triggered protection?** Open <span class="notranslate">**Proactive Defense → Overview**</span>. Coverage includes servers in <span class="notranslate">**Log Only**</span> mode. Use the mode table's <span class="notranslate">**View**</span> link to identify these servers. The activity charts show blocked executions and terminated processes. For detections that the agent only logged, check Imunify on the server. The charts and <span class="notranslate">**Detected Events**</span> omit those detections. Compare the totals above the charts, since the two vertical scales can differ.
 
-[![Proactive Defense overview showing the Blocked and Killed charts and protection coverage](/images/imunify-portal/proactive-defense.png)](/images/imunify-portal/proactive-defense.png)
+[![Proactive Defense overview with Blocked and Killed charts, coverage and a View link for disabled servers](/images/imunify-portal/proactive-defense.png)](/images/imunify-portal/proactive-defense.png)
 
 1. Open <span class="notranslate">**Detected Events**</span> and select the server. To search by site, switch the search field from <span class="notranslate">**General**</span> to <span class="notranslate">**Domain**</span>. General searches paths, descriptions, accounts and IPs.
 2. Check <span class="notranslate">**Action**</span>. <span class="notranslate">**Blocked**</span> means execution was prevented. <span class="notranslate">**Killed**</span> means a running process was terminated.

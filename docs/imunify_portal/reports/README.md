@@ -19,7 +19,7 @@ For a customer report, a fixed interval is easier to share. Suppose a visitor sa
 2. Set <span class="notranslate">**From**</span> to **09:00** and <span class="notranslate">**To**</span> to **11:00**. The report covers the two hours up to 10:59:59 UTC.
 3. Select <span class="notranslate">**Apply**</span>. Check the dates above the results. Use the same interval on the other pages you investigate.
 
-[![Time range calendar with December 20 selected from 09:00 to 11:00 UTC and the Apply button](/images/imunify-portal/time-range.png)](/images/imunify-portal/time-range.png)
+<a href="/images/imunify-portal/time-range.png"><img src="/images/imunify-portal/time-range.png" alt="Time range calendar with December 20 selected from 09:00 to 11:00 UTC and the Apply button" width="620"></a>
 
 Some reports count whole UTC dates. For example, the fleet-wide [Blocked IPs Log](/imunify_portal/network/#blocked-ips-log) shows a whole-day range. Select a server to choose hours. If a link set a fixed period, such as <span class="notranslate">**Overview window**</span>, use the **×** beside that period to return to the calendar.
 
@@ -62,7 +62,7 @@ Drag a heading to reorder columns or drag its right edge to resize it where avai
 2. Select <span class="notranslate">**Table settings → Export CSV**</span>. Check how many rows match.
 3. Enter <span class="notranslate">**Rows to export**</span> and select <span class="notranslate">**Export CSV**</span>. The file starts with the first matching row in the selected order, even if you are viewing a later page.
 
-[![Export CSV dialog set to download the first 25 of 169 matching servers](/images/imunify-portal/export-csv.png)](/images/imunify-portal/export-csv.png)
+<a href="/images/imunify-portal/export-csv.png"><img src="/images/imunify-portal/export-csv.png" alt="Export CSV dialog set to download the first 25 of 169 matching servers" width="441"></a>
 
 The per-file limit depends on the table. <span class="notranslate">**Servers**</span> allows 10,000 rows and <span class="notranslate">**Accounts**</span> allows 250,000. If the total exceeds the limit, use separate filters or non-overlapping date ranges and export each group. Moving to the next page and exporting again would repeat the first rows.
 
