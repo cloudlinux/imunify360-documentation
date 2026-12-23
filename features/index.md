@@ -1,5 +1,7 @@
 # Features
 
+Use [Imunify Portal](/imunify_portal/security/#investigate-security-events) to see which rules triggered most often across your servers and investigate the events behind each total.
+
 [[toc]]
 
 ## External Black/Whitelist Management

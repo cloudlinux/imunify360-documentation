@@ -13,6 +13,8 @@ This site also documents ImunifyAV, a malware scanner that installs without a li
 
 Imunify360 is the security solution for Linux web servers based on machine learning technology which utilizes a multi-layer approach to provide total protection against any types of malicious attacks or abnormal behavior including distributed brute force attacks.
 
+Administrators and support teams can use [Imunify Portal](/imunify_portal/) to find a website and review security activity across the servers in their CloudLinux Network account.
+
 Imunify360 provides:
 
  * Advanced firewall with cloud heuristics and artificial intelligence for detecting new threats and protecting all servers that run the software -  capable of defending against brute force attacks, DoS attacks.
@@ -40,6 +42,12 @@ An administrator can remove any IP-address from the <span class="notranslate">Gr
 
 # Terminology
 
+
+**[Imunify Portal](/imunify_portal/)** is a hosted dashboard for reviewing security activity across servers.
+
+**<span class="notranslate">CloudLinux Network (CLN) account</span>** holds your licenses and determines which servers you can see in Imunify Portal.
+
+**Hosting account** is a user account on a server that can own one or more domains. Imunify Portal lists these users under <span class="notranslate">Accounts</span>.
 
 **<span class="notranslate">Black List</span>** is a list of IPs automatically blocked by Imunify360 without access to Anti-bot Challenge and manually blocked by a user.
 
@@ -80,6 +88,8 @@ The pricing model of Imunify360 includes 4 types of server licenses which are bi
 4. _<span class="notranslate">Unlimited</span>_ — good for servers with users quantity more than 250.
 
 You can change server license for each server in your <span class="notranslate">CloudLinux Network</span> ([CLN](https://cln.cloudlinux.com/)) account. If you don’t have <span class="notranslate">CloudLinux Network</span> account, please fill out the simple registration form to create it on [https://cln.cloudlinux.com](https://cln.cloudlinux.com).
+
+Imunify360 licenses held directly in your CLN account include [Imunify Portal access](/imunify_portal/#access-and-licensing) at no extra cost.
 
 Please find the detailed description in the [CLN Help Article](https://cloudlinux.zendesk.com/hc/en-us/articles/4408071479058-What-does-user-mean-when-buying-a-license-Types-of-licenses) or check the [Official CLN Documentation](https://docs.cloudlinux.com/cln/introduction/).
 
@@ -157,6 +167,8 @@ Installing the Lua development package before ModSecurity is built (<span class=
 
 ## Installation Instructions
 
+
+If your licensed server already reports to Imunify, you can [sign in to Imunify Portal with CloudLinux Network](/imunify_portal/#sign-in-with-cln) without installing anything else.
 
 :::tip
 **No hosting panel installation note:** 
@@ -2146,6 +2158,8 @@ modsecurity_ruleset=no
 ### Features
 
 # Features
+
+Use [Imunify Portal](/imunify_portal/security/#investigate-security-events) to see which rules triggered most often across your servers and investigate the events behind each total.
 
 [[toc]]
 
@@ -4875,6 +4889,8 @@ If your server's settings differ from the recommended, the Imunify Advisor will 
 </div>
 
 
+To see reporting servers in your CloudLinux Network account without adding server keys, [sign in to the hosted Imunify Portal](/imunify_portal/#sign-in-with-cln). The steps below apply to the Dashboard in your server control panel.
+
 <span class="notranslate">Dashboard</span> can display Imunify360 performance data for a number of specified servers. 
 * You can add a specified server using its server key – a unique server id that identifies an installed Imunify360 instance.
 
@@ -7331,6 +7347,683 @@ The tab controls two separate things:
 
 * <span class="notranslate">**Event notifications**</span> — an email and/or a script hook per event, fired by the server itself. Every event is disabled by default, except the malware hook the agent enables on Plesk. See [Notifications](/features/#notifications) for the event reference, the delivery mechanics and troubleshooting, or [`notifications-config`](/command_line_interface/#notifications-config) to configure the same settings from the command line.
 * <span class="notranslate">**Panel notifications**</span> — the security digests that the Imunify cloud generates and the hosting panel delivers. The <span class="notranslate">_Manage panel notifications_</span> button opens a dialog with the master switch and a switch per message type the product can receive; on Imunify360 that is a single type, <span class="notranslate">_Vulnerable scanner version_</span>, because the other six panel messages are addressed to ImunifyAV/AV+ servers, and everything else on this channel follows the master switch. All switches are enabled by default. See [Panel notifications (iContact)](/features/panel_notifications/). The row is shown only on cPanel and Plesk.
+
+
+## Imunify Portal
+
+### Imunify Portal
+
+# Imunify Portal
+
+When a website owner reports a problem, start with the domain name. [Imunify Portal](https://portal.imunify360.com/login) shows you which account hosts the site, which server to check and what the Imunify agent reported. Hosting administrators can also review the entire fleet to find servers that need attention.
+
+::: tip Public beta
+The Portal is read-only. You can investigate and export results here. To change protection settings, start a scan or restore a file, open Imunify on the affected server.
+:::
+
+[[toc]]
+
+## Where to start
+
+| I want to… | Open |
+| --- | --- |
+| Review today's priorities or find a website | [Dashboard](/imunify_portal/dashboard/) |
+| Understand a risk rating or compare server settings | [Servers, accounts and domains](/imunify_portal/fleet/) |
+| Check a rule, login attempt, malware detection or PHP event | [Security operations](/imunify_portal/security/) |
+| Find out why a visitor could not reach a site | [Network protection and IP reputation](/imunify_portal/network/) |
+| Find vulnerable versions and the accounts that run them | [Software inventory](/imunify_portal/software/) |
+| Choose dates, filter a list or download a CSV file | [Working with reports](/imunify_portal/reports/) |
+| Work through a customer report or a server alert | [Troubleshooting and common scenarios](/imunify_portal/troubleshooting/) |
+
+The examples and screenshots in this guide use demo servers and fictional activity. Select a screenshot to see it at full size.
+
+## Access and licensing
+
+Imunify360 and ImunifyAV+ licenses held directly in your [CloudLinux Network (CLN) account](https://cln.cloudlinux.com/) include Portal access at no extra cost. If a control panel vendor or reseller holds a license in its own account, the corresponding server will be missing from yours.
+
+If your licensed server already reports to Imunify, you can sign in without installing software, editing configuration files or running an agent command. For a new server, follow the installation instructions for [Imunify360](/installation/#installation-instructions) or [ImunifyAV+](/imunifyav/#installation-guide).
+
+The [Multi-server Dashboard](/dashboard/#multi-server-dashboard) in your server control panel uses server keys. The hosted Portal finds servers through CLN without a server key.
+
+## Sign in with CLN
+
+1. Open the [Portal sign-in page](https://portal.imunify360.com/login) and select <span class="notranslate">**Sign in with CloudLinux Network**</span>.
+2. Complete sign-in on the CLN page. Enter your CLN credentials only there. The username and password fields on the Portal page are for a separate Portal login.
+3. On your first visit, the Portal automatically connects the CLN account you signed in with. The <span class="notranslate">**Dashboard**</span> shows the servers reporting to that account. If no server in your organization has reported in the last 15 days, you may see [No Imunify servers yet](/imunify_portal/troubleshooting/#sign-in-and-missing-data) in place of the Dashboard.
+
+[![Portal sign-in page with the language menu open and a CloudLinux Network button above the password form](/images/imunify-portal/sign-in.png)](/images/imunify-portal/sign-in.png)
+
+**Already in CLN?** Select <span class="notranslate">**Imunify360 → Imunify Portal**</span>. The Portal opens in a new tab and may sign you in automatically. If you see the sign-in page, use the CLN button.
+
+To end your Portal session, open <span class="notranslate">**Account Settings → Sign Out**</span>. On the <span class="notranslate">**No Imunify servers yet**</span> page, select <span class="notranslate">**Sign Out**</span> directly. Your CLN session stays active. On a shared computer, sign out of CLN as well.
+
+## Roles and account selection
+
+**Who can see the servers?** The following CLN roles give read-only access to the account's servers.
+
+* <span class="notranslate">Owner</span>
+* <span class="notranslate">Account admin</span>
+* <span class="notranslate">Servers and licences</span>
+* <span class="notranslate">Servers</span>
+* <span class="notranslate">Read-only</span>
+* <span class="notranslate">Read-only and billing</span>
+
+If you have only the Billing or Centralized Monitoring role, or no role, ask the CLN account owner for one of the roles above. The owner manages roles in CLN. Even the owner cannot restrict a Portal user to a group of servers or change server settings in the Portal.
+
+**Which account am I viewing?** A CLN account holds licenses. A hosting account is a user on a server and may own several domains. The <span class="notranslate">**Accounts**</span> page lists hosting users.
+
+Signing in with one CLN account does not automatically connect the other accounts in your company. If an account is missing, ask [CloudLinux Support](https://cloudlinux.zendesk.com/hc/en-us/requests/new) to check whether it can be connected to the same organization.
+
+If you have access to several CLN accounts, you can choose which servers appear across all reports.
+
+1. Open <span class="notranslate">**Account Settings**</span> at the bottom of the sidebar, next to your login name or CLN role.
+2. Under <span class="notranslate">**CLN Account**</span>, choose one account or <span class="notranslate">**All Accounts**</span>.
+3. Select <span class="notranslate">**Save**</span>. The Dashboard reopens with the new selection. [Search for a domain](/imunify_portal/dashboard/#find-a-server-account-or-domain) to confirm you can see the site.
+
+## Choose a language
+
+Open the globe menu at the top right of the sign-in page or beside the theme button at the bottom of the sidebar. On <span class="notranslate">**No Imunify servers yet**</span>, use the globe at the top right.
+
+Choose <span class="notranslate">**English**</span>, <span class="notranslate">**Español**</span> (Latin American Spanish) or <span class="notranslate">**Português (Brasil)**</span>. The change takes effect immediately and preserves your filters and CLN account selection. This guide uses the English labels.
+
+The Portal remembers your choice in this browser across logins. Otherwise it uses the first supported language in your browser preferences, with English as the fallback. To use English in one tab, open the [English sign-in page](https://portal.imunify360.com/login?lang=en).
+
+## What you can change
+
+You can switch themes, choose [Dashboard cards](/imunify_portal/dashboard/#decide-what-to-investigate-first) and [customize tables](/imunify_portal/reports/#customize-a-table). CLN users can view server and account status thresholds.
+
+Open [a server's Configuration tab](/imunify_portal/fleet/#review-server-configuration) to compare reported settings with recommendations. The separate <span class="notranslate">**Configuration Management**</span> page and actions marked <span class="notranslate">**soon**</span> or <span class="notranslate">**Coming Soon**</span> are unavailable in the beta. Choosing one of those actions leaves the server unchanged.
+
+### Dashboard
+
+# Dashboard
+
+Open <span class="notranslate">**Dashboard**</span> to review the servers in your selected CloudLinux Network (CLN) account or accounts. For a daily review, start with the status counts at the top. If a customer has already given you a domain or IP address, go straight to [search](#find-a-server-account-or-domain).
+
+[[toc]]
+
+## Decide what to investigate first
+
+The <span class="notranslate">**Summary**</span> cards show the latest inventory and status counts. Changing the activity period below the cards leaves these counts in place.
+
+[![Fleet Security Dashboard with status counts for servers and hosting accounts and a breakdown of vulnerable software](/images/imunify-portal/dashboard-summary.png)](/images/imunify-portal/dashboard-summary.png)
+
+| Card | How to read the numbers from left to right |
+| --- | --- |
+| <span class="notranslate">**Servers**</span> | Servers classified as <span class="notranslate">High Risk</span>, <span class="notranslate">Warning</span> and <span class="notranslate">Secure</span>. Start with the first count and open a server to review its recommendations. |
+| <span class="notranslate">**Accounts**</span> | Hosting accounts in the same three categories. One server can host many accounts. Select the first count to find accounts that need attention, even on servers with a lower risk rating. |
+| <span class="notranslate">**Vulnerable Software**</span> | Vulnerable application and version pairs grouped by severity. <span class="notranslate">Critical</span> and <span class="notranslate">High</span> come first. <span class="notranslate">Other</span> includes medium, low and unknown severity. One version installed on 30 sites counts once. |
+
+Hover over a count to see its label and exact value. Select the count to open a filtered list, or the card title to see the entire list it summarizes. For example, select the critical count on <span class="notranslate">**Vulnerable Software**</span> to list the versions with critical vulnerabilities. Open a version to [find the affected accounts](/imunify_portal/software/#affected-accounts).
+
+Use the gear beside <span class="notranslate">**Summary**</span> to show or hide cards in this browser. Hover over an individual card to reveal its own gear. On the software card, you can switch between a single total and the severity breakdown. On the other two cards, you can [inspect the status thresholds](/imunify_portal/fleet/#servers). The thresholds apply to your Portal login in this organization. CLN users can view them.
+
+## Find a server, account or domain
+
+1. Enter a domain, hosting username, server name, full server ID or IP address in the search box below <span class="notranslate">**Summary**</span>. The Portal starts matching server names and server IPs from the first character. Account and domain searches start after three characters.
+2. Check the result type. A domain can match a server name and a hosting account as well as a website. Select the row marked <span class="notranslate">**Domain**</span> to see both the site's owner and its server. You can also use the arrow keys and press **Enter**.
+3. For `shop.example.com`, select the exact domain, then confirm `user32` and `server4.example.com` on the [domain page](/imunify_portal/fleet/#domains).
+
+[![Search results for shop.example.com showing its hosting account user32 on server4.example.com](/images/imunify-portal/dashboard-search.png)](/images/imunify-portal/dashboard-search.png)
+
+The dropdown shows up to ten results. If a short search matches many sites, enter the full domain or open the corresponding list in the sidebar. A complete IP address offers a shortcut to [IP Reputation](/imunify_portal/network/) unless it matches a server's own IP address.
+
+## Trace a total to the underlying records
+
+Choose the period beside the search box. In <span class="notranslate">**Security Impact Summary**</span>, hover over a tile to check the time range it counted, then select the tile to open the corresponding report.
+
+| Select | What opens |
+| --- | --- |
+| <span class="notranslate">Malware Cleaned</span> | Detections filtered to cleaned items |
+| <span class="notranslate">Proactive Defense</span> | Detected PHP events for the selected period |
+| <span class="notranslate">WAF Incidents</span> or <span class="notranslate">WordPress WAF Incidents</span> | The incident list for the corresponding firewall |
+| <span class="notranslate">OSSEC Detections</span> | OSSEC alerts under Intrusion Detection |
+| <span class="notranslate">Brute Force Incidents</span> or <span class="notranslate">Bot Protection Incidents</span> | Security events filtered by type |
+| <span class="notranslate">IP Blocks Applied</span> | The Blocked IPs Log, including challenges, for the whole UTC days covered by the period |
+
+Select a ranking to open <span class="notranslate">**Security Events → Overview**</span>. Each shows the top result by hits for one plugin. One IP can appear under several plugins. The attacker ranking excludes loopback and IPv6 link-local addresses.
+
+Rankings omit PAM events and some OSSEC alerts, including levels 3 and 4 (<span class="notranslate">**Medium**</span>). A rise in <span class="notranslate">**Brute Force Incidents**</span> can leave rankings unchanged.
+
+A single event can contain several hits. When comparing an incident tile with its [events list](/imunify_portal/security/), use the event total. When following a ranking, use the hits total. If a read fails, retry before interpreting a missing value as zero.
+
+## Read the daily charts
+
+[![Security Activity charts showing daily WAF, Bot Protection, Malware and OSSEC events](/images/imunify-portal/dashboard-activity.png)](/images/imunify-portal/dashboard-activity.png)
+
+**When did activity change?** Hover over a bar in <span class="notranslate">**Security Activity**</span> to see the date and count. Check the time shown below the charts before comparing the latest day with a complete day. The malware chart counts detections across whole UTC days. It can show more activity than the <span class="notranslate">**Malware Cleaned**</span> tile because it also includes infections with no recorded cleanup.
+
+**How widespread was the malware?** Hover over a day in the <span class="notranslate">**Infection Rate**</span> chart to see the daily infected account count and the current account total used for the percentage. Ten confirmed detections on one account on the same day contribute one infected account. A rise in detections with little change in the rate can point to repeated detections on a few accounts.
+
+**Did visitors pass their challenges?** <span class="notranslate">**Bot Protection Overview**</span> calculates the pass rate from answered challenges. With 18 <span class="notranslate">**Passed**</span> and 2 <span class="notranslate">**Blocked**</span> out of 100 served, the rate is 18 out of 20, or **90%**. The other 80 count only toward <span class="notranslate">**Challenges Served**</span>.
+
+The card counts challenges by whole UTC date. <span class="notranslate">**View all incidents**</span> opens bot events, including grouped events, for the [exact period](/imunify_portal/reports/). Totals can differ.
+
+### Servers, accounts and domains
+
+# Servers, accounts and domains
+
+Open <span class="notranslate">**Servers**</span> for a hostname or server IP, <span class="notranslate">**Accounts**</span> for a hosting username, or <span class="notranslate">**Domains**</span> for a website. One server can host many accounts, each with several domains.
+
+[[toc]]
+
+## Servers
+
+1. Open <span class="notranslate">**Servers**</span> and search by name, IP address or full server ID. Use the control panel filter to narrow the results.
+2. If you have several CLN accounts, check the <span class="notranslate">**CLN Account**</span> filter. If it is locked to one account, choose <span class="notranslate">**All Accounts**</span> in <span class="notranslate">**Account Settings**</span> and save before comparing servers across accounts.
+3. Select <span class="notranslate">**High Risk**</span> or <span class="notranslate">**Warning**</span> to focus on those servers. Select a server name to open its <span class="notranslate">**Overview**</span>. To go straight to settings that need review, select the fraction in <span class="notranslate">**Config Compliance**</span>.
+
+[![High Risk servers with control panel, infection rate, configuration compliance and account count](/images/imunify-portal/servers.png)](/images/imunify-portal/servers.png)
+
+### Why did a server receive this status?
+
+On <span class="notranslate">**Overview**</span>, read <span class="notranslate">**Recommendations**</span> alongside <span class="notranslate">**Protection Status**</span>. A single disabled protection can trigger a recommendation even when the server's risk rating stays the same.
+
+To see the thresholds in effect, open the [Dashboard](/imunify_portal/dashboard/), hover over the <span class="notranslate">**Servers**</span> card and select its gear. <span class="notranslate">**Server Status Settings**</span> shows the conditions for each level. CLN users can inspect them but cannot change them. If <span class="notranslate">**The minimum is a floor**</span> is on, the rate must exceed both the fixed and fleet-based thresholds. With it off, exceeding either threshold is enough.
+
+The Portal evaluates <span class="notranslate">**High Risk**</span> first. With the default settings, any one of these conditions is enough.
+
+* The seven-day infection rate exceeds **both 2% and twice the fleet average**. For a fleet average of 1.5%, the server must exceed 3% to meet this condition.
+* At least five hosting accounts have a critical vulnerability and they represent at least half the server's accounts. A server with 20 accounts needs 10 affected accounts to meet this condition.
+* At least two recommended protections are disabled. The Portal checks WAF, Proactive Defense, Malware Scanner, Brute Force Protection and OSSEC. Only Proactive Defense and Brute Force Protection report an on/off state, so both must be off. This condition cannot apply to ImunifyAV or ImunifyAV+. Bot Protection contributes to the <span class="notranslate">**Active**</span> count but does not affect the risk rating.
+
+If no High Risk condition applies, the default <span class="notranslate">**Warning**</span> conditions include an infection rate above both 1% and 1.5 times the fleet average, one account with a critical vulnerability, or at least two accounts with high-severity vulnerabilities. <span class="notranslate">**Secure**</span> means the server met none of the enabled risk conditions. Individual accounts can still need attention.
+
+If the agent reports users without sending the account list, the server can also receive a warning. A dash in <span class="notranslate">**Accounts**</span> and <span class="notranslate">**Infection Rate**</span> means the Portal lacks the information to calculate those values. Check the agent on the server.
+
+### Follow a recommendation
+
+* Select <span class="notranslate">**View Vulnerable Accounts**</span> when available to see users on this server, filtered by severity when the recommendation identifies one.
+* Under <span class="notranslate">**Quick Navigation**</span>, select <span class="notranslate">**Vulnerabilities**</span> to open [Software Inventory](/imunify_portal/software/) for vulnerable versions on the server. The card adds up vulnerabilities across accounts. One advisory affecting three accounts can contribute three to the card while the inventory shows a single affected version.
+* Select <span class="notranslate">**Review Configuration**</span> to compare the agent's report with the recommendations. Check the full list there, as the overview highlights only selected differences.
+
+## Server activity
+
+Open a server and select <span class="notranslate">**Activity**</span>. Choose a period around the time the customer reported the problem. The first four cards open lists for that server and period.
+
+[![Server Activity showing incidents, network blocks, Proactive Defense events, malware activity and infection rate for the selected period](/images/imunify-portal/server-activity.png)](/images/imunify-portal/server-activity.png)
+
+| Card | What to check |
+| --- | --- |
+| <span class="notranslate">**Incidents**</span> | Open the event list to identify which rules triggered. |
+| <span class="notranslate">**Network Protection**</span> | Check the [Blocked IPs Log](/imunify_portal/network/) for the server’s decisions, including challenges. Check the [IP status](/imunify_portal/network/#what-does-the-ip-status-mean) separately. |
+| <span class="notranslate">**Proactive Defense**</span> | In this example, 4 of 10 events were blocked. <span class="notranslate">**Active**</span> means the server recorded events in the period. Check <span class="notranslate">**Overview → Protection Status**</span> for the latest reported setting. |
+| <span class="notranslate">**Malware Activity**</span> | Read the two counts as infected and cleaned. Open the list to check paths and timestamps. |
+
+Use <span class="notranslate">**Security Activity Over Time**</span> to locate a spike. The bars cover whole UTC dates, so the first and last bars may include activity outside the hours you selected.
+
+### How the infection rate works
+
+For each day, the Portal counts accounts with confirmed malware once per account. It averages the daily counts, including zero for days without detections. It then divides that average by the server's current account count and caps the resulting percentage at 100%. For example, on a server with 100 accounts, daily counts of 3, 0 and 0 give a three-day rate of **1%**.
+
+The server status uses the last seven UTC dates, including today. The <span class="notranslate">**Infection Rate**</span> card uses the number of days in the selected period, rounded up to whole days and ending on its last UTC date. Choose <span class="notranslate">**Last 7 days**</span> to compare it with the server list. Selecting the rate opens the fleet malware overview. Use <span class="notranslate">**Malware Activity**</span> to stay on one server.
+
+### Check a scan
+
+Open <span class="notranslate">**Malware Scans**</span> to review the scan type, status, objects scanned and results. Choose <span class="notranslate">**View Results**</span> for a scan with detections to [inspect its findings](/imunify_portal/security/#malware). The list shows the latest 5,000 scans in the selected period. To find an older scan, choose a range that ends earlier. The server’s <span class="notranslate">**Ignore List**</span> tab is marked <span class="notranslate">Coming Soon</span>. Start new scans and review exclusions in [Malware Scanner](/dashboard/#malware-scanner) on the server.
+
+## Accounts
+
+Search <span class="notranslate">**Accounts**</span> by username, primary domain, server name or server IP. Confirm the server if usernames repeat. For an addon, subdomain or parked domain, use [Domains](#domains) or [Dashboard search](/imunify_portal/dashboard/#find-a-server-account-or-domain).
+
+By default, an active infection or a critical vulnerability makes an account <span class="notranslate">**High Risk**</span>. Other vulnerabilities, including those of unknown severity, give it <span class="notranslate">**Warning**</span> if it has no High Risk condition. Inspect the active rules using the gear on the Dashboard's <span class="notranslate">**Accounts**</span> card.
+
+[![Account user32 with five infected items, 19 cleaned items, eight vulnerabilities and five domains](/images/imunify-portal/account-details.png)](/images/imunify-portal/account-details.png)
+
+* **Malware.** In the account list, **5 / 19** for `user32` means five infected items and 19 cleaned items. Both counts cover detections in the **192 hours (eight days)** before the last counter update. Select <span class="notranslate">**Malware Detected**</span> or <span class="notranslate">**Malware Cleaned**</span> for details. The <span class="notranslate">**Recent Malware Activity**</span> period affects only that list. <span class="notranslate">**View all**</span> opens the [account's eight-day results](/imunify_portal/security/#malware).
+* **Domains.** The overview previews up to five domains, with the primary domain first. Select <span class="notranslate">**View all domains**</span> to see the account's full list.
+* **Vulnerabilities.** The tab counts distinct advisories. Each finding represents a combination of advisory, domain and version. The same issue on two sites can give one vulnerability and two findings. Search by domain or CVE to identify the affected application.
+
+## Domains
+
+Search by domain, username or server name. To narrow the results, filter by server or domain type. <span class="notranslate">**Primary**</span> identifies the account's main domain, <span class="notranslate">**Addon**</span> an additional domain, <span class="notranslate">**Subdomain**</span> a name under another domain and <span class="notranslate">**Parked**</span> an alias.
+
+[![shop.example.com on server4.example.com showing malware counts for the hosting account user32](/images/imunify-portal/domain-details.png)](/images/imunify-portal/domain-details.png)
+
+Select a domain to see its hosting username, primary domain and server. Under <span class="notranslate">**Quick Actions**</span>, choose <span class="notranslate">**View Account Details**</span> to investigate the user or <span class="notranslate">**View Server Details**</span> to compare other sites on the server.
+
+<span class="notranslate">**With Malware**</span> lists domains whose account has an uncleaned detection. Each domain of `user32` shows the same five account-level detections. Open <span class="notranslate">**Malware Detections**</span> for the account's eight-day results and check file paths to identify the site. <span class="notranslate">**Security Events**</span> covers the entire server. Confirm the site and time.
+
+## Review server configuration
+
+1. In <span class="notranslate">**Servers**</span>, select the server and open <span class="notranslate">**Configuration**</span>. Hover over <span class="notranslate">**Last synced**</span> for the report time. By default, the agent reports every eight hours and when system settings change. Confirm recent changes on the server if the report is old.
+2. Turn on <span class="notranslate">**Show only settings to review**</span>. In the example, 21 of 28 settings match, leaving seven to review. A setting marked <span class="notranslate">**Not reported**</span> also needs review.
+3. Expand <span class="notranslate">**Raw Configuration**</span> to find the exact keys and values the agent sent.
+
+[![Configuration report showing the last sync, 21 of 28 settings matching recommendations and two of the seven settings to review](/images/imunify-portal/server-configuration.png)](/images/imunify-portal/server-configuration.png)
+
+The comparison covers settings for the installed product. A protection marked <span class="notranslate">**Not in ImunifyAV+**</span> on the overview falls outside that product. <span class="notranslate">**Disabled**</span> on a switch in the configuration means the agent reported it as off. An included protection can be active and still differ from the recommendation. For example, Proactive Defense in `LOG` mode records events, while the recommended `KILL` mode stops malicious PHP processes.
+
+The separate <span class="notranslate">**Configuration Management**</span> page is marked <span class="notranslate">Coming Soon</span>. Make changes in [Settings](/dashboard/#settings) on the server or consult the [configuration file reference](/config_file_description/) and [CLI configuration commands](/command_line_interface/#config).
+
+### Security operations
+
+# Security operations
+
+Use <span class="notranslate">**Security Events**</span> to find the most frequent rules. For a visitor who cannot reach a site, follow the [blocked website checklist](/imunify_portal/troubleshooting/#my-website-is-blocked).
+
+Actions marked <span class="notranslate">**soon**</span> are unavailable. Make changes in Imunify on the affected server.
+
+[[toc]]
+
+## Investigate security events
+
+**Which servers reported the same rule?**
+
+1. Open <span class="notranslate">**Security Events → Overview**</span> and select a period. Read the UTC range under each table title. The **as of** label tells you how long ago that range ended. Events after that time are excluded, even if they already appear in <span class="notranslate">**All events**</span>.
+2. In <span class="notranslate">**Most Common Incident Types**</span>, use the filter beside <span class="notranslate">**Plugin**</span> to focus on one source, such as WAF. Each table shows up to eight results and has its own filter.
+3. Check <span class="notranslate">**Servers Qty**</span> to see how widespread the activity is. A rule name can cover several rule IDs. Hover over the ID followed by a plus sign to see the list.
+4. Select the number under <span class="notranslate">**Hits**</span>. The Portal opens <span class="notranslate">**All events**</span> with the filters and time range behind that number. Select one server to narrow the results.
+5. Expand an event to check the rule ID, scanner and message. For web requests, check the host, request URI and HTTP method when available. To change the period, select the **×** beside <span class="notranslate">**Overview window**</span>. The other filters stay in place.
+
+An **event** is one row. Its <span class="notranslate">**Count**</span> includes repeated **hits** grouped by the agent. The two rows below have counts of 438 and 714. The footer shows **2 events** and **1,152 hits**.
+
+[![All events filtered by server and WAF rule, with counts of 438 and 714 and a footer showing 2 events and 1,152 hits](/images/imunify-portal/filtered-events.png)](/images/imunify-portal/filtered-events.png)
+
+Select a hit count in <span class="notranslate">**Top Attacker IPs**</span> or <span class="notranslate">**Most Attacked Servers**</span> to see events. Select an attacker IP for [IP Reputation](/imunify_portal/network/). Check the firewall action separately. A rule match alone does not establish a block.
+
+## Malware
+
+<span class="notranslate">**Malware → Overview**</span> ranks <span class="notranslate">**Top Infected Servers**</span> by affected accounts in the selected period. <span class="notranslate">**Top Infected Accounts**</span> always counts uncleaned files detected in the 192 hours before the last counter update. A file can leave this ranking without cleanup.
+
+The <span class="notranslate">**Account Infection Rate Over Time**</span> chart shows the share of infected accounts per UTC day. It covers **7 to 15 UTC dates**. If you choose a shorter period, the chart shades the selected dates within the longer trend. The distinct account total covers the dates in the chart caption. An account infected on three days contributes to each daily count and only once to the total.
+
+To look for the same malware elsewhere, hover over a shortened signature in <span class="notranslate">**Top 7 Malware Families**</span> to see the full name. Search for the full signature or a distinctive part in <span class="notranslate">**Detections**</span>. Leave out the dots at the end of a shortened label. The distribution by type compares the current week with the previous week.
+
+**Was a particular file cleaned?**
+
+1. Open <span class="notranslate">**Malware → Detections**</span>. Select the server and search for a file path, signature or hosting username. You can filter by file or database, scan type and status.
+2. Filter by <span class="notranslate">**Infected**</span> to review outstanding detections or <span class="notranslate">**Cleaned**</span> to check cleanups. Expand the row and compare the full path with the site's directory. The example shows `mal_00001.php` from [user32's account](/imunify_portal/fleet/#accounts).
+3. Select <span class="notranslate">**File History**</span>. Compare the detection and cleanup times with the time the problem started. Hover over a relative time to see the timestamp.
+
+[![A cleaned file with its detection details expanded and the File History button visible](/images/imunify-portal/malware-detections.png)](/images/imunify-portal/malware-detections.png)
+
+**What does <span class="notranslate">All retained detections</span> cover?** Check the filter beside that label.
+
+* **Account.** Links from an account or domain show files from the **192 hours (eight days)** before the account counters were last updated. To look further back, open <span class="notranslate">**Malware → Detections**</span> from the sidebar, [choose a date range](/imunify_portal/reports/#choose-a-time-range) and search by server and file path or username.
+* **Scan.** In <span class="notranslate">**Servers**</span>, open the server and its <span class="notranslate">**Malware Scans**</span> tab. Select <span class="notranslate">**View Results**</span> beside a scan with findings. The list shows the results for that scan.
+
+Use the server's [Malware Scanner](/dashboard/#malware-scanner) to start a new scan or [restore a clean version from backup](/dashboard/#how-to-restore-file).
+
+## Web Protection
+
+On <span class="notranslate">**Web Protection → Overview**</span>, the <span class="notranslate">**Bot Protection**</span> card counts servers with protection enabled. The web application firewall (WAF) card counts every server whose product includes WAF. Check the server to confirm that WAF is running. Both cards exclude ImunifyAV and ImunifyAV+ servers and report any exclusions.
+
+Select a chart bar to inspect that day's events in <span class="notranslate">**Security Events**</span>.
+
+[![Web Protection overview with protection status cards and web application firewall activity](/images/imunify-portal/web-protection.png)](/images/imunify-portal/web-protection.png)
+
+**Which rule matched a visitor's request?** In <span class="notranslate">**WAF (ModSecurity)**</span>, select the server and enter the visitor's IP or [IPv6 network](/imunify_portal/network/#access-attempts). Filter by rule name or ID if known. Check <span class="notranslate">**Domain / Host**</span> and expand the row. For a failed form submission, compare the request URI and HTTP method. Record the rule ID and time for review in [Incidents](/dashboard/#incidents).
+
+**Did the visitor pass the challenge?** Open <span class="notranslate">**Bot Protection**</span> and filter by server and IP. Check the time, user agent and result. If 80 events passed and 20 failed, the overview shows an incident pass rate of 80%. <span class="notranslate">**Grouped**</span> means the agent combined several messages without a single pass or fail outcome. These rows appear in the list and are excluded from the rate. For server settings, see [Anti-bot protection](/dashboard/#anti-bot-protection).
+
+## WordPress WAF
+
+**Does a site have protection?** On <span class="notranslate">**WordPress WAF → Overview**</span>, <span class="notranslate">**Servers Enabled**</span> counts servers that last reported the setting enabled. <span class="notranslate">**Sites Protected**</span> counts WordPress sites with the Imunify Security plugin. Both show current coverage. A dash means there are no sites or servers to measure. A value of 0% means none of those counted has protection. The mode banner summarizes what happened to requests during the selected period. <span class="notranslate">**Partly blocking**</span> means some events were blocked and others logged.
+
+[![WordPress WAF overview showing server and site coverage alongside incident counts](/images/imunify-portal/wordpress-waf.png)](/images/imunify-portal/wordpress-waf.png)
+
+In <span class="notranslate">**Protected Sites**</span>, search by domain, server or account. Check plugin version and status. Hover over <span class="notranslate">**Not Protected**</span> for the reason when available. Combine <span class="notranslate">**WP WAF Enabled**</span> with <span class="notranslate">**Not Protected**</span> to find [plugin installations to check](/wordpress_plugin/).
+
+<span class="notranslate">**Protection Mode**</span> describes **server** activity. <span class="notranslate">**Blocking**</span> means WordPress WAF blocked at least one event today or during the previous 14 UTC dates. Even a site marked <span class="notranslate">**Not Protected**</span> can show <span class="notranslate">**Blocking**</span> if another site on that server triggered a block. <span class="notranslate">**Monitoring**</span> covers servers with no recorded blocks, including servers with no events.
+
+**Was an exploit attempt blocked?** From the overview, select an event count in <span class="notranslate">**Top Triggered Rules**</span> or <span class="notranslate">**Top Targeted Plugins/Themes**</span>. In <span class="notranslate">**Incidents**</span>, filter by domain or CVE ID. Expand a row to check the target, site path, request and mode. <span class="notranslate">**Block**</span> means the plugin stopped the request. <span class="notranslate">**Monitor**</span> means it logged the request only.
+
+You can also expand a WordPress event in <span class="notranslate">**Security Events**</span> and select <span class="notranslate">**View in WordPress WAF**</span> to investigate it in the same time range.
+
+The WordPress WAF table groups reports with the same server, domain, rule, CVE, attacker IP, target, software identifier and mode into **unique incidents**. Three identical reports produce one row with a count of three **events**. Check [Software Inventory](/imunify_portal/software/) to see which installed versions have the vulnerability.
+
+## Intrusion Detection
+
+On <span class="notranslate">**Intrusion Detection → Overview**</span>, OSSEC coverage counts every server whose product includes OSSEC. Check the server to confirm that OSSEC is running. Select a daily bar to inspect events. PAM (Pluggable Authentication Modules) events include successful logins, failures and lockouts.
+
+[![Intrusion Detection overview showing OSSEC and brute-force protection coverage and alert activity](/images/imunify-portal/intrusion-detection.png)](/images/imunify-portal/intrusion-detection.png)
+
+**What triggered a system alert?** In <span class="notranslate">**OSSEC Alerts**</span>, select the server and search by IP or event text. Filter by severity and expand the row for the rule ID, event name and available alert details. If the IP is missing, the row shows a dash and offers no IP actions. Otherwise, follow the IP link to check related activity.
+
+**Why did a login fail?** In <span class="notranslate">**Brute-Force (PAM)**</span>, filter by server, source IP and service, such as SSH. Check events around the reported time.
+
+* <span class="notranslate">**Failed Login**</span> records an unsuccessful attempt. The account name may be a guess. A name can also appear without a link if the account was created after the latest account report or the Portal could not check the list.
+* <span class="notranslate">**Account Locked**</span>, <span class="notranslate">**IP Locked**</span> and <span class="notranslate">**Account+IP Locked**</span> identify the scope of a lock. <span class="notranslate">**IP Locked (RBL)**</span> means PAM reported a lock because the IP was on a blocklist. Check the server's [PAM protection settings](/dashboard/#pam-brute-force-attack-protection) and confirm whether the lock is still active.
+
+## Proactive Defense
+
+**Which PHP script triggered protection?** Open <span class="notranslate">**Proactive Defense → Overview**</span>. Coverage includes servers in <span class="notranslate">**Log Only**</span> mode. Use the mode table's <span class="notranslate">**View**</span> link to identify these servers. The activity charts show blocked executions and terminated processes. For detections that the agent only logged, check Imunify on the server. The charts and <span class="notranslate">**Detected Events**</span> omit those detections. Compare the totals above the charts, since the two vertical scales can differ.
+
+[![Proactive Defense overview with Blocked and Killed charts, coverage and a View link for disabled servers](/images/imunify-portal/proactive-defense.png)](/images/imunify-portal/proactive-defense.png)
+
+1. Open <span class="notranslate">**Detected Events**</span> and select the server. To search by site, switch the search field from <span class="notranslate">**General**</span> to <span class="notranslate">**Domain**</span>. General searches paths, descriptions, accounts and IPs.
+2. Check <span class="notranslate">**Action**</span>. <span class="notranslate">**Blocked**</span> means execution was prevented. <span class="notranslate">**Killed**</span> means a running process was terminated.
+3. Expand the row for the full script path and description. When available, select <span class="notranslate">**First Call IP**</span> to investigate the source.
+
+To include full paths in a [CSV export](/imunify_portal/reports/), enable <span class="notranslate">**Table settings → Columns → Script Path**</span>. Review the operating mode and any ignore rules in [Proactive Defense on the server](/dashboard/#proactive-defense).
+
+### Network protection and IP reputation
+
+# Network protection and IP reputation
+
+Ask the visitor for the site, the time of the problem with its time zone and the public IP address they used. [Find the site's server](/imunify_portal/dashboard/#find-a-server-account-or-domain). A visitor can reach several servers and receive a different response from each.
+
+[[toc]]
+
+## Investigate an IP address
+
+1. Open <span class="notranslate">**IP Reputation**</span>, enter the visitor's address and select <span class="notranslate">**Investigate**</span>. You can also select an address under <span class="notranslate">**Top attacker IPs**</span>.
+2. Choose a period that includes the visit. If you followed a link from a log, select the **×** beside the fixed range to choose another period.
+3. Choose a server from <span class="notranslate">**All Servers**</span>. The selector offers up to 1,000 servers with incidents or access attempts for this IP during the selected period. If a server recorded only a firewall list decision, keep <span class="notranslate">**All Servers**</span> selected and check the <span class="notranslate">**Server**</span> column of <span class="notranslate">**Block Log**</span>.
+4. Match the time, server and request path to the visitor's report. The badge describes the status at the time of the lookup. The records below it describe what happened during the selected period.
+
+### What does the IP status mean?
+
+The Portal checks automatic decisions reported across **all visible servers** in the selected CLN accounts. It uses today and the previous 14 UTC dates, regardless of the report period and server filter.
+
+| Status | What the Portal found at the last check |
+| --- | --- |
+| <span class="notranslate">**Greylisted**</span> | A challenge is still within its recorded lifetime and no active drop takes priority. The visitor may need to complete verification. |
+| <span class="notranslate">**Blacklisted**</span> | A decision to drop traffic is still in force on at least one server. |
+| <span class="notranslate">**Whitelisted**</span> | An automatic whitelist entry is in force with no higher-priority action. |
+| <span class="notranslate">**Not Listed**</span> | No retained decision is still in force. An earlier decision may have expired. |
+| <span class="notranslate">**Unknown**</span> | The lookup failed. Reload the page to check again. |
+
+If your servers report only challenges, expect <span class="notranslate">**Greylisted**</span> while one is in force and <span class="notranslate">**Not Listed**</span> after they all expire.
+
+When several actions apply, the Portal checks them in order, starting with <span class="notranslate">Drop</span>, then <span class="notranslate">Captcha</span>, <span class="notranslate">SplashScreen</span> and <span class="notranslate">White</span>. For the same action, the Portal shows the decision with the longest remaining lifetime. <span class="notranslate">**No expiry**</span> means the recorded decision is permanent.
+
+In the demo, `198.51.100.24` has two CAPTCHA decisions. The newer one expired after 30 minutes. The earlier one still applies, so the badge shows <span class="notranslate">**Greylisted**</span> and the line below it gives that decision's start and expiry.
+
+[![IP Reputation showing an active CAPTCHA decision for 198.51.100.24 with its start and expiry times](/images/imunify-portal/ip-reputation.png)](/images/imunify-portal/ip-reputation.png)
+
+For `198.51.100.25`, the only challenge expired. <span class="notranslate">**Not Listed**</span> shows the decision that expired last. If no decision was recorded in the 15 UTC dates, the badge has no decision line.
+
+[![Not Listed for 198.51.100.25 with the time its last CAPTCHA decision expired](/images/imunify-portal/ip-expired.png)](/images/imunify-portal/ip-expired.png)
+
+If the decision expires while the page is open, the summary shows when the status was checked. Expand the summary if you closed it. Select <span class="notranslate">**Refresh**</span> to see whether another decision applies.
+
+::: tip Confirm current enforcement on the server
+If a visitor passes a challenge or someone removes the IP early, the badge can remain until the recorded expiry. Check <span class="notranslate">**Unblock History**</span> for a removal. The status excludes decisions older than the 15 retained UTC dates, manual entries, country rules and CloudLinux's own lists. Check the [server firewall](/dashboard/#firewall) for the current state.
+:::
+
+### Did a rule deny the request?
+
+<span class="notranslate">**Total Incidents (hits)**</span> includes repeated occurrences grouped by the agent. <span class="notranslate">**Servers Affected**</span> counts distinct servers with incidents. <span class="notranslate">**First Seen**</span> and <span class="notranslate">**Last Activity**</span> cover both incidents and firewall list decisions in the report period.
+
+<span class="notranslate">**IP Incidents Summary**</span> ranks up to 1,000 groups by hits. <span class="notranslate">**Denied**</span> gives the WAF verdict for a group of web requests. A dash means no verdict. <span class="notranslate">**RC**</span> is the HTTP response code. A 403 alone cannot establish a WAF denial. A shield in <span class="notranslate">**WL**</span> records a whitelist match at the time.
+
+<span class="notranslate">**IP Hits in Incidents**</span> shows up to 200 groups ranked by hits. Compare times, servers and paths. For a specific request, [check the host and URI in WAF](/imunify_portal/security/#web-protection).
+
+Selecting a rule under <span class="notranslate">**All rules**</span> filters only the groups already loaded in each table. A rule in the summary can be missing from the top 200. Try a shorter period or one server. If counters still cover the whole IP, use the filtered rows. Firewall decisions and access attempts stay unchanged.
+
+### Why does a blacklisted IP have an empty log?
+
+The <span class="notranslate">**Block Log**</span> follows the report's time range and server filter. The decision behind a <span class="notranslate">**Blacklisted**</span> or <span class="notranslate">**Greylisted**</span> badge may be outside that range or on another server. Select <span class="notranslate">**All Servers**</span> and a range that includes the time under the badge.
+
+<span class="notranslate">**Block Log**</span> shows up to 500 recent decisions, including expired ones. Compare triggers, lifetimes and scheduled delist times. Check actions in [Blocked IPs Log](#blocked-ips-log).
+
+<span class="notranslate">**Unblock History**</span> lists up to 100 removals across servers for the selected period. It omits server names. Widen the period to find earlier removals.
+
+## Blocked IPs Log
+
+<span class="notranslate">**Network Protection → Overview**</span> shows daily activity by action. <span class="notranslate">**Recent Blocked IPs**</span> shows up to five groups from today and yesterday in UTC, regardless of the period selected. For a specific visit, open <span class="notranslate">**Blocked IPs Log**</span>, search by IP or [IPv6 network](#access-attempts) and select the server.
+
+Keep <span class="notranslate">**All Actions**</span> selected and check <span class="notranslate">**Action**</span>. <span class="notranslate">**Captcha**</span> and <span class="notranslate">**SplashScreen**</span> indicate challenges. <span class="notranslate">**Drop**</span> records a decision to drop traffic. <span class="notranslate">**White**</span> records a whitelist decision. Some servers report only challenges here. Check [Access Attempts](#access-attempts) for dropped packets and requests.
+
+Each row groups decisions by IP, action, plugin and rule. In the example, expanding the row for `198.51.100.24` shows only the latest of two CAPTCHA decisions. Its <span class="notranslate">**TTL**</span> is 30 minutes. <span class="notranslate">**Last blocked on**</span> identifies its server. The earlier, longer-lasting decision explains the [IP status](#what-does-the-ip-status-mean).
+
+[![Blocked IPs Log with two CAPTCHA decisions for 198.51.100.24 and a 30-minute lifetime for the latest one](/images/imunify-portal/network-blocks.png)](/images/imunify-portal/network-blocks.png)
+
+Select <span class="notranslate">**Investigate**</span> to open IP Reputation for that address and period, or <span class="notranslate">**Security Events**</span> to find [related incidents](/imunify_portal/security/) by IP. Check the dates when switching pages.
+
+::: tip Checking a particular hour
+With all servers selected, <span class="notranslate">**Blocked IPs Log**</span> and <span class="notranslate">**RBL Blocks**</span> count whole UTC days. Select a server to narrow either report to specific hours.
+:::
+
+## RBL Blocks
+
+An external real-time blocklist (RBL) can list an address even if it never contacted your servers. <span class="notranslate">**IP Reputation → RBL Status**</span> shows IPv4 membership by day for the selected period. The lists refresh hourly and cover the last seven UTC dates, including today. <span class="notranslate">**Not covered**</span> means the entire period falls outside those dates.
+
+In <span class="notranslate">**Network Protection → RBL Blocks**</span>, search by IP or [IPv6 network](#access-attempts) and choose an Imunify blocklist reason. Each row groups activity by IP and reason. An IP can appear here even if <span class="notranslate">**RBL Status**</span> shows no external listing.
+
+<span class="notranslate">**Drops**</span> includes both packets dropped by iptables and requests answered with a WebShield SplashScreen when the agent reports a blocklist reason. <span class="notranslate">**Server**</span> names the latest reporting host. Select <span class="notranslate">**Events**</span> to check <span class="notranslate">**Reason**</span> for the matching access attempts.
+
+The [WebShield example](/imunify_portal/troubleshooting/#visitors-see-a-captcha) has three requests with two reasons. Both rows show three. Adding them would count each request twice.
+
+## Access Attempts
+
+Open <span class="notranslate">**Network Protection → Access Attempts**</span>. Enter a full IPv4 or IPv6 address, or an IPv6 `/64` network. Some attempts record accepted traffic.
+
+**IPv6 searches.** Access Attempts and IP Reputation group visitors by `/64`. For `2001:db8:12:34::1`, Access Attempts shows <span class="notranslate">**Matches**</span> `2001:db8:12:34::/64`. Use this network in Blocked IPs Log, RBL Blocks, WAF and Bot Protection. The full address can miss records there. Check the server and time because several visitors can share a network.
+
+* <span class="notranslate">**Received at**</span> is when the report arrived. The time filter and sort use this timestamp. Expand the row to compare it with <span class="notranslate">**Agent Time**</span>, when the agent recorded the last event in the group. At window widths of 1,920 pixels or more, Agent Time is also available as a column.
+* <span class="notranslate">**Reason**</span> describes the event. <span class="notranslate">**Block Reasons**</span> lists associated blocklist reasons.
+* <span class="notranslate">**Times**</span> counts packets for iptables and requests for WebShield. Filter by method to see a single unit.
+
+For **iptables**, <span class="notranslate">**First Seen**</span> is when the agent created the group. Expand a row to inspect destination ports, packet counts by protocol and TCP flags. The example shows two UDP packets to port 53. One TCP packet can carry several flags, so adding the flag counts can overstate the number of packets.
+
+[![An expanded iptables event showing Agent Time, First Seen, two UDP packets to port 53 and the TCP flag counts](/images/imunify-portal/access-packets.png)](/images/imunify-portal/access-packets.png)
+
+For **WebShield**, expand a row to compare <span class="notranslate">**First Seen**</span> (first request) and <span class="notranslate">**Agent Time**</span> (last request). The row omits packet counts, URLs and user agents. For a user agent, check [Bot Protection](/imunify_portal/troubleshooting/#visitors-see-a-captcha). Older events may show <span class="notranslate">**Not recorded**</span> for missing details.
+
+For a blocked outgoing connection, `127.0.0.1` is a placeholder. It cannot identify the remote destination.
+
+In IP Reputation, <span class="notranslate">**Access Attempts**</span> shows up to 500 recent events. Select <span class="notranslate">**View all**</span> to open the full table and expand a row. If the link specifies <span class="notranslate">**This registration only**</span>, clear that filter to include the host's earlier registrations when available.
+
+### Software inventory
+
+# Software inventory
+
+Use <span class="notranslate">**Software Inventory**</span> to find which versions your servers run and which sites need attention.
+
+Each row represents one reported application and version. Two versions of a plugin across 40 servers take two rows. The [Dashboard](/imunify_portal/dashboard/) also counts each vulnerable version once.
+
+[[toc]]
+
+## Find a vulnerable version
+
+1. Open <span class="notranslate">**Software Inventory**</span> and select <span class="notranslate">**Vulnerable**</span>. You can also start from the <span class="notranslate">**Vulnerable Software**</span> card on the Dashboard.
+2. Enter at least three characters of the software name. If the advisory concerns a plugin, choose <span class="notranslate">**Plugin**</span> under <span class="notranslate">**All Types**</span>. The other options cover content management systems (CMS), themes, scripts and other software.
+3. Check <span class="notranslate">**Platform**</span> and <span class="notranslate">**Version**</span> against the advisory. If you cannot find a version, select <span class="notranslate">**All**</span> to include versions with no known vulnerabilities in the current catalog.
+4. The list opens with the most installations first. The down arrow on <span class="notranslate">**Installations**</span> shows that order. Select the heading to reverse it. <span class="notranslate">**Table settings → Reset**</span> restores the default order and layout. Choose <span class="notranslate">**Servers**</span> on a row to identify the hosts to update.
+
+In the demo, **Gravity Forms 2.4.16** has 24 installations on 24 servers. The Portal identified 18 hosting accounts. **+6** flags [unattributed installations](#affected-accounts).
+
+[![Software Inventory showing 24 installations of Gravity Forms 2.4.16, 18 accounts and six unattributed installations](/images/imunify-portal/software-inventory.png)](/images/imunify-portal/software-inventory.png)
+
+## Read the risk status
+
+| Status | How to interpret it |
+| --- | --- |
+| <span class="notranslate">**Vulnerable**</span> | The vulnerability catalog lists at least one issue for this version. This status takes priority over <span class="notranslate">Outdated</span>. |
+| <span class="notranslate">**Outdated**</span> | The Portal found a newer release of this WordPress component and no matching advisory for the installed version. |
+| <span class="notranslate">**Up to Date**</span> | The Portal found no matching advisory and did not identify a newer release through its version comparison. |
+
+The Portal compares release numbers only for WordPress components with comparable numeric versions. For other platforms, or when release information is missing, a version can appear as <span class="notranslate">**Up to Date**</span> even if the vendor has released an update. Check the vendor's release information before closing an update request.
+
+Under <span class="notranslate">**Vulnerable**</span>, the severity filter uses the highest severity for each version. A version with one critical issue and two high-severity issues appears under <span class="notranslate">**Critical**</span> and has **3** in <span class="notranslate">**Vulns**</span>. The <span class="notranslate">**Other**</span> group covers medium, low and unknown severity. The tab counts include every severity. The table footer gives the total for your active filters.
+
+## Check a vulnerability
+
+Select an inventory row to open the version's details. On the <span class="notranslate">**Vulnerabilities**</span> tab, check the severity, application and vulnerability title from the Imunify Threat Intelligence catalog.
+
+If <span class="notranslate">**Vuln ID**</span> is a link, select it to read the advisory. A linked <span class="notranslate">**CVE**</span> opens the National Vulnerability Database. An advisory can appear without a CVE.
+
+[![Gravity Forms 2.4.16 showing the vulnerability title, linked CVE and Affected Accounts tab with 18 accounts](/images/imunify-portal/software-details.png)](/images/imunify-portal/software-details.png)
+
+A catalog match identifies potential exposure. To investigate a suspected compromise, check [security events and malware detections](/imunify_portal/security/) for the affected server and hosting account.
+
+## Affected accounts
+
+Open <span class="notranslate">**Affected Accounts**</span> on the version page. This tab lists hosting accounts with installations of that version, including accounts with zero reported vulnerabilities. Search by account name, server name or server IP. An account with zero findings for this version will have no matching entry in its vulnerability list. For an account with findings, select its username to open the account's <span class="notranslate">**Vulnerabilities**</span> tab, then search by domain or CVE to identify the relevant sites.
+
+An account can run the same plugin on several sites. Suppose two accounts each have three copies of a plugin version with one advisory. The inventory can show six installations, two accounts and one vulnerability.
+
+The <span class="notranslate">**Affected Accounts**</span> column beside an advisory counts accounts with at least one installation that qualifies for a finding. Installations without a domain and inactive WordPress plugins and themes are excluded from findings. If the plugin is active on three sites under one account and inactive on all sites under the other, the advisory shows one affected account while the tab lists both.
+
+A **+N** marker before the account count flags installations the Portal could not link to a hosting account. On the version page, look for <span class="notranslate">**+N unattributed**</span>. Hover over the marker or read the note above the account list to see how many installations lack a hosting account. The marker counts Unix users when that information is available. Otherwise, it counts installations. If <span class="notranslate">**Accounts**</span> is disabled, use <span class="notranslate">**Servers**</span> when available to identify the hosts to inspect.
+
+## Check one server
+
+Open <span class="notranslate">**Servers**</span>, select a server and choose <span class="notranslate">**Vulnerabilities**</span> on its <span class="notranslate">**Overview**</span> tab. The inventory opens with that server and <span class="notranslate">**Vulnerable**</span> selected.
+
+* <span class="notranslate">**Installations**</span> and <span class="notranslate">**Accounts**</span> count only that server. Use the row's <span class="notranslate">**Accounts**</span> action to keep the server filter.
+* The risk and vulnerability count describe the version wherever it is installed. Opening the version details or choosing <span class="notranslate">**Servers**</span> shows the version across your visible servers.
+
+Use [CSV export](/imunify_portal/reports/) to prepare a list for the administrator. After an update, check the installed version again. The Portal checks for vulnerabilities on an hourly schedule, so the findings can take longer to refresh than the inventory.
+
+### Working with reports
+
+# Working with reports
+
+Check the CLN account, server, dates and unit before comparing report totals.
+
+[[toc]]
+
+## Choose a time range
+
+Use the calendar button near the top of a report. A quick range starts the report immediately. Choose <span class="notranslate">**Last 24 hours**</span>, <span class="notranslate">**Last 3 days**</span>, <span class="notranslate">**Last 7 days**</span> or <span class="notranslate">**Last 14 days**</span>. Select the same quick range again to bring the end of the report up to date.
+
+For a customer report, a fixed interval is easier to share. Suppose a visitor saw a challenge at 10:15 UTC on December 20.
+
+1. Open the calendar. Select December 20 twice to set both dates to the same day.
+2. Set <span class="notranslate">**From**</span> to **09:00** and <span class="notranslate">**To**</span> to **11:00**. The report covers the two hours up to 10:59:59 UTC.
+3. Select <span class="notranslate">**Apply**</span>. Check the dates above the results. Use the same interval on the other pages you investigate.
+
+<a href="/images/imunify-portal/time-range.png"><img src="/images/imunify-portal/time-range.png" alt="Time range calendar with December 20 selected from 09:00 to 11:00 UTC and the Apply button" width="620"></a>
+
+Some reports count whole UTC dates. For example, the fleet-wide [Blocked IPs Log](/imunify_portal/network/#blocked-ips-log) shows a whole-day range. Select a server to choose hours. If a link set a fixed period, such as <span class="notranslate">**Overview window**</span>, use the **×** beside that period to return to the calendar.
+
+## Check how current the data is
+
+Most history covers today and the previous 14 calendar days in UTC. A single report can span **up to 14 days**. For example, at noon UTC on May 15, the last 14 days reach back to noon on May 1. That interval touches 15 calendar dates.
+
+The agent reports activity to Imunify. Events often appear within 4 to 15 minutes. Delays can be longer. On <span class="notranslate">**Security Events → Overview**</span>, the **as of** label shows the age of the data. The UTC range beside it ends at the last instant counted, which can be hours before the time you open the report. A daily chart can include partial days at either end.
+
+Inventory and protection status reflect the latest available reports. Changing the activity period does not reconstruct the inventory on a past date. A new configuration report typically reaches the data store within a minute or two of receipt. The server list can take up to five more minutes to refresh. Check <span class="notranslate">**Last synced**</span> on the [server's Configuration tab](/imunify_portal/fleet/#review-server-configuration) and confirm recent changes on the server.
+
+## Filter and compare results
+
+Start with the server and period, then narrow the results by the fields available on that page. For example, in <span class="notranslate">**Security Events → All events**</span>, select a server and severity, then search for a rule name or IP. Wait for the list and its footer to update. Some searches require at least three characters.
+
+* **Sort** by selecting a sortable column heading. Use the arrow to check the direction. Select the heading again to change the order. Some tables return to their default order after you cycle through both directions.
+* **Clear a filter** using the **×** beside it or choosing the corresponding **All** option. Check for additional filters inherited from the link you followed, such as a plugin or rule name.
+* **Check the unit** beside the total. The [events list](/imunify_portal/security/#investigate-security-events) paginates events and also reports hits. [Access Attempts](/imunify_portal/network/#access-attempts) shows event rows and the number of times the activity occurred.
+* **Check the scope** when switching tabs. A domain can lead to detections for its whole hosting account or events for its whole server. Check the active filters on the page you opened.
+
+If a section fails to load, use <span class="notranslate">**Retry**</span> where available. If <span class="notranslate">**IP Reputation**</span> shows incidents but the <span class="notranslate">**Block Log**</span> is unavailable, reload the page and check the filters again. A missing log cannot rule out a firewall block.
+
+When you open a result in the same tab, use the list link in the breadcrumb or the browser’s Back button to return to the same filters, sort order and page.
+
+## Customize a table
+
+Open <span class="notranslate">**Table settings**</span> at the right of the filter bar on tables that offer it.
+
+| Option | Use it to |
+| --- | --- |
+| <span class="notranslate">**Layout**</span> | Select <span class="notranslate">Compact</span>, <span class="notranslate">Comfortable</span> or <span class="notranslate">Spacious</span> row spacing. |
+| <span class="notranslate">**Columns**</span> | Show or hide optional fields. For example, add the script path before exporting Proactive Defense events. |
+| <span class="notranslate">**Reset**</span> | Restore the table's default layout, sort order and page size. |
+
+Drag a heading to reorder columns or drag its right edge to resize it where available. The browser remembers the layout for that table. <span class="notranslate">**Rows per page**</span> controls how many rows you see at once. You choose the number to download separately.
+
+## Export a CSV file
+
+1. Check the filters and sort order. Show the data columns you need in the file. The export follows the displayed column order and omits action buttons.
+2. Select <span class="notranslate">**Table settings → Export CSV**</span>. Check how many rows match.
+3. Enter <span class="notranslate">**Rows to export**</span> and select <span class="notranslate">**Export CSV**</span>. The file starts with the first matching row in the selected order, even if you are viewing a later page.
+
+<a href="/images/imunify-portal/export-csv.png"><img src="/images/imunify-portal/export-csv.png" alt="Export CSV dialog set to download the first 25 of 169 matching servers" width="441"></a>
+
+The per-file limit depends on the table. <span class="notranslate">**Servers**</span> allows 10,000 rows and <span class="notranslate">**Accounts**</span> allows 250,000. If the total exceeds the limit, use separate filters or non-overlapping date ranges and export each group. Moving to the next page and exporting again would repeat the first rows.
+
+CSV files use English headings and status labels in every interface language. Times are in UTC.
+
+[Access Attempts](/imunify_portal/network/#access-attempts) exports up to 10,000 rows. The file adds 16 columns after the visible ones, regardless of the window width. They include the agent time, first seen time, destination ports, packet counts by protocol and TCP flag counts. Packet fields are empty for WebShield requests.
+
+Remove unrelated customer information before sharing a report.
+
+### Troubleshooting and common scenarios
+
+# Troubleshooting and common scenarios
+
+Ask for the domain, time and time zone, and what the visitor tried to do. For access problems, get their public IP at the time. Convert the time to UTC and [find the domain](/imunify_portal/dashboard/#find-a-server-account-or-domain) to confirm the hosting account and server.
+
+[[toc]]
+
+## My website is blocked
+
+1. Open [IP Reputation](/imunify_portal/network/#investigate-an-ip-address), enter the visitor's IP and select <span class="notranslate">**Investigate**</span>. Choose a period around the visit.
+2. Open <span class="notranslate">**Network Protection → Access Attempts**</span>. Enter the full IP and select the server. For a timeout, check <span class="notranslate">**Reason**</span> for dropped packets and compare <span class="notranslate">**Agent Time**</span> with the visit. For IPv6, use the [network shown by Matches](/imunify_portal/network/#access-attempts) in the next steps.
+3. In <span class="notranslate">**Blocked IPs Log**</span>, filter by IP and server. Expand a row for the latest decision, trigger and lifetime. Earlier decisions may still apply. Check individual expiry times in <span class="notranslate">**IP Reputation → Block Log**</span>. For challenges, follow the [CAPTCHA checklist](#visitors-see-a-captcha).
+4. For HTTP errors, open <span class="notranslate">**Web Protection → WAF (ModSecurity)**</span>. Filter by IP and server. Match the host, path and time to the request. <span class="notranslate">**IP Incidents Summary**</span> omits host and path, so <span class="notranslate">**Denied**</span> alone cannot identify the failed request.
+
+**What you can tell the visitor.** A matching WAF denial can explain the failure. A 403 alone is inconclusive. [IP status](/imunify_portal/network/#what-does-the-ip-status-mean) covers all visible servers at the last check. <span class="notranslate">**Greylisted**</span> indicates a challenge. <span class="notranslate">**Not Listed**</span> can follow an expired decision. If the cause is unclear, check server logs and the [firewall](/dashboard/#firewall).
+
+## I cannot log in to WordPress
+
+1. In <span class="notranslate">**Web Protection → WAF (ModSecurity)**</span>, select the server and enter the IP or [IPv6 network](/imunify_portal/network/#access-attempts). Expand events around the login time. Compare the host, HTTP method and login path. A site may use a custom login URL.
+2. Open <span class="notranslate">**WordPress WAF → Protected Sites**</span> and find the domain. In <span class="notranslate">**Incidents**</span>, check the same domain and time. Expand any matching incident. <span class="notranslate">**Block**</span> indicates intervention. <span class="notranslate">**Monitor**</span> records the match only.
+3. Check the [Blocked IPs Log](/imunify_portal/network/#blocked-ips-log) for a separate firewall action against the visitor's address.
+
+**What to report.** Send the matching rule, action and time to the administrator. If there is no corresponding denial, ask them to check the web server and WordPress login logs. A failed SSH or control panel login in [Brute-Force (PAM)](/imunify_portal/security/#intrusion-detection) concerns that service. It cannot establish why a WordPress password was rejected.
+
+## My website stopped working after malware cleanup
+
+1. On the domain page, select <span class="notranslate">**Malware Detections**</span>. This opens the hosting account's detections for the eight days covered by its counters. For older files, open <span class="notranslate">**Malware → Detections**</span> from the sidebar, choose the [dates around the incident](/imunify_portal/reports/#choose-a-time-range) and filter by server and path. Compare the full file path with the affected site's directory, especially on accounts that host several domains.
+2. Filter by <span class="notranslate">**Cleaned**</span>, search for the file and expand the matching row. Open [File History](/imunify_portal/security/#malware) and compare the cleanup time with the first reported failure.
+3. If you know which scan ran, open the server's <span class="notranslate">**Malware Scans**</span> tab and select <span class="notranslate">**View Results**</span> for that scan. Check whether other files in the same site were affected.
+
+**What to report.** Record the path, signature, scan and cleanup time. A cleanup before the first error establishes the sequence of events. Ask the administrator to compare the affected file with a known good copy, review the site's error log and evaluate recovery in the [server's Malware Scanner](/dashboard/#malware-scanner). The Portal cannot restore files.
+
+## Visitors see a CAPTCHA
+
+1. Open [Access Attempts](/imunify_portal/network/#access-attempts), enter the full IP and choose the server and period. Check <span class="notranslate">**Reason**</span>, <span class="notranslate">**Block Reasons**</span> and <span class="notranslate">**Times**</span>. The example shows three requests answered with a verification page. For IPv6, use the network shown by <span class="notranslate">**Matches**</span> in the next two steps.
+2. In <span class="notranslate">**Blocked IPs Log**</span>, look for <span class="notranslate">**Captcha**</span> or <span class="notranslate">**SplashScreen**</span>. Expand the entry to identify the trigger.
+3. In <span class="notranslate">**Web Protection → Bot Protection**</span>, compare the IP, server, time and user agent. Look for <span class="notranslate">**Passed**</span> or <span class="notranslate">**Failed**</span>. A <span class="notranslate">**Grouped**</span> row has no single outcome.
+
+[![An expanded WebShield event for 203.0.113.213 with three requests, Agent Time and First Seen](/images/imunify-portal/access-attempts.png)](/images/imunify-portal/access-attempts.png)
+
+**What to report.** Give the administrator the reason, time and challenge result if available. A visitor who passed a challenge may still appear <span class="notranslate">**Greylisted**</span> until the original decision expires. Check <span class="notranslate">**Unblock History**</span> for a recorded removal. For repeated challenges, ask the administrator to review [Anti-bot protection](/dashboard/#anti-bot-protection) on that server.
+
+## Which servers have vulnerable software?
+
+1. Open [Software Inventory](/imunify_portal/software/#find-a-vulnerable-version). Search for the plugin and compare the platform and installed versions with the advisory.
+2. Open each relevant version and confirm the advisory or CVE on <span class="notranslate">**Vulnerabilities**</span>. Return to the inventory and use the row's <span class="notranslate">**Servers**</span> action.
+3. Use <span class="notranslate">**Accounts**</span> to identify the hosting users. For one site, open the account's vulnerabilities and search by domain or CVE.
+
+**What to report.** List each server once, with its versions, advisory and affected accounts. A vulnerable version alone does not establish an infection.
+
+## Why is my server marked High Risk?
+
+1. Open <span class="notranslate">**Servers → High Risk**</span> and select the server. Read <span class="notranslate">**Recommendations**</span> and <span class="notranslate">**Protection Status**</span> together.
+2. Check the [status conditions](/imunify_portal/fleet/#servers). A high infection rate, critical vulnerabilities affecting many accounts or several disabled protections can each explain the rating.
+3. For an infection warning, select <span class="notranslate">**Activity → Last 7 days**</span>. This aligns the period with the server rating. Use <span class="notranslate">**Malware Activity**</span> to identify affected accounts. For a vulnerability warning, follow <span class="notranslate">**View Vulnerable Accounts**</span> when available.
+
+[![High Risk server with five of six protections active and recommendations for a high infection rate, vulnerable software and disabled Proactive Defense](/images/imunify-portal/server-overview.png)](/images/imunify-portal/server-overview.png)
+
+**What to report.** Name the condition and the value behind it. In this example, the server reports a 3.97% infection rate and flags it for review. The separate configuration score of 21/28 counts settings that match recommendations. It does not measure infected accounts.
+
+## Which servers have disabled protection?
+
+1. In <span class="notranslate">**Proactive Defense → Overview**</span>, select <span class="notranslate">**View**</span> on the disabled row to list servers.
+2. For Bot Protection or brute-force protection, check <span class="notranslate">**Web Protection**</span> or <span class="notranslate">**Intrusion Detection**</span>. The cards open events. For individual settings, select a server under <span class="notranslate">**Servers**</span> and check <span class="notranslate">**Overview → Protection Status**</span>.
+3. Verify WAF and OSSEC on the server. The Portal counts every server whose product includes them. Check [Configuration](/imunify_portal/fleet/#review-server-configuration) and the last sync time before requesting changes.
+
+**What to report.** List servers with a confirmed disabled protection. Record missing reports separately. <span class="notranslate">**Not in ImunifyAV+**</span> means the product lacks the feature. An active module can still have a recommendation to change a setting.
+
+## Sign-in and missing data
+
+| What you see in English | What to check |
+| --- | --- |
+| <span class="notranslate">Your CloudLinux Network login has no access to Imunify Portal.</span> | Ask the CLN account owner to check your [role](/imunify_portal/#roles-and-account-selection). |
+| <span class="notranslate">This CloudLinux Network account is not connected to Imunify Portal.</span> | Contact [CloudLinux Support](https://cloudlinux.zendesk.com/hc/en-us/requests/new) to check the connection. |
+| <span class="notranslate">Your CloudLinux Network sign-in has expired.</span> | Start again from the [sign-in page](https://portal.imunify360.com/login) and finish in the same tab. |
+| <span class="notranslate">This CloudLinux Network sign-in was already used.</span> | Start again from the [Portal sign-in page](https://portal.imunify360.com/login). Avoid reusing the return URL from CLN. |
+| You return to the sign-in page without a message | Start again and finish in the same browser tab within 15 minutes. Check that the browser allows site data for the Portal. |
+| <span class="notranslate">**No Imunify servers yet**</span> | Check that your CLN account holds the license and the agent is installed and reporting. Data usually appears within an hour of the first report. Select <span class="notranslate">**Check Again**</span>. |
+| One server is missing | Check the selected CLN account and clear any server filters. Confirm on the server that the agent has reported in the last 15 days. If another CLN account holds the license, ask Support to check the [account connection](/imunify_portal/#roles-and-account-selection). |
+| No matching results | Check the [UTC range and filters](/imunify_portal/reports/), including filters set by a link. Allow time for recent events to arrive. |
+| A section is unavailable | Select <span class="notranslate">**Retry**</span> if available. For IP Reputation, reload the page and check the filters again. |
+
+If you [submit a support request](https://cloudlinux.zendesk.com/hc/en-us/requests/new), include **Imunify Portal** in the subject. Give the page name, UTC interval, filters and steps that led to the problem. Omit passwords, tokens, license keys and unrelated customer data.
 
 
 ## User Interface
@@ -13532,6 +14225,8 @@ ImunifyAV supports the following languages in addition to default (en-US):
 
 
 ## Hoster Interface
+
+With ImunifyAV+ licenses in your own CloudLinux Network account, you can also [review malware detections across servers in Imunify Portal](/imunify_portal/security/#malware).
 
 Click _ImunifyAV_ in the main menu. There are following tabs in ImunifyAV hoster interface:
 

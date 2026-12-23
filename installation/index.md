@@ -68,6 +68,8 @@ Installing the Lua development package before ModSecurity is built (<span class=
 ## Installation Instructions
 
 
+If your licensed server already reports to Imunify, you can [sign in to Imunify Portal with CloudLinux Network](/imunify_portal/#sign-in-with-cln) without installing anything else.
+
 :::tip
 **No hosting panel installation note:** 
 

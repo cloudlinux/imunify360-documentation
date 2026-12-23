@@ -405,6 +405,8 @@ ImunifyAV supports the following languages in addition to default (en-US):
 
 ## Hoster Interface
 
+With ImunifyAV+ licenses in your own CloudLinux Network account, you can also [review malware detections across servers in Imunify Portal](/imunify_portal/security/#malware).
+
 Click _ImunifyAV_ in the main menu. There are following tabs in ImunifyAV hoster interface:
 
 * [Users](/imunifyav/#users)

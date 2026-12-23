@@ -40,6 +40,17 @@ This site also documents ImunifyAV, a malware scanner that installs without a li
 
 - [Admin Interface](https://docs.imunify360.com/dashboard/index.md)
 
+## Imunify Portal
+
+- [Imunify Portal](https://docs.imunify360.com/imunify_portal/index.md)
+- [Dashboard](https://docs.imunify360.com/imunify_portal/dashboard/index.md)
+- [Servers, accounts and domains](https://docs.imunify360.com/imunify_portal/fleet/index.md)
+- [Security operations](https://docs.imunify360.com/imunify_portal/security/index.md)
+- [Network protection and IP reputation](https://docs.imunify360.com/imunify_portal/network/index.md)
+- [Software inventory](https://docs.imunify360.com/imunify_portal/software/index.md)
+- [Working with reports](https://docs.imunify360.com/imunify_portal/reports/index.md)
+- [Troubleshooting and common scenarios](https://docs.imunify360.com/imunify_portal/troubleshooting/index.md)
+
 ## User Interface
 
 - [User Interface](https://docs.imunify360.com/user_interface/index.md)
