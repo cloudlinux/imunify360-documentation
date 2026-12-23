@@ -40,6 +40,11 @@ export default [
         link: "/dashboard/",
     },
     {
+        title: "Imunify Portal",
+        description: "Find a website across your servers, investigate security events and malware, and review server settings with your CloudLinux Network account.",
+        link: "/imunify_portal/",
+    },
+    {
         title: "User Interface",
         description: "Documentation section for end-users on Imunify360 Dashboard.",
         link: "/user_interface/",

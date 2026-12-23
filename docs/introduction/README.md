@@ -3,6 +3,8 @@
 
 Imunify360 is the security solution for Linux web servers based on machine learning technology which utilizes a multi-layer approach to provide total protection against any types of malicious attacks or abnormal behavior including distributed brute force attacks.
 
+Administrators and support teams can use [Imunify Portal](/imunify_portal/) to find a website and review security activity across the servers in their CloudLinux Network account.
+
 Imunify360 provides:
 
  * Advanced firewall with cloud heuristics and artificial intelligence for detecting new threats and protecting all servers that run the software -  capable of defending against brute force attacks, DoS attacks.

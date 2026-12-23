@@ -1,6 +1,12 @@
 # Terminology
 
 
+**[Imunify Portal](/imunify_portal/)** is a hosted dashboard for reviewing security activity across servers.
+
+**<span class="notranslate">CloudLinux Network (CLN) account</span>** holds your licenses and determines which servers you can see in Imunify Portal.
+
+**Hosting account** is a user account on a server that can own one or more domains. Imunify Portal lists these users under <span class="notranslate">Accounts</span>.
+
 **<span class="notranslate">Black List</span>** is a list of IPs automatically blocked by Imunify360 without access to Anti-bot Challenge and manually blocked by a user.
 
 **<span class="notranslate">Gray List</span>** is a list of IPs that will be redirected to Anti-bot Challenge to pass verification. Once the IP passes Anti-bot Challenge, it will be unblocked and removed from <span class="notranslate">Gray List</span>.
