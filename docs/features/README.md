@@ -724,9 +724,9 @@ With this option enabled, the path of a CDN request and the connecting address t
 | WebShield mode | Path of a CDN request | Connecting address in Apache |
 |-|-|-|
 |Module mode (default with Apache)|The CDN connects to the web server directly. The WebShield module inside Apache checks the request.|The address of the CDN|
-|Standalone mode|The firewall redirects the request to the WebShield proxy, which passes it to the web server.|<span class="notranslate">`127.0.0.1`</span> or <span class="notranslate">`::1`</span>|
+|Proxy mode|The firewall redirects the request to the WebShield proxy, which passes it to the web server.|<span class="notranslate">`127.0.0.1`</span> or <span class="notranslate">`::1`</span>|
 
-For visitors who do not come through a CDN, Apache sees the address of the visitor in both modes. The exception is visitors from the Grey List in standalone mode: their requests also pass through the WebShield proxy. If another proxy, such as nginx, stands in front of Apache on the same server, Apache sees the address of that proxy in both modes.
+For visitors who do not come through a CDN, Apache sees the address of the visitor in both modes. The exception is visitors from the Grey List in WebShield proxy mode: their requests also pass through the WebShield proxy. If another proxy, such as nginx, stands in front of Apache on the same server, Apache sees the address of that proxy in both modes.
 
 :::warning Rules that filter by the connecting address
 If your own web server rules accept only certain connecting addresses (in Apache, <span class="notranslate">`CONN_REMOTE_ADDR`</span>), allow both <span class="notranslate">`127.0.0.1`</span> / <span class="notranslate">`::1`</span> and the address ranges of your CDN. A rule that allows only one of them can block all visitors when the WebShield mode changes.

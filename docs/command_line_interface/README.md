@@ -2691,7 +2691,7 @@ The WebShield protection features available on a server depend on its environmen
 Three features are covered:
 
 * **GreyList / Anti-bot Challenge (Verdict)** — IP-based access control (blacklist / graylist / splash screen) served from kernel ipsets via an <span class="notranslate">`IPSET lookup`</span>. Available on **all** WebShield installations.
-* **Under Attack Mode (UAM)** — a server-admin tool that challenges every visitor to a protected domain with a JavaScript splash screen. It is available whenever any of our dynamic modules (for **nginx** or **apache**) are loaded into the web server. It is **not** available in standalone mode, when WebShield works as a separate proxy in front of the web server (for example with LiteSpeed, or after [module loading is disabled](#webshield-module-loading)). Only the GreyList / Anti-bot Challenge applies there.
+* **Under Attack Mode (UAM)** — a server-admin tool that challenges every visitor to a protected domain with a JavaScript splash screen. It is available whenever any of our dynamic modules (for **nginx** or **apache**) are loaded into the web server. It is **not** available in WebShield proxy mode, when WebShield works as a separate proxy in front of the web server (for example with LiteSpeed, or after [module loading is disabled](#webshield-module-loading)). Only the GreyList / Anti-bot Challenge applies there.
 * **L7 Rate Limiter** (<span class="notranslate">`l7prot`</span>, WebShield >= 1.46.0) — a server-admin tool that limits how many requests a single client may send within a time window (see [L7 Rate Limiter](/features/l7_rate_limiter/)). It is available in the same environments as Under Attack Mode: whenever any of our dynamic modules are loaded into the web server.
 
 **Usage:**
@@ -2770,13 +2770,17 @@ l7prot   yes        L7 rate limiter
 On servers with Apache, WebShield can work in one of two modes:
 
 * **Module mode** — the WebShield module is loaded into Apache and checks the requests that Apache receives. Since WebShield 1.51.1 this is the default on cPanel, Plesk and DirectAdmin servers with Apache, and on servers with another control panel whose [integration](/control_panel_integration/) declares Apache as the web server. It is not used where LiteSpeed is installed.
-* **Standalone mode** — no module is loaded into Apache. The firewall redirects visitors from the Grey List, and requests from [supported CDNs](/features/#cdn-support), from ports 80 and 443 to the WebShield proxy. All other visitors connect to the web server directly.
+* **Proxy mode** — no module is loaded into Apache. The firewall redirects visitors from the Grey List, and requests from [supported CDNs](/features/#cdn-support), from ports 80 and 443 to the WebShield proxy. All other visitors connect to the web server directly.
+
+:::tip Note
+WebShield proxy mode is not the same as the Plesk _Proxy mode_ option. The Plesk option belongs to a domain and makes nginx pass its requests to Apache.
+:::
 
 <span class="notranslate">`WEBSHIELD.mode`</span> in the Imunify360 configuration has had no effect since WebShield 1.51.1. Use the <span class="notranslate">`imunify360-wsctl module-loading`</span> command instead.
 
-**When to use standalone mode**
+**When to use WebShield proxy mode**
 
-Use it on a server with Apache where nginx serves some domains without passing the requests to Apache, for example Plesk domains with _Proxy mode_ turned off. The Apache module does not receive the requests to such domains, so WebShield can protect them only in standalone mode.
+Use it on a server with Apache where nginx serves some domains without passing the requests to Apache, for example Plesk domains where the Plesk _Proxy mode_ option is turned off. The Apache module does not receive the requests to such domains, so WebShield can protect them only in WebShield proxy mode.
 
 **Usage:**
 
@@ -2800,7 +2804,7 @@ imunify360-wsctl module-loading enable
 
 </div>
 
-To check the current setting, run:
+To check the result, run:
 
 <div class="notranslate">
 
@@ -2810,9 +2814,12 @@ imunify360-wsctl status
 
 </div>
 
-and look at the <span class="notranslate">`platform.module_load_enabled`</span> field: <span class="notranslate">`false`</span> means that module loading is disabled, <span class="notranslate">`true`</span> means that it is enabled.
+and look at these fields:
 
-:::warning What does not work in standalone mode
+* <span class="notranslate">`platform.mode`</span> (WebShield X.Y.Z-N and newer) — the current mode: <span class="notranslate">`proxy`</span> or <span class="notranslate">`module`</span>;
+* <span class="notranslate">`platform.module_load_enabled`</span> — <span class="notranslate">`false`</span> after <span class="notranslate">`module-loading disable`</span>, otherwise <span class="notranslate">`true`</span>.
+
+:::warning What does not work in WebShield proxy mode
 * [Under Attack Mode](/features/under_attack_mode/)
 * [L7 Rate Limiter](/features/l7_rate_limiter/)
 * [Coraza WAF engine](/ids_integration/#coraza-waf-engine-cl-coraza)
@@ -2821,7 +2828,7 @@ The GreyList / Anti-bot Challenge keeps working.
 :::
 
 :::warning Do not use this command on Cloudways
-On Cloudways servers there is no standalone mode for websites: the command turns WebShield protection off.
+On Cloudways servers there is no WebShield proxy mode for websites: the command turns WebShield protection off.
 :::
 
 :::warning Check your web server rules first
