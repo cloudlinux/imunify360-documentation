@@ -17,23 +17,24 @@ The server administrator turns the feature on and manages rules for any domain. 
 Turn UAM on for a specific domain when it is the target of an automated flood (for example scripted checkout or login abuse during a sale) and you want to gate **all** visitors of that domain behind a challenge, regardless of their IP reputation.
 :::
 
-:::warning Availability depends on the environment
-UAM is not available on every environment WebShield supports. Before relying on it, check whether the current server supports UAM by running <span class="notranslate">`imunify360-wsctl filters`</span> and confirming the <span class="notranslate">`uam`</span> filter is listed as available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability). Where UAM is unavailable, only the GreyList / Anti-bot Challenge applies.
+:::warning Availability depends on the WebShield mode
+UAM is available when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield X.Y.Z-N and newer): it must be <span class="notranslate">`module`</span>. In all versions, <span class="notranslate">`imunify360-wsctl filters`</span> shows whether the <span class="notranslate">`uam`</span> filter is available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability). Where UAM is unavailable, only the GreyList / Anti-bot Challenge applies.
 :::
 
 :::warning Compatibility: Supported Setup 
-* cPanel, Plesk or DirectAdmin with Apache, with the WebShield module loaded into Apache. On Plesk and DirectAdmin, use WebShield 1.51.1 or newer.
+* cPanel, Plesk and DirectAdmin with Apache. On Plesk and DirectAdmin, use WebShield 1.51.1 or newer.
+* Other control panels, if WebShield runs in module mode there.
 * Nginx with the WebShield module loaded into it.
 
-UAM does not work in [WebShield proxy mode](/command_line_interface/#webshield-module-loading) or on servers where LiteSpeed is installed.
+UAM does not work in WebShield proxy mode or on servers where LiteSpeed is installed. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
 :::
 
 :::warning Plesk domains served by nginx only
-On Plesk, UAM covers only the domains whose requests reach Apache. If the Plesk _Proxy mode_ option is turned off for a domain, nginx serves it without Apache: UAM rules for that domain have no effect. The same applies to files that nginx serves directly, without passing the request to Apache.
+On Plesk, UAM covers only the domains whose requests reach Apache. If the Plesk _Proxy mode_ option is turned off for a domain, nginx serves it without Apache: UAM rules have no effect for that domain. The same applies to files that nginx serves directly, without passing the request to Apache.
 :::
 
 :::tip Control panel interface
-The <span class="notranslate">WebShield</span> tab is available in cPanel only. On Plesk and DirectAdmin, the server administrator manages UAM with the <span class="notranslate">`imunify360-wsctl uam`</span> commands.
+The <span class="notranslate">WebShield</span> tab is available in cPanel only. On other panels, the server administrator manages UAM with the <span class="notranslate">`imunify360-wsctl uam`</span> commands.
 :::
 
 ## How it works
@@ -79,7 +80,7 @@ imunify360-wsctl uam settings visibility disable    # administrator-only again
 </div>
 
 :::tip Note
-<span class="notranslate">`Enable WebShield`</span> in <span class="notranslate">Settings</span> does not control UAM. It turns off the GreyList and the Anti-bot Challenge; UAM keeps its own on/off state.
+<span class="notranslate">`Enable WebShield`</span> in <span class="notranslate">Settings</span> does not control UAM. It turns off the GreyList and the Anti-bot Challenge; UAM keeps its own on/off state. On servers that use the ModSecurity WAF engine, UAM also needs <span class="notranslate">`Enable WebShield`</span> to be on, because turning it off unloads the WebShield module.
 :::
 
 ## Managing rules

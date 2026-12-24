@@ -2691,8 +2691,12 @@ The WebShield protection features available on a server depend on its environmen
 Three features are covered:
 
 * **GreyList / Anti-bot Challenge (Verdict)** — IP-based access control (blacklist / graylist / splash screen) served from kernel ipsets via an <span class="notranslate">`IPSET lookup`</span>. Available on **all** WebShield installations.
-* **Under Attack Mode (UAM)** — a server-admin tool that challenges every visitor to a protected domain with a JavaScript splash screen. It is available whenever any of our dynamic modules (for **nginx** or **apache**) are loaded into the web server. It is **not** available in WebShield proxy mode, when WebShield works as a separate proxy in front of the web server (for example with LiteSpeed, or after [module loading is disabled](#webshield-module-loading)). Only the GreyList / Anti-bot Challenge applies there.
-* **L7 Rate Limiter** (<span class="notranslate">`l7prot`</span>, WebShield >= 1.46.0) — a server-admin tool that limits how many requests a single client may send within a time window (see [L7 Rate Limiter](/features/l7_rate_limiter/)). It is available in the same environments as Under Attack Mode: whenever any of our dynamic modules are loaded into the web server.
+* **Under Attack Mode (UAM)** — a server-admin tool that challenges every visitor to a protected domain with a JavaScript splash screen. It is available when WebShield runs in [module mode](#webshield-module-loading), with our dynamic module (for **nginx** or **apache**) loaded into the web server.
+* **L7 Rate Limiter** (<span class="notranslate">`l7prot`</span>, WebShield >= 1.46.0) — a server-admin tool that limits how many requests a single client may send within a time window (see [L7 Rate Limiter](/features/l7_rate_limiter/)). It is available in the same environments as Under Attack Mode: when WebShield runs in module mode.
+
+Module mode is the default on cPanel, Plesk and DirectAdmin with Apache. On any other control panel, both features are available if WebShield runs in module mode there. They are **not** available in WebShield proxy mode, when WebShield works as a separate proxy in front of the web server (for example with LiteSpeed, or after [module loading is disabled](#webshield-module-loading)). Only the GreyList / Anti-bot Challenge applies there. To see the current mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield X.Y.Z-N and newer).
+
+On servers that use the ModSecurity WAF engine, both features also need <span class="notranslate">_Enable WebShield_</span> to be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>). The <span class="notranslate">`filters`</span> command does not check this setting.
 
 **Usage:**
 
