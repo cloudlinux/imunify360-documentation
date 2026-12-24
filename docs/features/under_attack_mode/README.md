@@ -11,7 +11,7 @@
 
 UAM is distinct from the per-IP GreyList / Anti-bot Challenge: UAM decisions are keyed on the request's `(domain, path)` and are configured explicitly, rather than being driven by the state of an IP list.
 
-The server administrator turns the feature on and manages rules for any domain. If the administrator also allows it, site owners can manage rules for their own domains. Rules are managed either from the control panel — see <span class="notranslate">[WebShield](/dashboard/#under-attack-mode)</span> for the administrator interface and <span class="notranslate">[WebShield](/user_interface/#under-attack-mode)</span> for the end user one — or with the <span class="notranslate">`imunify360-wsctl uam`</span> commands described below.
+The server administrator turns the feature on and manages rules for any domain. If the administrator also allows it, site owners can manage rules for their own domains. Rules are managed either from the control panel (cPanel only) — see <span class="notranslate">[WebShield](/dashboard/#under-attack-mode)</span> for the administrator interface and <span class="notranslate">[WebShield](/user_interface/#under-attack-mode)</span> for the end user one — or with the <span class="notranslate">`imunify360-wsctl uam`</span> commands described below.
 
 :::tip When to use it
 Turn UAM on for a specific domain when it is the target of an automated flood (for example scripted checkout or login abuse during a sale) and you want to gate **all** visitors of that domain behind a challenge, regardless of their IP reputation.
@@ -22,7 +22,18 @@ UAM is not available on every environment WebShield supports. Before relying on 
 :::
 
 :::warning Compatibility: Supported Setup 
-cPanel + Apache or Nginx (module loaded) only.
+* cPanel, Plesk or DirectAdmin with Apache, with the WebShield module loaded into Apache. On Plesk and DirectAdmin, use WebShield 1.51.1 or newer.
+* Nginx with the WebShield module loaded into it.
+
+UAM does not work in [WebShield proxy mode](/command_line_interface/#webshield-module-loading) or on servers where LiteSpeed is installed.
+:::
+
+:::warning Plesk domains served by nginx only
+On Plesk, UAM covers only the domains whose requests reach Apache. If the Plesk _Proxy mode_ option is turned off for a domain, nginx serves it without Apache: UAM rules for that domain have no effect. The same applies to files that nginx serves directly, without passing the request to Apache.
+:::
+
+:::tip Control panel interface
+The <span class="notranslate">WebShield</span> tab is available in cPanel only. On Plesk and DirectAdmin, the server administrator manages UAM with the <span class="notranslate">`imunify360-wsctl uam`</span> commands.
 :::
 
 ## How it works
@@ -37,7 +48,7 @@ cPanel + Apache or Nginx (module loaded) only.
 
 - WebShield version >= 1.45.0 installed and running in an environment where UAM is available (see the note above). The core rule commands and the service toggle have been available since 1.44.2; the per-rule challenge-cookie lifetime and the <span class="notranslate">`uam test`</span> command described below were added in 1.45.0.
 - Domain wildcards and the <span class="notranslate">`wildcard`</span> path condition require WebShield 1.47.0 or later.
-- Root access to the server. The <span class="notranslate">`imunify360-wsctl uam`</span> command described below must be run as `root`. Site owners manage their own rules from the control panel instead.
+- Root access to the server. The <span class="notranslate">`imunify360-wsctl uam`</span> command described below must be run as `root`. On cPanel, site owners manage their own rules from the control panel instead.
 
 ## Enabling and disabling UAM
 
@@ -55,7 +66,7 @@ imunify360-wsctl uam settings service disable     # turn UAM off
 
 Disabling the feature stops all challenges immediately; your rules are preserved and take effect again when you re-enable it.
 
-A second, independent switch controls whether site owners may manage rules for their own domains in the control panel. It is off by default, so UAM starts out administrator-only:
+A second, independent switch controls whether site owners may manage rules for their own domains in the control panel (cPanel only). It is off by default, so UAM starts out administrator-only:
 
 <div class="notranslate">
 

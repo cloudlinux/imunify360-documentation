@@ -539,7 +539,7 @@ l7prot   no         L7 rate limiter
 :::
 
 :::tip Note
-The <span class="notranslate">WebShield</span> tab is available in the cPanel integration only.
+The <span class="notranslate">WebShield</span> tab is available in the cPanel integration only. On Plesk and DirectAdmin, manage <span class="notranslate">Under Attack Mode</span> with the <span class="notranslate">[`imunify360-wsctl uam`](/features/under_attack_mode/)</span> commands.
 
 On servers whose Imunify360 agent is older than the interface, availability cannot be probed and the <span class="notranslate">Under Attack Mode</span> sub-tab is displayed anyway. If you see it but <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`uam  no`</span>, rules can still be created but visitors are never challenged — update the agent.
 :::
