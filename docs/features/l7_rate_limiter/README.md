@@ -14,8 +14,24 @@ The L7 Rate Limiter is a **server-wide administrator feature**. It is distinct f
 Use the L7 Rate Limiter to cap abusive request rates without affecting normal visitors — for example to slow down scraping and brute-force attempts against a busy domain, throttle a misbehaving subnet, or put an automatic challenge in front of any client that floods the server.
 :::
 
-:::warning Availability depends on the environment
-The L7 Rate Limiter is not available on every environment WebShield supports. Before relying on it, check whether the current server supports it by running <span class="notranslate">`imunify360-wsctl filters`</span> and confirming the <span class="notranslate">`l7prot`</span> filter is listed as available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
+:::warning Availability depends on the WebShield mode
+The L7 Rate Limiter is available when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer): it must be <span class="notranslate">`module`</span>. In all versions, <span class="notranslate">`imunify360-wsctl filters`</span> shows whether the <span class="notranslate">`l7prot`</span> filter is available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
+:::
+
+:::warning Compatibility: Supported Setup
+* cPanel, Plesk and DirectAdmin with Apache. On Plesk and DirectAdmin, use WebShield 1.51.1 or newer.
+* Other control panels, if WebShield runs in module mode there.
+* Nginx with the WebShield module loaded into it.
+
+The L7 Rate Limiter does not work in WebShield proxy mode or on servers where LiteSpeed is installed. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
+:::
+
+:::warning Plesk domains served by nginx only
+On Plesk, the L7 Rate Limiter covers only the domains whose requests reach Apache. If the Plesk _Proxy mode_ option is turned off for a domain, nginx serves it without Apache: requests are not counted or limited for that domain. The same applies to files that nginx serves directly, without passing the request to Apache.
+:::
+
+:::tip Control panel interface
+The <span class="notranslate">WebShield</span> tab is available in cPanel only. On other panels, the server administrator manages the L7 Rate Limiter with the <span class="notranslate">`imunify360-wsctl l7prot`</span> commands.
 :::
 
 ## How it works
