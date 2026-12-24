@@ -18,7 +18,7 @@ Turn UAM on for a specific domain when it is the target of an automated flood (f
 :::
 
 :::warning Availability depends on the WebShield mode
-UAM is available when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield X.Y.Z-N and newer): it must be <span class="notranslate">`module`</span>. In all versions, <span class="notranslate">`imunify360-wsctl filters`</span> shows whether the <span class="notranslate">`uam`</span> filter is available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability). Where UAM is unavailable, only the GreyList / Anti-bot Challenge applies.
+UAM is available when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer): it must be <span class="notranslate">`module`</span>. In all versions, <span class="notranslate">`imunify360-wsctl filters`</span> shows whether the <span class="notranslate">`uam`</span> filter is available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability). Where UAM is unavailable, only the GreyList / Anti-bot Challenge applies.
 :::
 
 :::warning Compatibility: Supported Setup 
