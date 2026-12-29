@@ -552,7 +552,7 @@ On servers whose Imunify360 agent is older than the interface, availability cann
 
 <span class="notranslate">**Under Attack Mode (UAM)**</span> puts a domain behind a mandatory JavaScript splash challenge while it is being attacked. Regular browsers solve the challenge transparently and receive a clearance cookie, so they are challenged only once per cookie lifetime; simple bots that cannot run the challenge never reach the site.
 
-Unlike the <span class="notranslate">[GreyList / Anti-bot Challenge](/features/#greylist-and-anti-bot-challenge)</span>, which reacts to the reputation of an individual IP address, UAM is configured explicitly and applies to **every** visitor of the domain (and, optionally, only of some URL paths) it covers.
+Unlike the <span class="notranslate">[GreyList / Anti-bot Challenge](/features/#greylist-and-anti-bot-challenge)</span>, which reacts to the reputation of an individual IP address, UAM is configured explicitly and applies to **every** visitor of the domain whose requests reach WebShield (and, optionally, only to some URL paths).
 
 The concept, the enforcement details and the equivalent <span class="notranslate">`imunify360-wsctl uam`</span> commands are described in <span class="notranslate">[Under Attack Mode (UAM)](/features/under_attack_mode/)</span>. This section only covers the user interface.
 
@@ -726,7 +726,7 @@ The initial default settings are 300 requests per minute, the <span class="notra
 | Action | What happens to the requests above the limit |
 |-|-|
 |<span class="notranslate">Continue</span>|Nothing — the request goes through the remaining WebShield checks as usual. With <span class="notranslate">Log events</span> on, this is a monitor-only mode.|
-|<span class="notranslate">Allow</span>|The request is let through, skipping the remaining WebShield checks: Under Attack Mode and the Anti-bot Challenge. <span class="notranslate">ModSecurity</span>, which runs in the web server, still checks the request. With a limit of <span class="notranslate">`0`</span>, the rule lets all matching traffic past WebShield — for example, your own monitoring.|
+|<span class="notranslate">Allow</span>|The request is let through, skipping the remaining WebShield checks: Under Attack Mode and the Anti-bot Challenge. On servers that use the <span class="notranslate">ModSecurity</span> WAF engine, <span class="notranslate">ModSecurity</span> still checks the request. With a limit of <span class="notranslate">`0`</span>, the rule lets all matching traffic past WebShield — for example, your own monitoring.|
 |<span class="notranslate">Deny</span>|The request is rejected with an HTTP 403 error.|
 |<span class="notranslate">Splash</span>|The visitor gets a JavaScript splash challenge. Regular browsers solve it transparently and are then let through for the rule's time frame; simple bots that cannot run it never reach the site.|
 
@@ -1903,7 +1903,7 @@ Click <span class="notranslate">_Save changes_</span> button on the bottom of th
 ![](/images/webshield.png)
 
 :::tip Note
-The options below configure the IP-based side of WebShield — the <span class="notranslate">GreyList</span> and the <span class="notranslate">Anti-bot Challenge</span>. <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">Rate Limiting</span> have their own switches on the <span class="notranslate">[WebShield](/dashboard/#webshield)</span> tab. On servers that use <span class="notranslate">ModSecurity</span>, the default WAF engine, they also need WebShield to be enabled: turning <span class="notranslate">_Enable WebShield_</span> off unloads the WebShield module from the web server, so the rules of both features are kept but no longer applied.
+The options below configure the IP-based side of WebShield — the <span class="notranslate">GreyList</span> and the <span class="notranslate">Anti-bot Challenge</span>. <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">Rate Limiting</span> have their own switches on the <span class="notranslate">[WebShield](/dashboard/#webshield)</span> tab. In proxy mode, and on servers that use <span class="notranslate">ModSecurity</span>, the default WAF engine, they also need WebShield to be enabled: if <span class="notranslate">_Enable WebShield_</span> is off, the rules of both features are kept but not applied.
 :::
 
 * <span class="notranslate">_Enable WebShield_</span>. When the option is off, disable WebShield, GreyList, and Anti-bot Challenge. A disabled state is recommended for servers with a small amount of RAM. A disabled option along with enabled "Minimized WAF Ruleset" will switch Imunify360 to the "Low Resource Usage" mode.  

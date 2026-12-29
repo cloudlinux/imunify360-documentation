@@ -30,7 +30,7 @@ To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span
 * Other control panels, if WebShield runs in module mode there.
 * Nginx with the WebShield module loaded into it.
 
-Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode, so the L7 Rate Limiter covers only part of the traffic there. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
+Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode, so the L7 Rate Limiter covers only part of the traffic there. In proxy mode, and on servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): if it is off, the rules are not applied.
 :::
 
 :::warning Plesk domains served by nginx only
@@ -114,7 +114,7 @@ The initial defaults are 300 requests per minute with the `splash` action and ev
 | Action | What it does when the limit is exceeded |
 |-|-|
 |<span class="notranslate">`continue`</span>|Takes no action — the request proceeds through the normal WebShield flow. Combined with <span class="notranslate">`log_events`</span>, this gives a **monitor-only** mode: exceeded events are logged, nothing is blocked.|
-|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks (Under Attack Mode, the Anti-bot Challenge, and the ModSecurity rules). Use it to exempt trusted high-rate sources, such as your own monitoring. The Black List is skipped too: a blacklisted visitor who comes through a CDN or proxy is let in once they are over the limit.|
+|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks (Under Attack Mode and the Anti-bot Challenge). On servers that use the ModSecurity WAF engine, ModSecurity still checks the request. Use it to exempt trusted high-rate sources, such as your own monitoring. The Black List is skipped too: a blacklisted visitor who comes through a CDN or proxy is let in once they are over the limit.|
 |<span class="notranslate">`deny`</span>|Rejects the request with an HTTP 403 error.|
 |<span class="notranslate">`splash`</span>|Serves a lightweight **JavaScript splash challenge**. Regular browsers solve it transparently and receive a clearance cookie valid for the rule's <span class="notranslate">`timeframe`</span>; while the cookie is valid their requests flow through normally even above the limit. Simple bots that cannot run the challenge never reach the application.|
 

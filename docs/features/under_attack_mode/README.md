@@ -33,7 +33,7 @@ To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span
 * Other control panels, if WebShield runs in module mode there.
 * Nginx with the WebShield module loaded into it.
 
-Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode, so UAM covers only part of the traffic there. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
+Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode, so UAM covers only part of the traffic there. In proxy mode, and on servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): if it is off, the rules are not applied.
 :::
 
 :::warning Plesk domains served by nginx only
@@ -87,7 +87,7 @@ imunify360-wsctl uam settings visibility disable    # administrator-only again
 </div>
 
 :::tip Note
-<span class="notranslate">`Enable WebShield`</span> in <span class="notranslate">Settings</span> does not control UAM. It turns off the GreyList and the Anti-bot Challenge; UAM keeps its own on/off state. On servers that use the ModSecurity WAF engine, UAM also needs <span class="notranslate">`Enable WebShield`</span> to be on, because turning it off unloads the WebShield module.
+<span class="notranslate">`Enable WebShield`</span> in <span class="notranslate">Settings</span> does not control UAM. It turns off the GreyList and the Anti-bot Challenge; UAM keeps its own on/off state. In proxy mode, and on servers that use the ModSecurity WAF engine, UAM also needs <span class="notranslate">`Enable WebShield`</span> to be on: if it is off, the rules are not applied.
 :::
 
 ## Managing rules

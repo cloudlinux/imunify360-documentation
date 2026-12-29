@@ -2716,7 +2716,7 @@ In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> shows
 
 To see the current mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer).
 
-On servers that use the ModSecurity WAF engine, both features also need <span class="notranslate">_Enable WebShield_</span> to be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>). The <span class="notranslate">`filters`</span> command shows what can be used on the server: its output does not change when WebShield is turned off.
+In proxy mode, and on servers that use the ModSecurity WAF engine, both features also need <span class="notranslate">_Enable WebShield_</span> to be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>). The <span class="notranslate">`filters`</span> command shows what can be used on the server: its output does not change when WebShield is turned off.
 
 **Usage:**
 
