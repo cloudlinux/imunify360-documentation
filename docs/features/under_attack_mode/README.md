@@ -25,7 +25,7 @@ UAM covers all visitors when WebShield runs in [module mode](/command_line_inter
 * **Covered:** direct visitors who are in the Grey List or selected for the Anti-bot Challenge.
 * **Not covered:** all other direct visitors, and visitors who come through any other CDN or proxy. Their requests go straight to the web server.
 
-To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`uam`</span> as <span class="notranslate">`no`</span>, although it works for this part of the traffic — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
+To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> shows <span class="notranslate">`uam`</span> as available with the note <span class="notranslate">`for firewall-forwarded traffic only`</span> — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
 :::warning Compatibility: Full Coverage
@@ -33,7 +33,7 @@ To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span
 * Other control panels, if WebShield runs in module mode there.
 * Nginx with the WebShield module loaded into it.
 
-Where LiteSpeed is installed, WebShield runs in proxy mode, so UAM covers only part of the traffic there. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
+Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode, so UAM covers only part of the traffic there. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
 :::
 
 :::warning Plesk domains served by nginx only

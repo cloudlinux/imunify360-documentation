@@ -518,12 +518,14 @@ Exact ports and port-ranges to be allowed can be configured by the following fie
 
 The <span class="notranslate">WebShield</span> tab holds the WebShield protection features that the server administrator configures with rules rather than with the IP lists: <span class="notranslate">[Under Attack Mode](#under-attack-mode)</span> and <span class="notranslate">[Rate Limiting](#rate-limiting)</span>.
 
-:::warning The tab needs the WebShield module
-The features on this tab cover all visitors when WebShield runs in module mode, with its module loaded into the web server. This is the default on cPanel, Plesk and DirectAdmin with Apache. On environments where the module is not loaded — LiteSpeed-based cPanel setups, a server where module loading was turned off with <span class="notranslate">`imunify360-wsctl module-loading disable`</span> (see [WebShield module loading](/command_line_interface/#webshield-module-loading)), or a <span class="notranslate">ModSecurity</span> server where <span class="notranslate">_Enable WebShield_</span> is off (see <span class="notranslate">[WebShield settings](#webshield-settings)</span>) — the <span class="notranslate">WebShield</span> tab is not displayed to the administrator at all, and opening its URL directly redirects back to the dashboard. The end user interface does not check this: there, each sub-tab depends only on its <span class="notranslate">**Show the service to end users**</span> switch, so end users can still open it and add rules.
+:::warning Coverage depends on the WebShield mode
+The features on this tab cover all visitors when WebShield runs in module mode, with its module loaded into the web server. This is the default on cPanel, Plesk and DirectAdmin with Apache. WebShield runs in proxy mode on servers with LiteSpeed or OpenLiteSpeed, and where [module loading is turned off](/command_line_interface/#webshield-module-loading).
 
-In WebShield proxy mode the features still work, but only for the traffic that the firewall redirects to WebShield: visitors who come through a known CDN or proxy, and visitors from the Grey List or selected for the Anti-bot Challenge (see <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span>). Manage them with the <span class="notranslate">`imunify360-wsctl`</span> commands there. If <span class="notranslate">_Enable WebShield_</span> is off, the rules are not applied.
+In proxy mode the features work only for the traffic that the firewall redirects to WebShield: visitors who come through a known CDN or proxy, and visitors from the Grey List or selected for the Anti-bot Challenge (see <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span>). With WebShield 1.53.0 and newer, the administrator sees the <span class="notranslate">WebShield</span> tab in proxy mode too, with a note about this on the page of each feature. The end user interface does not show the note: there, each sub-tab depends only on its <span class="notranslate">**Show the service to end users**</span> switch.
 
-Each feature has its own sub-tab, shown only where that feature is available. If a sub-tab is missing on a server where you expect it, check which WebShield features are available:
+If <span class="notranslate">_Enable WebShield_</span> is off (see <span class="notranslate">[WebShield settings](#webshield-settings)</span>), the tab stays, but in proxy mode, and on servers that use <span class="notranslate">ModSecurity</span>, the rules are not applied.
+
+Each feature has its own sub-tab, shown to the administrator only where that feature is available. To check which WebShield features are available, run the command below. This is its output in proxy mode:
 
 <div class="notranslate">
 
@@ -531,19 +533,19 @@ Each feature has its own sub-tab, shown only where that feature is available. If
 imunify360-wsctl filters
 FILTER   AVAILABLE  DESCRIPTION
 verdict  yes        IPSET lookup
-uam      no         Under Attack Mode
-l7prot   no         L7 rate limiter
+uam      yes        Under Attack Mode (for firewall-forwarded traffic only)
+l7prot   yes        L7 rate limiter (for firewall-forwarded traffic only)
 ```
 
 </div>
 
-<span class="notranslate">`uam`</span> stands for <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">`l7prot`</span> for <span class="notranslate">Rate Limiting</span>. In proxy mode both show <span class="notranslate">`no`</span>, although they work for part of the traffic. See <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span> for the full list.
+<span class="notranslate">`uam`</span> stands for <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">`l7prot`</span> for <span class="notranslate">Rate Limiting</span>. See <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span> for the full list.
 :::
 
 :::tip Note
 The <span class="notranslate">WebShield</span> tab is available in the cPanel integration only. On other panels, manage <span class="notranslate">Under Attack Mode</span> with the <span class="notranslate">[`imunify360-wsctl uam`](/features/under_attack_mode/)</span> commands and <span class="notranslate">Rate Limiting</span> with the <span class="notranslate">[`imunify360-wsctl l7prot`](/features/l7_rate_limiter/)</span> commands.
 
-On servers whose Imunify360 agent is older than the interface, availability cannot be probed and the <span class="notranslate">Under Attack Mode</span> sub-tab is displayed anyway. If you see it but <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`uam  no`</span>, rules can still be created, but in proxy mode they apply only to part of the traffic — update the agent.
+On servers whose Imunify360 agent is older than the interface, availability cannot be probed and the <span class="notranslate">Under Attack Mode</span> sub-tab is displayed anyway, without the note about proxy mode. Rules can still be created, but in proxy mode they apply only to part of the traffic — update the agent.
 :::
 
 ### Under Attack Mode
@@ -1901,7 +1903,7 @@ Click <span class="notranslate">_Save changes_</span> button on the bottom of th
 ![](/images/webshield.png)
 
 :::tip Note
-The options below configure the IP-based side of WebShield — the <span class="notranslate">GreyList</span> and the <span class="notranslate">Anti-bot Challenge</span>. <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">Rate Limiting</span> have their own switches on the <span class="notranslate">[WebShield](/dashboard/#webshield)</span> tab. On servers that use <span class="notranslate">ModSecurity</span>, the default WAF engine, they also need WebShield to be enabled: turning <span class="notranslate">_Enable WebShield_</span> off unloads the WebShield module from the web server, so the rules of both features are kept but no longer applied, and the <span class="notranslate">WebShield</span> tab disappears once the page is reloaded.
+The options below configure the IP-based side of WebShield — the <span class="notranslate">GreyList</span> and the <span class="notranslate">Anti-bot Challenge</span>. <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">Rate Limiting</span> have their own switches on the <span class="notranslate">[WebShield](/dashboard/#webshield)</span> tab. On servers that use <span class="notranslate">ModSecurity</span>, the default WAF engine, they also need WebShield to be enabled: turning <span class="notranslate">_Enable WebShield_</span> off unloads the WebShield module from the web server, so the rules of both features are kept but no longer applied.
 :::
 
 * <span class="notranslate">_Enable WebShield_</span>. When the option is off, disable WebShield, GreyList, and Anti-bot Challenge. A disabled state is recommended for servers with a small amount of RAM. A disabled option along with enabled "Minimized WAF Ruleset" will switch Imunify360 to the "Low Resource Usage" mode.  

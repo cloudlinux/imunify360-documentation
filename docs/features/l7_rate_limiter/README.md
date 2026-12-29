@@ -22,7 +22,7 @@ The L7 Rate Limiter covers all visitors when WebShield runs in [module mode](/co
 * **Covered:** direct visitors who are in the Grey List or selected for the Anti-bot Challenge.
 * **Not covered:** all other direct visitors, and visitors who come through any other CDN or proxy. Their requests go straight to the web server.
 
-To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`l7prot`</span> as <span class="notranslate">`no`</span>, although it works for this part of the traffic — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
+To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> shows <span class="notranslate">`l7prot`</span> as available with the note <span class="notranslate">`for firewall-forwarded traffic only`</span> — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
 :::warning Compatibility: Full Coverage
@@ -30,7 +30,7 @@ To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span
 * Other control panels, if WebShield runs in module mode there.
 * Nginx with the WebShield module loaded into it.
 
-Where LiteSpeed is installed, WebShield runs in proxy mode, so the L7 Rate Limiter covers only part of the traffic there. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
+Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode, so the L7 Rate Limiter covers only part of the traffic there. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
 :::
 
 :::warning Plesk domains served by nginx only
@@ -47,6 +47,8 @@ The <span class="notranslate">WebShield</span> tab is available in cPanel only. 
 - Rules are evaluated in the order shown by <span class="notranslate">`l7prot list`</span>, and the **first matching rule wins**. A client that stays within the matched rule's limit proceeds through the normal WebShield flow.
 - Requests from clients that match **no rule** are counted against the **default settings** — a catch-all rate limit that applies server-wide (see [Default settings](#default-settings)).
 - Requests are counted **per rule, per client IP**. All domains covered by one rule share a single counter for a given client, so a bot cannot reset its budget by spreading requests across subdomains.
+- Requests that match no rule also share **one counter per client for all domains** of the server. Static files, such as images, styles and scripts, count like any other request.
+- Behind a CDN or proxy, requests are counted by the real IP address of the visitor. The CDN must send this address in the header that WebShield expects: <span class="notranslate">`CF-Connecting-IP`</span> for Cloudflare, <span class="notranslate">`X-Forwarded-For`</span> for other CDNs and proxies. Otherwise WebShield does not see the address of the visitor, and the limit does not work per visitor.
 - Counters are **persistent**: editing a rule, toggling the service, or restarting WebShield does not reset a client's request count.
 - All management is **live**: every change made with the CLI applies to traffic immediately — no configuration file to edit and no service reload or restart required.
 - The feature is gated behind a single on/off toggle that is **off by default**, and all its state is stored on the server itself.
@@ -58,7 +60,7 @@ The <span class="notranslate">WebShield</span> tab is available in cPanel only. 
 
 ## Enabling and disabling the rate limiter
 
-The L7 Rate Limiter is **off by default**. Enable the feature before managing rules — while it is disabled, all other <span class="notranslate">`l7prot`</span> commands fail with a `service_disabled` error (only <span class="notranslate">`l7prot service`</span> always works, so the feature can always be turned back on).
+The L7 Rate Limiter is **off by default**. Enable the feature before managing rules — while it is disabled, <span class="notranslate">`l7prot add`</span>, <span class="notranslate">`list`</span>, <span class="notranslate">`edit`</span>, <span class="notranslate">`delete`</span> and <span class="notranslate">`test`</span> fail with a `service_disabled` error. <span class="notranslate">`l7prot service`</span>, <span class="notranslate">`defaults`</span> and <span class="notranslate">`visibility`</span> always work, so you can prepare the default settings before you turn the feature on.
 
 <div class="notranslate">
 
@@ -112,9 +114,13 @@ The initial defaults are 300 requests per minute with the `splash` action and ev
 | Action | What it does when the limit is exceeded |
 |-|-|
 |<span class="notranslate">`continue`</span>|Takes no action — the request proceeds through the normal WebShield flow. Combined with <span class="notranslate">`log_events`</span>, this gives a **monitor-only** mode: exceeded events are logged, nothing is blocked.|
-|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks (Under Attack Mode, the Anti-bot Challenge, and the ModSecurity rules). Use it to exempt trusted high-rate sources, such as your own monitoring.|
+|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks (Under Attack Mode, the Anti-bot Challenge, and the ModSecurity rules). Use it to exempt trusted high-rate sources, such as your own monitoring. The Black List is skipped too: a blacklisted visitor who comes through a CDN or proxy is let in once they are over the limit.|
 |<span class="notranslate">`deny`</span>|Rejects the request with an HTTP 403 error.|
 |<span class="notranslate">`splash`</span>|Serves a lightweight **JavaScript splash challenge**. Regular browsers solve it transparently and receive a clearance cookie valid for the rule's <span class="notranslate">`timeframe`</span>; while the cookie is valid their requests flow through normally even above the limit. Simple bots that cannot run the challenge never reach the application.|
+
+:::warning API clients
+API clients cannot solve a JavaScript challenge. With <span class="notranslate">`splash`</span>, which is also the initial default action, a client that asks for JSON gets an HTTP 403 error instead of the challenge once it is over the limit. For domains that serve an API, add a rule with the <span class="notranslate">`deny`</span> action and a limit that fits the API.
+:::
 
 ## Managing rules
 
