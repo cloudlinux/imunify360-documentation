@@ -160,16 +160,16 @@ List the current rules in evaluation order (a table by default, `--json` for raw
 
 ```
 imunify360-wsctl l7prot list
-+----+--------+------------+-----------+------------------+---------------+-----------+
-| ID | Active | Rate       | Action    | IPs              | Domains       | Label     |
-+----+--------+------------+-----------+------------------+---------------+-----------+
-| 1  | true   | 60 per 30s | deny      |                  | *.example.com | api burst |
-+----+--------+------------+-----------+------------------+---------------+-----------+
-| 2  | true   | 300 per 1m | splash    | 198.51.100.0/24  |               | bad subnet|
-|    |        | (default)  |           |                  |               |           |
-+----+--------+------------+-----------+------------------+---------------+-----------+
-| 3  | true   | always     | allow     | 203.0.113.0/24   |               | office    |
-+----+--------+------------+-----------+------------------+---------------+-----------+
++----+-------+--------+------------+--------+-----------------+---------------+------------+
+| ID | Owner | Active | Rate       | Action | IPs             | Domains       | Label      |
++----+-------+--------+------------+--------+-----------------+---------------+------------+
+|  1 | admin | true   | 60 per 30s | deny   |                 | *.example.com | api burst  |
++----+-------+--------+------------+--------+-----------------+---------------+------------+
+|  2 | admin | true   | 300 per 1m | splash | 198.51.100.0/24 |               | bad subnet |
+|    |       |        | (default)  |        |                 |               |            |
++----+-------+--------+------------+--------+-----------------+---------------+------------+
+|  3 | admin | true   | always     | allow  | 203.0.113.0/24  |               | office     |
++----+-------+--------+------------+--------+-----------------+---------------+------------+
 ```
 
 </div>
@@ -234,16 +234,17 @@ When a rule matches, the command prints that rule as JSON; otherwise it reports 
 ```
 imunify360-wsctl l7prot test 198.51.100.20 shop.example.com
 {
-  "id": 2,
+  "id": 1,
+  "owner": "admin",
   "active": true,
-  "label": "bad subnet",
-  "limit": "",
-  "timeframe": "",
-  "action": "splash",
-  "ips": [
-    "198.51.100.0/24"
-  ],
-  "domains": null
+  "label": "api burst",
+  "limit": "60",
+  "timeframe": "30s",
+  "action": "deny",
+  "ips": null,
+  "domains": [
+    "*.example.com"
+  ]
 }
 
 imunify360-wsctl l7prot test 192.0.2.1 other.example.org
