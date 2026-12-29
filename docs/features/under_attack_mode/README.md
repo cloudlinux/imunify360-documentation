@@ -18,19 +18,24 @@ Turn UAM on for a specific domain when it is the target of an automated flood (f
 :::
 
 :::warning Availability depends on the WebShield mode
-UAM is available when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer): it must be <span class="notranslate">`module`</span>. In all versions, <span class="notranslate">`imunify360-wsctl filters`</span> shows whether the <span class="notranslate">`uam`</span> filter is available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability). Where UAM is unavailable, only the GreyList / Anti-bot Challenge applies.
+UAM covers all visitors when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). In proxy mode it works only for part of the traffic:
+
+* **Covered:** visitors who come through a [supported CDN](/features/#cdn-support), for example Cloudflare, or another known proxy, and visitors from the Grey List.
+* **Not covered:** all other visitors who connect to the server directly.
+
+To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`uam`</span> as <span class="notranslate">`no`</span>, although it works for this part of the traffic — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
-:::warning Compatibility: Supported Setup 
+:::warning Compatibility: Full Coverage 
 * cPanel, Plesk and DirectAdmin with Apache. On Plesk and DirectAdmin, use WebShield 1.51.1 or newer.
 * Other control panels, if WebShield runs in module mode there.
 * Nginx with the WebShield module loaded into it.
 
-UAM does not work in WebShield proxy mode or on servers where LiteSpeed is installed. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
+Where LiteSpeed is installed, WebShield runs in proxy mode, so UAM covers only part of the traffic there. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
 :::
 
 :::warning Plesk domains served by nginx only
-On Plesk, UAM covers only the domains whose requests reach Apache. If the Plesk _Proxy mode_ option is turned off for a domain, nginx serves it without Apache: UAM rules have no effect for that domain. The same applies to files that nginx serves directly, without passing the request to Apache.
+In module mode on Plesk, UAM covers only the domains whose requests reach Apache. If the Plesk _Proxy mode_ option is turned off for a domain, nginx serves it without Apache: UAM rules have no effect for that domain. The same applies to files that nginx serves directly, without passing the request to Apache. In WebShield proxy mode, such domains are covered for the part of the traffic described above.
 :::
 
 :::tip Control panel interface
@@ -47,7 +52,7 @@ The <span class="notranslate">WebShield</span> tab is available in cPanel only. 
 
 ## Prerequisites
 
-- WebShield version >= 1.45.0 installed and running in an environment where UAM is available (see the note above). The core rule commands and the service toggle have been available since 1.44.2; the per-rule challenge-cookie lifetime and the <span class="notranslate">`uam test`</span> command described below were added in 1.45.0.
+- WebShield version >= 1.45.0 installed and running (see the note above for the traffic that UAM covers). The core rule commands and the service toggle have been available since 1.44.2; the per-rule challenge-cookie lifetime and the <span class="notranslate">`uam test`</span> command described below were added in 1.45.0.
 - Domain wildcards and the <span class="notranslate">`wildcard`</span> path condition require WebShield 1.47.0 or later.
 - Root access to the server. The <span class="notranslate">`imunify360-wsctl uam`</span> command described below must be run as `root`. On cPanel, site owners manage their own rules from the control panel instead.
 

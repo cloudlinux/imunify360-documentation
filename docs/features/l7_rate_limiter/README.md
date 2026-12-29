@@ -15,19 +15,24 @@ Use the L7 Rate Limiter to cap abusive request rates without affecting normal vi
 :::
 
 :::warning Availability depends on the WebShield mode
-The L7 Rate Limiter is available when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer): it must be <span class="notranslate">`module`</span>. In all versions, <span class="notranslate">`imunify360-wsctl filters`</span> shows whether the <span class="notranslate">`l7prot`</span> filter is available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
+The L7 Rate Limiter covers all visitors when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). In proxy mode it works only for part of the traffic:
+
+* **Covered:** visitors who come through a [supported CDN](/features/#cdn-support), for example Cloudflare, or another known proxy, and visitors from the Grey List.
+* **Not covered:** all other visitors who connect to the server directly.
+
+To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`l7prot`</span> as <span class="notranslate">`no`</span>, although it works for this part of the traffic — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
-:::warning Compatibility: Supported Setup
+:::warning Compatibility: Full Coverage
 * cPanel, Plesk and DirectAdmin with Apache. On Plesk and DirectAdmin, use WebShield 1.51.1 or newer.
 * Other control panels, if WebShield runs in module mode there.
 * Nginx with the WebShield module loaded into it.
 
-The L7 Rate Limiter does not work in WebShield proxy mode or on servers where LiteSpeed is installed. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
+Where LiteSpeed is installed, WebShield runs in proxy mode, so the L7 Rate Limiter covers only part of the traffic there. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
 :::
 
 :::warning Plesk domains served by nginx only
-On Plesk, the L7 Rate Limiter covers only the domains whose requests reach Apache. If the Plesk _Proxy mode_ option is turned off for a domain, nginx serves it without Apache: requests are not counted or limited for that domain. The same applies to files that nginx serves directly, without passing the request to Apache.
+In module mode on Plesk, the L7 Rate Limiter covers only the domains whose requests reach Apache. If the Plesk _Proxy mode_ option is turned off for a domain, nginx serves it without Apache: requests are not counted or limited for that domain. The same applies to files that nginx serves directly, without passing the request to Apache. In WebShield proxy mode, such domains are covered for the part of the traffic described above.
 :::
 
 :::tip Control panel interface
@@ -46,7 +51,7 @@ The <span class="notranslate">WebShield</span> tab is available in cPanel only. 
 
 ## Prerequisites
 
-- WebShield version >= 1.46.0 installed and running in an environment where the L7 Rate Limiter is available (see the note above).
+- WebShield version >= 1.46.0 installed and running (see the note above for the traffic that the L7 Rate Limiter covers).
 - Root access to the server. The rate limiter is managed with the <span class="notranslate">`imunify360-wsctl l7prot`</span> command, which must be run as `root`.
 
 ## Enabling and disabling the rate limiter

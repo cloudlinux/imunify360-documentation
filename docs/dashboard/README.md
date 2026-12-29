@@ -518,8 +518,10 @@ Exact ports and port-ranges to be allowed can be configured by the following fie
 
 The <span class="notranslate">WebShield</span> tab holds the WebShield protection features that the server administrator configures with rules rather than with the IP lists: <span class="notranslate">[Under Attack Mode](#under-attack-mode)</span> and <span class="notranslate">[Rate Limiting](#rate-limiting)</span>.
 
-:::warning The features need the WebShield module
-WebShield inspects requests inside the web server, so the features on this tab need WebShield running in module mode, with its module loaded into the web server. This is the default on cPanel, Plesk and DirectAdmin with Apache. On environments where the module is not loaded — LiteSpeed-based cPanel setups, a server where module loading was turned off with <span class="notranslate">`imunify360-wsctl module-loading disable`</span> (see [WebShield module loading](/command_line_interface/#webshield-module-loading)), or a <span class="notranslate">ModSecurity</span> server where <span class="notranslate">_Enable WebShield_</span> is off (see <span class="notranslate">[WebShield settings](#webshield-settings)</span>) — the <span class="notranslate">WebShield</span> tab is not displayed to the administrator at all, and opening its URL directly redirects back to the dashboard. The end user interface does not check this: there, each sub-tab depends only on its <span class="notranslate">**Show the service to end users**</span> switch, so end users can still open it and add rules, but their rules are not applied.
+:::warning The tab needs the WebShield module
+The features on this tab cover all visitors when WebShield runs in module mode, with its module loaded into the web server. This is the default on cPanel, Plesk and DirectAdmin with Apache. On environments where the module is not loaded — LiteSpeed-based cPanel setups, a server where module loading was turned off with <span class="notranslate">`imunify360-wsctl module-loading disable`</span> (see [WebShield module loading](/command_line_interface/#webshield-module-loading)), or a <span class="notranslate">ModSecurity</span> server where <span class="notranslate">_Enable WebShield_</span> is off (see <span class="notranslate">[WebShield settings](#webshield-settings)</span>) — the <span class="notranslate">WebShield</span> tab is not displayed to the administrator at all, and opening its URL directly redirects back to the dashboard. The end user interface does not check this: there, each sub-tab depends only on its <span class="notranslate">**Show the service to end users**</span> switch, so end users can still open it and add rules.
+
+In WebShield proxy mode the features still work, but only for part of the traffic: visitors who come through a supported CDN or another known proxy, and visitors from the Grey List. Manage them with the <span class="notranslate">`imunify360-wsctl`</span> commands there. If <span class="notranslate">_Enable WebShield_</span> is off, the rules are not applied.
 
 Each feature has its own sub-tab, shown only where that feature is available. If a sub-tab is missing on a server where you expect it, check which WebShield features are available:
 
@@ -535,13 +537,13 @@ l7prot   no         L7 rate limiter
 
 </div>
 
-<span class="notranslate">`uam`</span> stands for <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">`l7prot`</span> for <span class="notranslate">Rate Limiting</span>. Where neither is available, only the GreyList / Anti-bot Challenge applies. See <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span> for the full list.
+<span class="notranslate">`uam`</span> stands for <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">`l7prot`</span> for <span class="notranslate">Rate Limiting</span>. In proxy mode both show <span class="notranslate">`no`</span>, although they work for part of the traffic. See <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span> for the full list.
 :::
 
 :::tip Note
-The <span class="notranslate">WebShield</span> tab is available in the cPanel integration only. On other panels where WebShield runs in module mode, manage <span class="notranslate">Under Attack Mode</span> with the <span class="notranslate">[`imunify360-wsctl uam`](/features/under_attack_mode/)</span> commands and <span class="notranslate">Rate Limiting</span> with the <span class="notranslate">[`imunify360-wsctl l7prot`](/features/l7_rate_limiter/)</span> commands.
+The <span class="notranslate">WebShield</span> tab is available in the cPanel integration only. On other panels, manage <span class="notranslate">Under Attack Mode</span> with the <span class="notranslate">[`imunify360-wsctl uam`](/features/under_attack_mode/)</span> commands and <span class="notranslate">Rate Limiting</span> with the <span class="notranslate">[`imunify360-wsctl l7prot`](/features/l7_rate_limiter/)</span> commands.
 
-On servers whose Imunify360 agent is older than the interface, availability cannot be probed and the <span class="notranslate">Under Attack Mode</span> sub-tab is displayed anyway. If you see it but <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`uam  no`</span>, rules can still be created but visitors are never challenged — update the agent.
+On servers whose Imunify360 agent is older than the interface, availability cannot be probed and the <span class="notranslate">Under Attack Mode</span> sub-tab is displayed anyway. If you see it but <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`uam  no`</span>, rules can still be created, but in proxy mode they apply only to part of the traffic — update the agent.
 :::
 
 ### Under Attack Mode
