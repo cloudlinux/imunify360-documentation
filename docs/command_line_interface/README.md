@@ -2691,15 +2691,15 @@ The WebShield protection features available on a server depend on its environmen
 Three features are covered:
 
 * **GreyList / Anti-bot Challenge (Verdict)** — IP-based access control (blacklist / graylist / splash screen) served from kernel ipsets via an <span class="notranslate">`IPSET lookup`</span>. Available on **all** WebShield installations.
-* **Under Attack Mode (UAM)** — a server-admin tool that challenges every visitor to a protected domain with a JavaScript splash screen. It covers all visitors when WebShield runs in [module mode](#webshield-module-loading), with our dynamic module (for **nginx** or **apache**) loaded into the web server. In proxy mode it works only for part of the traffic, see below.
+* **Under Attack Mode (UAM)** — a server-admin tool that challenges every visitor to a protected domain with a JavaScript splash screen. In [module mode](#webshield-module-loading), with the WebShield module loaded into the web server, it covers all visitors. In proxy mode it works only for part of the traffic, see below.
 * **L7 Rate Limiter** (<span class="notranslate">`l7prot`</span>, WebShield >= 1.46.0) — a server-admin tool that limits how many requests a single client may send within a time window (see [L7 Rate Limiter](/features/l7_rate_limiter/)). It works in the same environments as Under Attack Mode: for all visitors in module mode, and for part of the traffic in proxy mode.
 
-Module mode is the default on cPanel, Plesk and DirectAdmin with Apache. On any other control panel, it depends on whether WebShield runs in module mode there. In module mode, both features check the requests that the web server with the module receives.
+Module mode is the default on cPanel, Plesk and DirectAdmin with Apache. On other control panels, module mode is used if the [integration](/control_panel_integration/) declares Apache as the web server. In module mode, both features check the requests that the web server with the module receives.
 
-In WebShield proxy mode, WebShield works as a separate proxy next to the web server (for example with LiteSpeed, or after [module loading is disabled](#webshield-module-loading)). Both features work there only for the requests that the firewall redirects to WebShield:
+In WebShield proxy mode, WebShield works as a separate proxy next to the web server (always with LiteSpeed and OpenLiteSpeed, and with Apache after [module loading is disabled](#webshield-module-loading)). Both features work there only for the requests that the firewall redirects to WebShield:
 
 1. A visitor, or the CDN in front of the website, connects to port 80 or 443. The firewall checks the connecting IP address.
-2. If the address belongs to a known proxy, or is on the Greylist or the Anti-Bot Challenge list (see [Firewall lists](/dashboard/#firewall)), the firewall redirects the connection to WebShield. All other connections go straight to the web server.
+2. If the address belongs to a CDN or proxy that WebShield knows (the first two rows of the table below), or is on the GreyList or the Anti-Bot Challenge list (SplashScreen in the interface, see [Firewall lists](/dashboard/#firewall)), the firewall redirects the connection to WebShield. All other connections go straight to the web server.
 3. WebShield finds the real IP address of the visitor and applies the L7 Rate Limiter, Under Attack Mode and the IP lists. If the request is allowed, WebShield passes it to the web server.
 
 | Who connects to the server in proxy mode | UAM and L7 Rate Limiter |
@@ -2707,7 +2707,7 @@ In WebShield proxy mode, WebShield works as a separate proxy next to the web ser
 |A [supported CDN](/features/#cdn-support), for example Cloudflare|Work, while <span class="notranslate">`known_proxies_support`</span> is on (the default)|
 |A proxy or CDN added with <span class="notranslate">`imunify360-agent remote-proxy add`</span>|Work|
 |Any other proxy or CDN|**Do not work**: the request goes straight to the web server|
-|A visitor directly, from an address on the Greylist or the Anti-Bot Challenge list|Work|
+|A visitor directly, from an address on the GreyList or the Anti-Bot Challenge list|Work|
 |Any other visitor directly|**Do not work**: the request goes straight to the web server|
 
 If your CDN or proxy is not in the list of [supported CDN providers](/features/#supported-cdn-providers), add its subnets with the [<span class="notranslate">`remote-proxy`</span>](/command_line_interface/#remote-proxy) command.
@@ -2716,7 +2716,7 @@ In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> repor
 
 To see the current mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer).
 
-On servers that use the ModSecurity WAF engine, both features also need <span class="notranslate">_Enable WebShield_</span> to be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>). The <span class="notranslate">`filters`</span> command does not check this setting.
+In proxy mode, and on servers that use the ModSecurity WAF engine, both features also need <span class="notranslate">_Enable WebShield_</span> to be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>). The <span class="notranslate">`filters`</span> command does not check this setting. To see the active engine, look at <span class="notranslate">`platform.active_engine`</span> in the output of <span class="notranslate">`imunify360-wsctl status`</span>: <span class="notranslate">`modsec`</span> means ModSecurity.
 
 **Usage:**
 
@@ -2742,6 +2742,8 @@ l7prot   yes        L7 rate limiter
 
 </div>
 
+<span class="notranslate">`verdict`</span> stands for the IP lists: the Black List, the GreyList and the Anti-Bot Challenge list.
+
 **Examples:**
 
 1. List the available checks on this server:
@@ -2758,7 +2760,7 @@ l7prot   yes        L7 rate limiter
 
 </div>
 
-   In this example only the GreyList / Anti-bot Challenge (<span class="notranslate">`verdict`</span>) is fully available. If the server runs in proxy mode, Under Attack Mode (<span class="notranslate">`uam`</span>) and the L7 Rate Limiter (<span class="notranslate">`l7prot`</span>) still work for part of the traffic.
+   In this example only <span class="notranslate">`verdict`</span> is fully available. If the server runs in proxy mode, Under Attack Mode (<span class="notranslate">`uam`</span>) and the L7 Rate Limiter (<span class="notranslate">`l7prot`</span>) still work for part of the traffic.
 
 2. Get the feature map as JSON:
 
@@ -2793,14 +2795,14 @@ l7prot   yes        L7 rate limiter
 
 On servers with Apache, WebShield can work in one of two modes:
 
-* **Module mode** — the WebShield module is loaded into Apache and checks the requests that Apache receives. Since WebShield 1.51.1 this is the default on cPanel, Plesk and DirectAdmin servers with Apache, and on servers with another control panel whose [integration](/control_panel_integration/) declares Apache as the web server. It is not used where LiteSpeed is installed.
-* **Proxy mode** — no module is loaded into Apache. The firewall redirects visitors on the Greylist or the Anti-Bot Challenge list, and requests from [supported CDNs](/features/#cdn-support) and from proxies added with <span class="notranslate">`imunify360-agent remote-proxy add`</span>, from ports 80 and 443 to the WebShield proxy. All other visitors connect to the web server directly.
+* **Module mode** — the WebShield module is loaded into Apache and checks the requests that Apache receives. Since WebShield 1.51.0 this is the default on cPanel, Plesk and DirectAdmin servers with Apache, and on servers with another control panel whose [integration](/control_panel_integration/) declares Apache as the web server. It is not used where LiteSpeed or OpenLiteSpeed is installed: WebShield always runs in proxy mode there.
+* **Proxy mode** — no module is loaded into Apache. The firewall redirects visitors on the GreyList or the Anti-Bot Challenge list, and requests from [supported CDNs](/features/#cdn-support) and from proxies added with <span class="notranslate">`imunify360-agent remote-proxy add`</span>, from ports 80 and 443 to the WebShield proxy. All other visitors connect to the web server directly.
 
 :::tip Note
 WebShield proxy mode is not the same as the Plesk _Proxy mode_ option. The Plesk option belongs to a domain and makes nginx pass its requests to Apache.
 :::
 
-<span class="notranslate">`WEBSHIELD.mode`</span> in the Imunify360 configuration has had no effect since WebShield 1.51.1. Use the <span class="notranslate">`imunify360-wsctl module-loading`</span> command instead.
+<span class="notranslate">`WEBSHIELD.mode`</span> in the Imunify360 configuration has had no effect since WebShield 1.51.0. Use the <span class="notranslate">`imunify360-wsctl module-loading`</span> command instead.
 
 **When to use WebShield proxy mode**
 
@@ -2844,7 +2846,7 @@ and look at these fields:
 * <span class="notranslate">`platform.module_load_enabled`</span> — <span class="notranslate">`false`</span> after <span class="notranslate">`module-loading disable`</span>, otherwise <span class="notranslate">`true`</span>.
 
 :::warning Limits of WebShield proxy mode
-[Under Attack Mode](/features/under_attack_mode/) and the [L7 Rate Limiter](/features/l7_rate_limiter/) work only for the traffic that the firewall redirects to WebShield: visitors who come through a known CDN or proxy, and visitors on the Greylist or the Anti-Bot Challenge list. See [WebShield feature availability](#webshield-feature-availability).
+[Under Attack Mode](/features/under_attack_mode/) and the [L7 Rate Limiter](/features/l7_rate_limiter/) work only for the traffic that the firewall redirects to WebShield: visitors who come through a known CDN or proxy, and visitors on the GreyList or the Anti-Bot Challenge list. See [WebShield feature availability](#webshield-feature-availability).
 
 The GreyList / Anti-bot Challenge keeps working.
 :::

@@ -22,18 +22,18 @@ UAM covers all visitors when WebShield runs in [module mode](/command_line_inter
 
 * **Covered:** visitors who come through a [supported CDN](/features/#cdn-support), for example Cloudflare, while <span class="notranslate">`known_proxies_support`</span> is on (the default).
 * **Covered:** visitors who come through a proxy or CDN that you added with [<span class="notranslate">`imunify360-agent remote-proxy add`</span>](/command_line_interface/#remote-proxy).
-* **Covered:** direct visitors whose IP address is on the Greylist or the Anti-Bot Challenge list (see [Firewall lists](/dashboard/#firewall)).
+* **Covered:** direct visitors whose IP address is on the GreyList or the Anti-Bot Challenge list (SplashScreen in the interface, see [Firewall lists](/dashboard/#firewall)).
 * **Not covered:** all other direct visitors, and visitors who come through any other CDN or proxy. Their requests go straight to the web server.
 
 To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`uam`</span> as <span class="notranslate">`no`</span>, although it works for this part of the traffic — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
 :::warning Compatibility: Full Coverage
-* cPanel, Plesk and DirectAdmin with Apache. On Plesk and DirectAdmin, use WebShield 1.51.1 or newer.
-* Other control panels, if WebShield runs in module mode there.
-* Nginx with the WebShield module loaded into it.
+* cPanel with Apache.
+* Plesk and DirectAdmin with Apache, and other control panels whose [integration](/control_panel_integration/) declares Apache as the web server: WebShield 1.51.0 or newer.
+* Cloudways servers.
 
-Where LiteSpeed is installed, WebShield runs in proxy mode, so UAM covers only part of the traffic there. On servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): turning it off unloads the module.
+Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode, so UAM covers only part of the traffic there. In proxy mode, and on servers that use the [ModSecurity WAF engine](/command_line_interface/#webshield-feature-availability), <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): if it is off, the rules are not applied.
 :::
 
 :::warning Plesk domains served by nginx only
@@ -87,7 +87,7 @@ imunify360-wsctl uam settings visibility disable    # administrator-only again
 </div>
 
 :::tip Note
-<span class="notranslate">`Enable WebShield`</span> in <span class="notranslate">Settings</span> does not control UAM. It turns off the GreyList and the Anti-bot Challenge; UAM keeps its own on/off state. On servers that use the ModSecurity WAF engine, UAM also needs <span class="notranslate">`Enable WebShield`</span> to be on, because turning it off unloads the WebShield module.
+<span class="notranslate">`Enable WebShield`</span> in <span class="notranslate">Settings</span> does not control UAM. It turns off the GreyList and the Anti-bot Challenge; UAM keeps its own on/off state. In proxy mode, and on servers that use the ModSecurity WAF engine, UAM also needs <span class="notranslate">`Enable WebShield`</span> to be on: if it is off, the rules are not applied.
 :::
 
 ## Managing rules
