@@ -519,11 +519,11 @@ Exact ports and port-ranges to be allowed can be configured by the following fie
 The <span class="notranslate">WebShield</span> tab holds the WebShield protection features that the server administrator configures with rules rather than with the IP lists: <span class="notranslate">[Under Attack Mode](#under-attack-mode)</span> and <span class="notranslate">[Rate Limiting](#rate-limiting)</span>.
 
 :::warning Coverage depends on the WebShield mode
-The features on this tab cover all visitors when WebShield runs in module mode, with its module loaded into the web server. This is the default on cPanel, Plesk and DirectAdmin with Apache. WebShield runs in proxy mode on servers with LiteSpeed or OpenLiteSpeed, and where [module loading is turned off](/command_line_interface/#webshield-module-loading).
+The features on this tab cover all visitors when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading), with its module loaded into the web server. This is the default on cPanel, Plesk and DirectAdmin with Apache. WebShield runs in proxy mode on servers with LiteSpeed or OpenLiteSpeed, and after <span class="notranslate">`imunify360-wsctl module-loading disable`</span>.
 
-In proxy mode the features work only for the traffic that the firewall redirects to WebShield: visitors who come through a known CDN or proxy, and visitors on the [Greylist or the Anti-Bot Challenge list](/dashboard/#firewall) (see <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span>). With WebShield 1.52.2 and newer, the administrator sees the <span class="notranslate">WebShield</span> tab in proxy mode too, with a note about this on the page of each feature. The end user interface does not show the note: there, each sub-tab depends only on its <span class="notranslate">**Show the service to end users**</span> switch.
+In proxy mode the features work only for the traffic that the firewall redirects to WebShield: visitors who come through a [supported CDN](/features/#cdn-support) or a proxy added with <span class="notranslate">`imunify360-agent remote-proxy add`</span>, and visitors on the [GreyList or the Anti-Bot Challenge list](/dashboard/#firewall) (SplashScreen in the interface). With WebShield 1.52.2 and newer, the administrator sees the <span class="notranslate">WebShield</span> tab in proxy mode too. An up-to-date Imunify360 interface also shows a note about this on the page of each feature. The end user interface does not show the note: there, each sub-tab depends only on its <span class="notranslate">**Show the service to end users**</span> switch.
 
-If <span class="notranslate">_Enable WebShield_</span> is off (see <span class="notranslate">[WebShield settings](#webshield-settings)</span>), the tab stays, but in proxy mode, and on servers that use <span class="notranslate">ModSecurity</span>, the rules are not applied.
+If <span class="notranslate">_Enable WebShield_</span> is off (see <span class="notranslate">[WebShield settings](#webshield-settings)</span>), the tab stays, but in proxy mode, and on servers that use the [ModSecurity WAF engine](/command_line_interface/#webshield-feature-availability), the rules are not applied.
 
 Each feature has its own sub-tab, shown to the administrator only where that feature is available. To check which WebShield features are available, run the command below. This is its output in proxy mode:
 
@@ -539,13 +539,13 @@ l7prot   yes        L7 rate limiter (CDN and GreyList traffic only)
 
 </div>
 
-<span class="notranslate">`uam`</span> stands for <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">`l7prot`</span> for <span class="notranslate">Rate Limiting</span>. See <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span> for the full list.
+<span class="notranslate">`verdict`</span> stands for the IP lists, <span class="notranslate">`uam`</span> for <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">`l7prot`</span> for <span class="notranslate">Rate Limiting</span>. See <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span> for the full list.
 :::
 
 :::tip Note
 The <span class="notranslate">WebShield</span> tab is available in the cPanel integration only. On other panels, manage <span class="notranslate">Under Attack Mode</span> with the <span class="notranslate">[`imunify360-wsctl uam`](/features/under_attack_mode/)</span> commands and <span class="notranslate">Rate Limiting</span> with the <span class="notranslate">[`imunify360-wsctl l7prot`](/features/l7_rate_limiter/)</span> commands.
 
-On servers whose Imunify360 agent is older than the interface, availability cannot be probed and the <span class="notranslate">Under Attack Mode</span> sub-tab is displayed anyway, without the note about proxy mode. Rules can still be created, but in proxy mode they apply only to part of the traffic — update the agent.
+If the Imunify360 agent is older than the interface, the <span class="notranslate">Under Attack Mode</span> sub-tab is shown without the note about proxy mode, where rules apply only to part of the traffic. Update the agent.
 :::
 
 ### Under Attack Mode
@@ -726,7 +726,7 @@ The initial default settings are 300 requests per minute, the <span class="notra
 | Action | What happens to the requests above the limit |
 |-|-|
 |<span class="notranslate">Continue</span>|Nothing — the request goes through the remaining WebShield checks as usual. With <span class="notranslate">Log events</span> on, this is a monitor-only mode.|
-|<span class="notranslate">Allow</span>|The request is let through, skipping the remaining WebShield checks: Under Attack Mode and the Anti-bot Challenge. On servers that use the <span class="notranslate">ModSecurity</span> WAF engine, <span class="notranslate">ModSecurity</span> still checks the request. On other servers, the WAF rules may be skipped too. With a limit of <span class="notranslate">`0`</span>, the rule lets all matching traffic past WebShield — for example, your own monitoring.|
+|<span class="notranslate">Allow</span>|The request is let through, skipping the remaining WebShield checks: Under Attack Mode and the Anti-bot Challenge. On servers that use the <span class="notranslate">ModSecurity</span> WAF engine, <span class="notranslate">ModSecurity</span> still checks the request. On servers with another WAF engine (except Cloudways), the WAF rules are skipped too. With a limit of <span class="notranslate">`0`</span>, the rule lets all matching traffic past WebShield — for example, your own monitoring.|
 |<span class="notranslate">Deny</span>|The request is rejected with an HTTP 403 error.|
 |<span class="notranslate">Splash</span>|The visitor gets a JavaScript splash challenge. Regular browsers solve it transparently and are then let through for the rule's time frame; simple bots that cannot run it never reach the site.|
 

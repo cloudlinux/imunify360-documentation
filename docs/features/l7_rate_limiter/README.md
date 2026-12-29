@@ -19,18 +19,18 @@ The L7 Rate Limiter covers all visitors when WebShield runs in [module mode](/co
 
 * **Covered:** visitors who come through a [supported CDN](/features/#cdn-support), for example Cloudflare, while <span class="notranslate">`known_proxies_support`</span> is on (the default).
 * **Covered:** visitors who come through a proxy or CDN that you added with [<span class="notranslate">`imunify360-agent remote-proxy add`</span>](/command_line_interface/#remote-proxy).
-* **Covered:** direct visitors whose IP address is on the Greylist or the Anti-Bot Challenge list (see [Firewall lists](/dashboard/#firewall)).
+* **Covered:** direct visitors whose IP address is on the GreyList or the Anti-Bot Challenge list (SplashScreen in the interface, see [Firewall lists](/dashboard/#firewall)).
 * **Not covered:** all other direct visitors, and visitors who come through any other CDN or proxy. Their requests go straight to the web server.
 
-To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> shows <span class="notranslate">`l7prot`</span> as available with the note <span class="notranslate">`CDN and GreyList traffic only`</span> — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
+To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> shows <span class="notranslate">`l7prot`</span> as available with the note <span class="notranslate">`CDN and GreyList traffic only`</span> (WebShield 1.52.2 and newer) — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
 :::warning Compatibility: Full Coverage
-* cPanel, Plesk and DirectAdmin with Apache. On Plesk and DirectAdmin, use WebShield 1.51.1 or newer.
-* Other control panels, if WebShield runs in module mode there.
-* Nginx with the WebShield module loaded into it.
+* cPanel with Apache.
+* Plesk and DirectAdmin with Apache, and other control panels whose [integration](/control_panel_integration/) declares Apache as the web server: WebShield 1.51.0 or newer.
+* Cloudways servers.
 
-Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode, so the L7 Rate Limiter covers only part of the traffic there. In proxy mode, and on servers that use the ModSecurity WAF engine, <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): if it is off, the rules are not applied.
+Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode, so the L7 Rate Limiter covers only part of the traffic there. In proxy mode, and on servers that use the [ModSecurity WAF engine](/command_line_interface/#webshield-feature-availability), <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): if it is off, the rules are not applied.
 :::
 
 :::warning Plesk domains served by nginx only
@@ -114,9 +114,11 @@ The initial defaults are 300 requests per minute with the `splash` action and ev
 | Action | What it does when the limit is exceeded |
 |-|-|
 |<span class="notranslate">`continue`</span>|Takes no action — the request proceeds through the normal WebShield flow. Combined with <span class="notranslate">`log_events`</span>, this gives a **monitor-only** mode: exceeded events are logged, nothing is blocked.|
-|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks (Under Attack Mode and the Anti-bot Challenge). On servers that use the ModSecurity WAF engine, ModSecurity still checks the request. On other servers, the WAF rules may be skipped too. Use it to exempt trusted high-rate sources, such as your own monitoring. The Black List is skipped too: a blacklisted visitor who comes through a CDN or proxy is let in once they are over the limit.|
+|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks (Under Attack Mode and the Anti-bot Challenge). On servers that use the ModSecurity WAF engine, ModSecurity still checks the request. On servers with another WAF engine (except Cloudways), the WAF rules are skipped too. Use it to exempt trusted high-rate sources, such as your own monitoring.|
 |<span class="notranslate">`deny`</span>|Rejects the request with an HTTP 403 error.|
 |<span class="notranslate">`splash`</span>|Serves a lightweight **JavaScript splash challenge**. Regular browsers solve it transparently and receive a clearance cookie valid for the rule's <span class="notranslate">`timeframe`</span>; while the cookie is valid their requests flow through normally even above the limit. Simple bots that cannot run the challenge never reach the application.|
+
+<span class="notranslate">`allow`</span> also skips the Black List for visitors who come through a CDN or proxy.
 
 :::warning API clients
 API clients cannot solve a JavaScript challenge. With <span class="notranslate">`splash`</span>, which is also the initial default action, a client that asks for JSON gets an HTTP 403 error instead of the challenge once it is over the limit. For domains that serve an API, add a rule with the <span class="notranslate">`deny`</span> action and a limit that fits the API.
