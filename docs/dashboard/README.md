@@ -521,7 +521,7 @@ The <span class="notranslate">WebShield</span> tab holds the WebShield protectio
 :::warning Coverage depends on the WebShield mode
 The features on this tab cover all visitors when WebShield runs in module mode, with its module loaded into the web server. This is the default on cPanel, Plesk and DirectAdmin with Apache. WebShield runs in proxy mode on servers with LiteSpeed or OpenLiteSpeed, and where [module loading is turned off](/command_line_interface/#webshield-module-loading).
 
-In proxy mode the features work only for the traffic that the firewall redirects to WebShield: visitors who come through a known CDN or proxy, and visitors from the Grey List or selected for the Anti-bot Challenge (see <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span>). With WebShield 1.53.0 and newer, the administrator sees the <span class="notranslate">WebShield</span> tab in proxy mode too, with a note about this on the page of each feature. The end user interface does not show the note: there, each sub-tab depends only on its <span class="notranslate">**Show the service to end users**</span> switch.
+In proxy mode the features work only for the traffic that the firewall redirects to WebShield: visitors who come through a known CDN or proxy, and visitors from the Grey List or selected for the Anti-bot Challenge (see <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span>). With WebShield 1.52.2 and newer, the administrator sees the <span class="notranslate">WebShield</span> tab in proxy mode too, with a note about this on the page of each feature. The end user interface does not show the note: there, each sub-tab depends only on its <span class="notranslate">**Show the service to end users**</span> switch.
 
 If <span class="notranslate">_Enable WebShield_</span> is off (see <span class="notranslate">[WebShield settings](#webshield-settings)</span>), the tab stays, but in proxy mode, and on servers that use <span class="notranslate">ModSecurity</span>, the rules are not applied.
 
@@ -533,8 +533,8 @@ Each feature has its own sub-tab, shown to the administrator only where that fea
 imunify360-wsctl filters
 FILTER   AVAILABLE  DESCRIPTION
 verdict  yes        IPSET lookup
-uam      yes        Under Attack Mode (for firewall-forwarded traffic only)
-l7prot   yes        L7 rate limiter (for firewall-forwarded traffic only)
+uam      yes        Under Attack Mode (CDN and GreyList traffic only)
+l7prot   yes        L7 rate limiter (CDN and GreyList traffic only)
 ```
 
 </div>

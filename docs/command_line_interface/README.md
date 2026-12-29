@@ -2712,7 +2712,7 @@ In WebShield proxy mode, WebShield works as a separate proxy next to the web ser
 
 If your CDN or proxy is not in the list of [supported CDN providers](/features/#supported-cdn-providers), add its subnets with the [<span class="notranslate">`remote-proxy`</span>](/command_line_interface/#remote-proxy) command.
 
-In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> shows <span class="notranslate">`uam`</span> and <span class="notranslate">`l7prot`</span> as available with the note <span class="notranslate">`for firewall-forwarded traffic only`</span> (WebShield 1.53.0 and newer). In module mode there is no note.
+In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> shows <span class="notranslate">`uam`</span> and <span class="notranslate">`l7prot`</span> as available with the note <span class="notranslate">`CDN and GreyList traffic only`</span> (WebShield 1.52.2 and newer). In module mode there is no note.
 
 To see the current mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer).
 
@@ -2752,13 +2752,13 @@ l7prot   yes        L7 rate limiter
    imunify360-wsctl filters
    FILTER   AVAILABLE  DESCRIPTION
    verdict  yes        IPSET lookup
-   uam      yes        Under Attack Mode (for firewall-forwarded traffic only)
-   l7prot   yes        L7 rate limiter (for firewall-forwarded traffic only)
+   uam      yes        Under Attack Mode (CDN and GreyList traffic only)
+   l7prot   yes        L7 rate limiter (CDN and GreyList traffic only)
    ```
 
 </div>
 
-   In this example all three features are available. The note means that Under Attack Mode (<span class="notranslate">`uam`</span>) and the L7 Rate Limiter (<span class="notranslate">`l7prot`</span>) work only for the traffic that the firewall redirects to WebShield.
+   In this example all three features are available. The note means that Under Attack Mode (<span class="notranslate">`uam`</span>) and the L7 Rate Limiter (<span class="notranslate">`l7prot`</span>) work only for visitors who come through a CDN or proxy that WebShield knows (a [supported CDN](/features/#cdn-support) or one added with <span class="notranslate">`imunify360-agent remote-proxy add`</span>), and for visitors who are on the GreyList or selected for the Anti-bot Challenge.
 
 2. Get the feature map of the same server as JSON:
 
@@ -2776,12 +2776,12 @@ l7prot   yes        L7 rate limiter
        {
          "name": "uam",
          "available": true,
-         "description": "Under Attack Mode (for firewall-forwarded traffic only)"
+         "description": "Under Attack Mode (CDN and GreyList traffic only)"
        },
        {
          "name": "l7prot",
          "available": true,
-         "description": "L7 rate limiter (for firewall-forwarded traffic only)"
+         "description": "L7 rate limiter (CDN and GreyList traffic only)"
        }
      ]
    }
