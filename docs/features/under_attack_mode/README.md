@@ -18,15 +18,17 @@ Turn UAM on for a specific domain when it is the target of an automated flood (f
 :::
 
 :::warning Availability depends on the WebShield mode
-UAM covers all visitors when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). In proxy mode it works only for part of the traffic:
+UAM covers all visitors when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). In proxy mode it works only for the traffic that the firewall redirects to WebShield:
 
-* **Covered:** visitors who come through a [supported CDN](/features/#cdn-support), for example Cloudflare, or another known proxy, and visitors from the Grey List.
-* **Not covered:** all other visitors who connect to the server directly.
+* **Covered:** visitors who come through a [supported CDN](/features/#cdn-support), for example Cloudflare, while <span class="notranslate">`known_proxies_support`</span> is on (the default).
+* **Covered:** visitors who come through a proxy or CDN that you added with [<span class="notranslate">`imunify360-agent remote-proxy add`</span>](/command_line_interface/#remote-proxy).
+* **Covered:** direct visitors who are in the Grey List or selected for the Anti-bot Challenge.
+* **Not covered:** all other direct visitors, and visitors who come through any other CDN or proxy. Their requests go straight to the web server.
 
 To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`uam`</span> as <span class="notranslate">`no`</span>, although it works for this part of the traffic — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
-:::warning Compatibility: Full Coverage 
+:::warning Compatibility: Full Coverage
 * cPanel, Plesk and DirectAdmin with Apache. On Plesk and DirectAdmin, use WebShield 1.51.1 or newer.
 * Other control panels, if WebShield runs in module mode there.
 * Nginx with the WebShield module loaded into it.
