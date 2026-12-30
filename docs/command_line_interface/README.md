@@ -2841,6 +2841,10 @@ and look at these fields:
 On Cloudways servers, WebShield protects websites in module mode only: the command turns WebShield protection off.
 :::
 
+:::warning Rules that check the connecting address
+Switching the mode changes the address from which CDN requests connect to the web server: the address of the CDN in module mode, <span class="notranslate">`127.0.0.1`</span> or <span class="notranslate">`::1`</span> in proxy mode. If your own web server rules check this address (in Apache, <span class="notranslate">`CONN_REMOTE_ADDR`</span>), allow both before you switch. This is the address of the TCP connection, not the visitor address that Apache restores with _mod_remoteip_.
+:::
+
 :::tip Package updates
 On RPM-based systems, updating or reinstalling the <span class="notranslate">`imunify360-webshield-bundle`</span> package to a version older than 1.52.1-1 enables module loading again, so run the command again afterwards. Starting from 1.52.1-1 the setting is kept. On Ubuntu and Debian it is kept in all versions.
 :::
