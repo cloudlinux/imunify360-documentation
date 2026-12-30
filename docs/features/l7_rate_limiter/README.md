@@ -25,7 +25,7 @@ In WebShield proxy mode, the L7 Rate Limiter covers only part of the visitors. O
 - Requests from clients that match **no rule** are counted against the **default settings** — a catch-all rate limit that applies server-wide (see [Default settings](#default-settings)).
 - Requests are counted **per rule, per client IP**. All domains covered by one rule share a single counter for a given client, so a bot cannot reset its budget by spreading requests across subdomains.
 - Requests that match no rule also share **one counter per client for all domains** of the server. Static files, such as images, styles and scripts, count like any other request.
-- Behind a CDN or proxy, requests are counted by the real IP address of the visitor. This works for supported CDNs and for proxies added with <span class="notranslate">`imunify360-agent remote-proxy add`</span>. The CDN must send this address in the header that WebShield expects: <span class="notranslate">`CF-Connecting-IP`</span> for Cloudflare, <span class="notranslate">`X-Forwarded-For`</span> for other CDNs and proxies. Otherwise WebShield does not see the address of the visitor, and the limit does not work per visitor.
+- Behind a [CDN or proxy that WebShield knows](/command_line_interface/#webshield-feature-availability), requests are counted by the real IP address of the visitor.
 - Counters are **persistent**: editing a rule, toggling the service, or restarting WebShield does not reset a client's request count.
 - All management is **live**: every change made with the CLI applies to traffic immediately — no configuration file to edit and no service reload or restart required.
 - The feature is gated behind a single on/off toggle that is **off by default**, and all its state is stored on the server itself.
@@ -100,7 +100,7 @@ The initial defaults are 300 requests per minute with the `splash` action and ev
 <span class="notranslate">`allow`</span> also skips the Black List for visitors who come through a CDN or proxy.
 
 :::warning API clients
-API clients cannot solve a JavaScript challenge. With <span class="notranslate">`splash`</span>, which is also the initial default action, a client that asks for JSON gets an HTTP 403 error instead of the challenge once it is over the limit. For domains that serve an API, add a rule with the <span class="notranslate">`deny`</span> action and a limit that fits the API.
+API clients cannot solve a JavaScript challenge. With <span class="notranslate">`splash`</span>, which is also the initial default action, a client that asks for JSON gets an HTTP 403 error instead of the challenge once it is over the limit. For domains that serve an API, add a rule with a limit that fits the API.
 :::
 
 ## Managing rules
@@ -189,7 +189,8 @@ Each entry of a rule's <span class="notranslate">`domains`</span> list is one of
 |<span class="notranslate">`example.com`</span>|Exactly <span class="notranslate">`example.com`</span>.|
 |<span class="notranslate">`*.example.com`</span>|Any subdomain — <span class="notranslate">`shop.example.com`</span>, <span class="notranslate">`a.b.example.com`</span> — but **not** <span class="notranslate">`example.com`</span> itself.|
 |<span class="notranslate">`.example.com`</span>|<span class="notranslate">`example.com`</span> **and** all its subdomains.|
-|<span class="notranslate">`*`</span>|Any domain.|
+
+<span class="notranslate">`*`</span> alone is not accepted. To cover all domains, use a rule with <span class="notranslate">`ips`</span> only, or the [default settings](#default-settings).
 
 Matching is case-insensitive. Remember that all domains covered by one rule share a single per-client counter: with <span class="notranslate">`"domains":["*.example.com"]`</span>, a client's requests to <span class="notranslate">`a.example.com`</span> and <span class="notranslate">`b.example.com`</span> add up against the same limit.
 

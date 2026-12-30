@@ -521,7 +521,7 @@ The <span class="notranslate">WebShield</span> tab holds the WebShield protectio
 :::warning Coverage depends on the WebShield mode
 In [module mode](/command_line_interface/#webshield-module-loading), the default with Apache, the features on this tab cover all visitors. In proxy mode, which WebShield always uses with LiteSpeed and OpenLiteSpeed, they cover only [part of the visitors](/command_line_interface/#webshield-feature-availability).
 
-With WebShield 1.52.2 and newer, the administrator sees the <span class="notranslate">WebShield</span> tab in both modes. In proxy mode, an up-to-date Imunify360 interface also shows a note about the coverage on the page of each feature. The end user interface does not show the note: there, each sub-tab depends only on its <span class="notranslate">**Show the service to end users**</span> switch.
+With WebShield 1.52.2 and newer, the administrator sees the <span class="notranslate">WebShield</span> tab in both modes. In proxy mode, an up-to-date Imunify360 interface also shows a note about the coverage on the page of each feature. The end user interface does not show the note. Each sub-tab there depends only on its <span class="notranslate">**Show the service to end users**</span> switch.
 
 Turning <span class="notranslate">_Enable WebShield_</span> off does not hide the tab, but the rules may then not be applied, see <span class="notranslate">[WebShield settings](#webshield-settings)</span>.
 
