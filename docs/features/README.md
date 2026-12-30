@@ -719,19 +719,6 @@ imunify360-agent config update '{"WEBSHIELD": {"known_proxies_support": true}}'
 
 </div>
 
-With this option enabled, the path of a CDN request and the connecting address that Apache sees depend on the [WebShield mode](/command_line_interface/#webshield-module-loading):
-
-| WebShield mode | Path of a CDN request | Connecting address in Apache |
-|-|-|-|
-|Module mode (default with Apache)|The CDN connects to the web server directly. The WebShield module inside Apache checks the request.|The address of the CDN|
-|Proxy mode|The firewall redirects the request to the WebShield proxy, which passes it to the web server.|<span class="notranslate">`127.0.0.1`</span> or <span class="notranslate">`::1`</span>|
-
-For visitors who do not come through a CDN, Apache sees the address of the visitor in both modes. The exception is visitors on the GreyList or the Anti-Bot Challenge list (SplashScreen in the interface, see [Firewall lists](/dashboard/#firewall)) in WebShield proxy mode: their requests also pass through the WebShield proxy. If another proxy, such as nginx, stands in front of Apache on the same server, Apache sees the address of that proxy in both modes.
-
-:::warning Rules that filter by the connecting address
-If your own web server rules accept only certain connecting addresses (in Apache, <span class="notranslate">`CONN_REMOTE_ADDR`</span>), allow both <span class="notranslate">`127.0.0.1`</span> / <span class="notranslate">`::1`</span> and the address ranges of your CDN. A rule that allows only one of them can block all visitors when the WebShield mode changes.
-:::
-
 ::: tip Note
 If you are using cPanel/EasyApache3, Imunify360 will not automatically deploy _mod_remoteip_, and log files will show local server IP for visitors coming from CDN. EasyApache 3 is EOL since December 2018, and we don't plan to add automated _mod_remoteip_ setup and configuration for it.
 :::
