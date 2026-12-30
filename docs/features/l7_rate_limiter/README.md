@@ -14,8 +14,8 @@ The L7 Rate Limiter is a **server-wide administrator feature**. It is distinct f
 Use the L7 Rate Limiter to cap abusive request rates without affecting normal visitors — for example to slow down scraping and brute-force attempts against a busy domain, throttle a misbehaving subnet, or put an automatic challenge in front of any client that floods the server.
 :::
 
-:::warning Availability depends on the environment
-The L7 Rate Limiter is not available on every environment WebShield supports. Before relying on it, check whether the current server supports it by running <span class="notranslate">`imunify360-wsctl filters`</span> and confirming the <span class="notranslate">`l7prot`</span> filter is listed as available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
+:::warning Availability depends on the WebShield mode
+In WebShield proxy mode, the L7 Rate Limiter covers only part of the visitors. On Plesk, [module mode does not cover](/command_line_interface/#when-to-use-webshield-proxy-mode) files and domains that nginx serves without Apache. See [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
 ## How it works
@@ -30,12 +30,12 @@ The L7 Rate Limiter is not available on every environment WebShield supports. Be
 
 ## Prerequisites
 
-- WebShield version >= 1.46.0 installed and running in an environment where the L7 Rate Limiter is available (see the note above).
-- Root access to the server. The rate limiter is managed with the <span class="notranslate">`imunify360-wsctl l7prot`</span> command, which must be run as `root`.
+- WebShield version >= 1.46.0 installed and running (see the note above for the traffic that the L7 Rate Limiter covers).
+- Root access to the server. The rate limiter is managed with the <span class="notranslate">`imunify360-wsctl l7prot`</span> command, which must be run as `root`. On cPanel, you can also use the <span class="notranslate">[WebShield](/dashboard/#rate-limiting)</span> tab.
 
 ## Enabling and disabling the rate limiter
 
-The L7 Rate Limiter is **off by default**. Enable the feature before managing rules — while it is disabled, all other <span class="notranslate">`l7prot`</span> commands fail with a `service_disabled` error (only <span class="notranslate">`l7prot service`</span> always works, so the feature can always be turned back on).
+The L7 Rate Limiter is **off by default**. Enable the feature before managing rules — while it is disabled, <span class="notranslate">`l7prot add`</span>, <span class="notranslate">`list`</span>, <span class="notranslate">`edit`</span>, <span class="notranslate">`delete`</span> and <span class="notranslate">`test`</span> fail with a `service_disabled` error. <span class="notranslate">`l7prot service`</span>, <span class="notranslate">`defaults`</span> and <span class="notranslate">`visibility`</span> always work, so you can prepare the default settings before you turn the feature on.
 
 <div class="notranslate">
 
@@ -48,6 +48,8 @@ imunify360-wsctl l7prot service disable    # turn rate limiting off
 </div>
 
 Disabling the feature stops all rate limiting immediately; your rules, default settings, and request counters are preserved and take effect again when you re-enable it.
+
+Unless the server uses the [Coraza WAF engine](/ids_integration/#coraza-waf-engine-cl-coraza), the L7 Rate Limiter works only while <span class="notranslate">_Enable WebShield_</span> is on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>).
 
 :::warning Note
 Enabling the service immediately puts the [default settings](#default-settings) in effect for **all** traffic: any client that exceeds the default rate — initially 300 requests per minute — is served the JavaScript challenge.
@@ -89,7 +91,7 @@ The initial defaults are 300 requests per minute with the `splash` action and ev
 | Action | What it does when the limit is exceeded |
 |-|-|
 |<span class="notranslate">`continue`</span>|Takes no action — the request proceeds through the normal WebShield flow. Combined with <span class="notranslate">`log_events`</span>, this gives a **monitor-only** mode: exceeded events are logged, nothing is blocked.|
-|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks (Under Attack Mode, the Anti-bot Challenge, and the ModSecurity rules). Use it to exempt trusted high-rate sources, such as your own monitoring.|
+|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks, see [what <span class="notranslate">Allow</span> skips](/dashboard/#rate-limiting-actions). Use it to exempt trusted high-rate sources, such as your own monitoring.|
 |<span class="notranslate">`deny`</span>|Rejects the request with an HTTP 403 error.|
 |<span class="notranslate">`splash`</span>|Serves a lightweight **JavaScript splash challenge**. Regular browsers solve it transparently and receive a clearance cookie valid for the rule's <span class="notranslate">`timeframe`</span>; while the cookie is valid their requests flow through normally even above the limit. Simple bots that cannot run the challenge never reach the application.|
 

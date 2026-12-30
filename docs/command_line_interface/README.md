@@ -2691,8 +2691,25 @@ The WebShield protection features available on a server depend on its environmen
 Three features are covered:
 
 * **GreyList / Anti-bot Challenge (Verdict)** — IP-based access control (blacklist / graylist / splash screen) served from kernel ipsets via an <span class="notranslate">`IPSET lookup`</span>. Available on **all** WebShield installations.
-* **Under Attack Mode (UAM)** — a server-admin tool that challenges every visitor to a protected domain with a JavaScript splash screen. It is available whenever any of our dynamic modules (for **nginx** or **apache**) are loaded into the web server. It is **not** available when WebShield inspects the traffic itself as a reverse proxy (for example on Plesk), where only the GreyList / Anti-bot Challenge applies.
-* **L7 Rate Limiter** (<span class="notranslate">`l7prot`</span>, WebShield >= 1.46.0) — a server-admin tool that limits how many requests a single client may send within a time window (see [L7 Rate Limiter](/features/l7_rate_limiter/)). It is available in the same environments as Under Attack Mode: whenever any of our dynamic modules are loaded into the web server.
+* **Under Attack Mode (UAM)** — a server-admin tool that challenges every visitor to a protected domain with a JavaScript splash screen.
+* **L7 Rate Limiter** (<span class="notranslate">`l7prot`</span>, WebShield >= 1.46.0) — a server-admin tool that limits how many requests a single client may send within a time window (see [L7 Rate Limiter](/features/l7_rate_limiter/)).
+
+In [module mode](#webshield-module-loading), Under Attack Mode and the L7 Rate Limiter check every request that the web server with the WebShield module receives. In proxy mode, they check only the requests that the firewall redirects to WebShield. The firewall decides by the connecting IP address:
+
+| Who connects to the server in proxy mode | UAM and L7 Rate Limiter |
+|-|-|
+|A [supported CDN](/features/#cdn-support), for example Cloudflare|Work, while <span class="notranslate">`known_proxies_support`</span> is on (the default)|
+|A proxy or CDN added with <span class="notranslate">`imunify360-agent remote-proxy add`</span>|Work|
+|Any other proxy or CDN|**Do not work**: the request goes straight to the web server. To change this, add the subnets of the proxy with the [<span class="notranslate">`remote-proxy`</span>](#remote-proxy) command|
+|A visitor directly, from an address on the GreyList|Work|
+|A visitor directly, from an address on the <span class="notranslate">SplashScreen</span> list (<span class="notranslate">Anti-Bot Challenge</span> in [Firewall lists](/dashboard/#firewall))|Work, while <span class="notranslate">[_Anti-bot protection_](/dashboard/#anti-bot-protection)</span> is on (the default)|
+|Any other visitor directly|**Do not work**: the request goes straight to the web server|
+
+WebShield finds the real IP address of the visitor, applies the L7 Rate Limiter, Under Attack Mode and the IP lists, and passes the allowed requests to the web server.
+
+In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`uam`</span> and <span class="notranslate">`l7prot`</span> as <span class="notranslate">`no`</span>, although both features work for this part of the traffic.
+
+Unless the server uses the [Coraza WAF engine](/ids_integration/#coraza-waf-engine-cl-coraza), both features also need <span class="notranslate">_Enable WebShield_</span> to be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>). The <span class="notranslate">`filters`</span> command does not check this setting.
 
 **Usage:**
 
@@ -2734,7 +2751,7 @@ l7prot   yes        L7 rate limiter
 
 </div>
 
-   In this example only the GreyList / Anti-bot Challenge (<span class="notranslate">`verdict`</span>) is available; Under Attack Mode (<span class="notranslate">`uam`</span>) and the L7 Rate Limiter (<span class="notranslate">`l7prot`</span>) are not.
+   The server in this example runs in proxy mode, so only <span class="notranslate">`verdict`</span> is fully available.
 
 2. Get the feature map as JSON:
 
@@ -2764,6 +2781,70 @@ l7prot   yes        L7 rate limiter
    ```
 
 </div>
+
+## WebShield module loading
+
+:::warning Do not switch the mode on Cloudways
+On Cloudways servers, WebShield protects websites in module mode only: <span class="notranslate">`imunify360-wsctl module-loading disable`</span> turns WebShield protection off.
+:::
+
+On servers with Apache, WebShield can work in one of two modes:
+
+* **Module mode** — the WebShield module is loaded into Apache and checks the requests that Apache receives. Since WebShield 1.51.0 this is the default on cPanel, Plesk and DirectAdmin servers with Apache, and on servers with another control panel whose [integration](/control_panel_integration/) declares Apache as the web server. Servers without Apache, servers with LiteSpeed or OpenLiteSpeed, and servers whose integration does not declare Apache always run in proxy mode.
+* **Proxy mode** — no module is loaded into Apache. The firewall redirects only [part of the visitors](#webshield-feature-availability) from ports 80 and 443 to the WebShield proxy. All others connect to the web server directly.
+
+:::tip Note
+WebShield proxy mode is not the same as the Plesk _Proxy mode_ option. The Plesk option belongs to a domain and makes nginx pass its requests to Apache.
+:::
+
+<span class="notranslate">`WEBSHIELD.mode`</span> in the Imunify360 configuration has had no effect since WebShield 1.51.0. Use the <span class="notranslate">`imunify360-wsctl module-loading`</span> command instead.
+
+### When to use WebShield proxy mode
+
+In module mode, WebShield does not check the requests that nginx answers without passing them to Apache: files that nginx serves directly, and all requests to Plesk domains where the Plesk _Proxy mode_ option is turned off. WebShield can protect such domains only in WebShield proxy mode, and Under Attack Mode and the L7 Rate Limiter then work for only part of the visitors of every domain on the server. The GreyList / Anti-bot Challenge keeps working after the switch.
+
+### How to switch the mode
+
+Run as root:
+
+<div class="notranslate">
+
+```
+imunify360-wsctl module-loading disable
+```
+
+</div>
+
+The command applies to the whole server, not to a single domain. To return to module mode, run:
+
+<div class="notranslate">
+
+```
+imunify360-wsctl module-loading enable
+```
+
+</div>
+
+To see the current mode, run:
+
+<div class="notranslate">
+
+```
+imunify360-wsctl status
+```
+
+</div>
+
+and look at these fields:
+
+* <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1 and newer) — the current mode: <span class="notranslate">`proxy`</span> or <span class="notranslate">`module`</span>;
+* <span class="notranslate">`platform.module_load_enabled`</span> — <span class="notranslate">`false`</span> after <span class="notranslate">`module-loading disable`</span>, otherwise <span class="notranslate">`true`</span>.
+
+On RPM-based systems, updating or reinstalling the <span class="notranslate">`imunify360-webshield-bundle`</span> package to a version older than 1.52.1 enables module loading again, so run the command again afterwards. Starting from 1.52.1 the setting is kept. On Ubuntu and Debian it is kept in all versions.
+
+:::warning Rules that check the connecting address
+Switching the mode changes the address from which CDN requests connect to the web server: the address of the CDN in module mode, <span class="notranslate">`127.0.0.1`</span> or <span class="notranslate">`::1`</span> in proxy mode. If your own web server rules check this address (in Apache, <span class="notranslate">`CONN_REMOTE_ADDR`</span>), allow the CDN addresses, <span class="notranslate">`127.0.0.1`</span> and <span class="notranslate">`::1`</span> before you switch.
+:::
 
 ## Whitelisted crawlers
 
