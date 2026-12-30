@@ -2701,7 +2701,8 @@ In [module mode](#webshield-module-loading), Under Attack Mode and the L7 Rate L
 |A [supported CDN](/features/#cdn-support), for example Cloudflare|Work, while <span class="notranslate">`known_proxies_support`</span> is on (the default)|
 |A proxy or CDN added with <span class="notranslate">`imunify360-agent remote-proxy add`</span>|Work|
 |Any other proxy or CDN|**Do not work**: the request goes straight to the web server. To change this, add the subnets of the proxy with the [<span class="notranslate">`remote-proxy`</span>](#remote-proxy) command|
-|A visitor directly, from an address on the GreyList or the Anti-Bot Challenge list (SplashScreen in the interface, see [Firewall lists](/dashboard/#firewall))|Work|
+|A visitor directly, from an address on the GreyList|Work|
+|A visitor directly, from an address on the <span class="notranslate">SplashScreen</span> list (<span class="notranslate">Anti-Bot Challenge</span> in [Firewall lists](/dashboard/#firewall))|Work, while <span class="notranslate">[_Anti-bot protection_](/dashboard/#anti-bot-protection)</span> is on (the default)|
 |Any other visitor directly|**Do not work**: the request goes straight to the web server|
 
 WebShield finds the real IP address of the visitor, applies the L7 Rate Limiter, Under Attack Mode and the IP lists, and passes the allowed requests to the web server.
@@ -2733,8 +2734,6 @@ l7prot   yes        L7 rate limiter
 ```
 
 </div>
-
-<span class="notranslate">`verdict`</span> stands for the IP lists: the Black List, the GreyList and the Anti-Bot Challenge list.
 
 **Examples:**
 
@@ -2785,9 +2784,13 @@ l7prot   yes        L7 rate limiter
 
 ## WebShield module loading
 
+:::warning Do not switch the mode on Cloudways
+On Cloudways servers, WebShield protects websites in module mode only: <span class="notranslate">`imunify360-wsctl module-loading disable`</span> turns WebShield protection off.
+:::
+
 On servers with Apache, WebShield can work in one of two modes:
 
-* **Module mode** — the WebShield module is loaded into Apache and checks the requests that Apache receives. Since WebShield 1.51.0 this is the default on cPanel, Plesk and DirectAdmin servers with Apache, and on servers with another control panel whose [integration](/control_panel_integration/) declares Apache as the web server. Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode.
+* **Module mode** — the WebShield module is loaded into Apache and checks the requests that Apache receives. Since WebShield 1.51.0 this is the default on cPanel, Plesk and DirectAdmin servers with Apache, and on servers with another control panel whose [integration](/control_panel_integration/) declares Apache as the web server. Servers without Apache, servers with LiteSpeed or OpenLiteSpeed, and servers whose integration does not declare Apache always run in proxy mode.
 * **Proxy mode** — no module is loaded into Apache. The firewall redirects only [part of the visitors](#webshield-feature-availability) from ports 80 and 443 to the WebShield proxy. All others connect to the web server directly.
 
 :::tip Note
@@ -2796,11 +2799,11 @@ WebShield proxy mode is not the same as the Plesk _Proxy mode_ option. The Plesk
 
 <span class="notranslate">`WEBSHIELD.mode`</span> in the Imunify360 configuration has had no effect since WebShield 1.51.0. Use the <span class="notranslate">`imunify360-wsctl module-loading`</span> command instead.
 
-**When to use WebShield proxy mode**
+### When to use WebShield proxy mode
 
-In module mode, WebShield does not check the requests that nginx answers without passing them to Apache: files that nginx serves directly, and all requests to Plesk domains where the Plesk _Proxy mode_ option is turned off. WebShield can protect such domains only in WebShield proxy mode, and Under Attack Mode and the L7 Rate Limiter then work for [part of the visitors](#webshield-feature-availability) of every domain on the server. The GreyList / Anti-bot Challenge keeps working after the switch.
+In module mode, WebShield does not check the requests that nginx answers without passing them to Apache: files that nginx serves directly, and all requests to Plesk domains where the Plesk _Proxy mode_ option is turned off. WebShield can protect such domains only in WebShield proxy mode, and Under Attack Mode and the L7 Rate Limiter then work for only part of the visitors of every domain on the server. The GreyList / Anti-bot Challenge keeps working after the switch.
 
-**Usage:**
+### How to switch the mode
 
 Run as root:
 
@@ -2834,19 +2837,13 @@ imunify360-wsctl status
 
 and look at these fields:
 
-* <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer) — the current mode: <span class="notranslate">`proxy`</span> or <span class="notranslate">`module`</span>;
+* <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1 and newer) — the current mode: <span class="notranslate">`proxy`</span> or <span class="notranslate">`module`</span>;
 * <span class="notranslate">`platform.module_load_enabled`</span> — <span class="notranslate">`false`</span> after <span class="notranslate">`module-loading disable`</span>, otherwise <span class="notranslate">`true`</span>.
 
-:::warning Do not use this command on Cloudways
-On Cloudways servers, WebShield protects websites in module mode only: the command turns WebShield protection off.
-:::
+On RPM-based systems, updating or reinstalling the <span class="notranslate">`imunify360-webshield-bundle`</span> package to a version older than 1.52.1 enables module loading again, so run the command again afterwards. Starting from 1.52.1 the setting is kept. On Ubuntu and Debian it is kept in all versions.
 
 :::warning Rules that check the connecting address
-Switching the mode changes the address from which CDN requests connect to the web server: the address of the CDN in module mode, <span class="notranslate">`127.0.0.1`</span> or <span class="notranslate">`::1`</span> in proxy mode. If your own web server rules check this address (in Apache, <span class="notranslate">`CONN_REMOTE_ADDR`</span>), allow both before you switch. This is the address of the TCP connection, not the visitor address that Apache restores with _mod_remoteip_.
-:::
-
-:::tip Package updates
-On RPM-based systems, updating or reinstalling the <span class="notranslate">`imunify360-webshield-bundle`</span> package to a version older than 1.52.1-1 enables module loading again, so run the command again afterwards. Starting from 1.52.1-1 the setting is kept. On Ubuntu and Debian it is kept in all versions.
+Switching the mode changes the address from which CDN requests connect to the web server: the address of the CDN in module mode, <span class="notranslate">`127.0.0.1`</span> or <span class="notranslate">`::1`</span> in proxy mode. If your own web server rules check this address (in Apache, <span class="notranslate">`CONN_REMOTE_ADDR`</span>), allow the CDN addresses, <span class="notranslate">`127.0.0.1`</span> and <span class="notranslate">`::1`</span> before you switch.
 :::
 
 ## Whitelisted crawlers

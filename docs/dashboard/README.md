@@ -525,21 +525,7 @@ The end user interface does not check the mode: there, each sub-tab depends only
 
 Turning <span class="notranslate">_Enable WebShield_</span> off does not hide the tab, but the rules may then not be applied, see <span class="notranslate">[WebShield settings](#webshield-settings)</span>.
 
-Each feature has its own sub-tab, shown only where that feature is available. If a sub-tab is missing on a server where you expect it, check which WebShield features are available:
-
-<div class="notranslate">
-
-```
-imunify360-wsctl filters
-FILTER   AVAILABLE  DESCRIPTION
-verdict  yes        IPSET lookup
-uam      no         Under Attack Mode
-l7prot   no         L7 rate limiter
-```
-
-</div>
-
-<span class="notranslate">`uam`</span> stands for <span class="notranslate">Under Attack Mode</span> and <span class="notranslate">`l7prot`</span> for <span class="notranslate">Rate Limiting</span>. See <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span> for the full list.
+Each feature has its own sub-tab, shown to the administrator only where that feature is available. To check it, run <span class="notranslate">`imunify360-wsctl filters`</span>, see <span class="notranslate">[WebShield feature availability](/command_line_interface/#webshield-feature-availability)</span>.
 :::
 
 :::tip Note

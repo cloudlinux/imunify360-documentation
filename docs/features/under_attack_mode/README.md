@@ -18,9 +18,7 @@ Turn UAM on for a specific domain when it is the target of an automated flood (f
 :::
 
 :::warning Availability depends on the WebShield mode
-In [module mode](/command_line_interface/#webshield-module-loading), the default with Apache, UAM covers all visitors. On Plesk, this does not include files and domains that nginx serves without Apache, see [when to use WebShield proxy mode](/command_line_interface/#webshield-module-loading).
-
-In proxy mode, which WebShield always uses with LiteSpeed and OpenLiteSpeed, UAM covers only visitors who come through a CDN or proxy that WebShield knows, and visitors on the GreyList or the Anti-Bot Challenge list. For all other visitors, UAM rules have no effect. See [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
+In WebShield proxy mode, UAM covers only part of the visitors. On Plesk, [module mode does not cover](/command_line_interface/#when-to-use-webshield-proxy-mode) files and domains that nginx serves without Apache. See [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
 ## How it works

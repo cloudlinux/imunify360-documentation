@@ -15,9 +15,7 @@ Use the L7 Rate Limiter to cap abusive request rates without affecting normal vi
 :::
 
 :::warning Availability depends on the WebShield mode
-In [module mode](/command_line_interface/#webshield-module-loading), the default with Apache, the L7 Rate Limiter covers all visitors. On Plesk, this does not include files and domains that nginx serves without Apache, see [when to use WebShield proxy mode](/command_line_interface/#webshield-module-loading).
-
-In proxy mode, which WebShield always uses with LiteSpeed and OpenLiteSpeed, the L7 Rate Limiter covers only visitors who come through a CDN or proxy that WebShield knows, and visitors on the GreyList or the Anti-Bot Challenge list. For all other visitors, requests are not counted or limited. See [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
+In WebShield proxy mode, the L7 Rate Limiter covers only part of the visitors. On Plesk, [module mode does not cover](/command_line_interface/#when-to-use-webshield-proxy-mode) files and domains that nginx serves without Apache. See [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
 ## How it works
@@ -93,7 +91,7 @@ The initial defaults are 300 requests per minute with the `splash` action and ev
 | Action | What it does when the limit is exceeded |
 |-|-|
 |<span class="notranslate">`continue`</span>|Takes no action — the request proceeds through the normal WebShield flow. Combined with <span class="notranslate">`log_events`</span>, this gives a **monitor-only** mode: exceeded events are logged, nothing is blocked.|
-|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks (Under Attack Mode and the Anti-bot Challenge). On servers with the [Coraza WAF engine](/ids_integration/#coraza-waf-engine-cl-coraza), except Cloudways, the WAF rules are skipped too. ModSecurity, which runs in the web server, still checks the request. Use it to exempt trusted high-rate sources, such as your own monitoring.|
+|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks, see [what <span class="notranslate">Allow</span> skips](/dashboard/#rate-limiting-actions). Use it to exempt trusted high-rate sources, such as your own monitoring.|
 |<span class="notranslate">`deny`</span>|Rejects the request with an HTTP 403 error.|
 |<span class="notranslate">`splash`</span>|Serves a lightweight **JavaScript splash challenge**. Regular browsers solve it transparently and receive a clearance cookie valid for the rule's <span class="notranslate">`timeframe`</span>; while the cookie is valid their requests flow through normally even above the limit. Simple bots that cannot run the challenge never reach the application.|
 
