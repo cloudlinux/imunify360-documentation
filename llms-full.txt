@@ -1758,13 +1758,6 @@ class DummyDumper:
 
 </div>
 
----
-title: Hosting Panels Firewall Rulesets Specific Settings & ModSec
-meta:
-  - name: description
-    content: Discover Hosting Panels Firewall Rulesets specific settings including modsec rules in Imunify360 security suite.
----
-
 ## Hosting Panels Firewall Rulesets Specific Settings & ModSecurity
 
 This section includes specific settings for each hosting panel that Imunify360 supports. It is important to follow these instructions to setup Imunify360 plugin properly.
