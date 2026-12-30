@@ -18,30 +18,9 @@ Turn UAM on for a specific domain when it is the target of an automated flood (f
 :::
 
 :::warning Availability depends on the WebShield mode
-UAM covers all visitors when WebShield runs in [module mode](/command_line_interface/#webshield-module-loading). In proxy mode it works only for the traffic that the firewall redirects to WebShield:
+In [module mode](/command_line_interface/#webshield-module-loading), the default with Apache, UAM covers all visitors. On Plesk, this does not include files and domains that nginx serves without Apache, see [when to use WebShield proxy mode](/command_line_interface/#webshield-module-loading).
 
-* **Covered:** visitors who come through a [supported CDN](/features/#cdn-support), for example Cloudflare, while <span class="notranslate">`known_proxies_support`</span> is on (the default).
-* **Covered:** visitors who come through a proxy or CDN that you added with [<span class="notranslate">`imunify360-agent remote-proxy add`</span>](/command_line_interface/#remote-proxy).
-* **Covered:** direct visitors whose IP address is on the GreyList or the Anti-Bot Challenge list (SplashScreen in the interface, see [Firewall lists](/dashboard/#firewall)).
-* **Not covered:** all other direct visitors, and visitors who come through any other CDN or proxy. Their requests go straight to the web server.
-
-To check the mode, run <span class="notranslate">`imunify360-wsctl status`</span> and look at <span class="notranslate">`platform.mode`</span> (WebShield 1.52.1-1 and newer). In proxy mode, <span class="notranslate">`imunify360-wsctl filters`</span> reports <span class="notranslate">`uam`</span> as <span class="notranslate">`no`</span>, although it works for this part of the traffic — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
-:::
-
-:::warning Compatibility: Full Coverage
-* cPanel with Apache.
-* Plesk and DirectAdmin with Apache, and other control panels whose [integration](/control_panel_integration/) declares Apache as the web server: WebShield 1.51.0 or newer.
-* Cloudways servers.
-
-Where LiteSpeed or OpenLiteSpeed is installed, WebShield always runs in proxy mode, so UAM covers only part of the traffic there. In proxy mode, and on servers that use the [ModSecurity WAF engine](/command_line_interface/#webshield-feature-availability), <span class="notranslate">_Enable WebShield_</span> must also be on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>): if it is off, the rules are not applied.
-:::
-
-:::warning Plesk domains served by nginx only
-In module mode on Plesk, UAM covers only the domains whose requests reach Apache. If the Plesk _Proxy mode_ option is turned off for a domain, nginx serves it without Apache: UAM rules have no effect for that domain. The same applies to files that nginx serves directly, without passing the request to Apache. In WebShield proxy mode, such domains are covered for the part of the traffic described above.
-:::
-
-:::tip Control panel interface
-The <span class="notranslate">WebShield</span> tab is available in cPanel only. On other panels, the server administrator manages UAM with the <span class="notranslate">`imunify360-wsctl uam`</span> commands.
+In proxy mode, which WebShield always uses with LiteSpeed and OpenLiteSpeed, UAM covers only visitors who come through a CDN or proxy that WebShield knows, and visitors on the GreyList or the Anti-Bot Challenge list. For all other visitors, UAM rules have no effect. See [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
 ## How it works
@@ -74,7 +53,7 @@ imunify360-wsctl uam settings service disable     # turn UAM off
 
 Disabling the feature stops all challenges immediately; your rules are preserved and take effect again when you re-enable it.
 
-A second, independent switch controls whether site owners may manage rules for their own domains in the control panel (cPanel only). It is off by default, so UAM starts out administrator-only:
+A second, independent switch controls whether site owners may manage rules for their own domains in the control panel. It is off by default, so UAM starts out administrator-only:
 
 <div class="notranslate">
 
@@ -87,7 +66,7 @@ imunify360-wsctl uam settings visibility disable    # administrator-only again
 </div>
 
 :::tip Note
-<span class="notranslate">`Enable WebShield`</span> in <span class="notranslate">Settings</span> does not control UAM. It turns off the GreyList and the Anti-bot Challenge; UAM keeps its own on/off state. In proxy mode, and on servers that use the ModSecurity WAF engine, UAM also needs <span class="notranslate">`Enable WebShield`</span> to be on: if it is off, the rules are not applied.
+<span class="notranslate">`Enable WebShield`</span> in <span class="notranslate">Settings</span> turns the GreyList and the Anti-bot Challenge on and off. UAM has its own on/off switch, but unless the server uses the [Coraza WAF engine](/ids_integration/#coraza-waf-engine-cl-coraza), UAM rules are applied only while <span class="notranslate">`Enable WebShield`</span> is on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>).
 :::
 
 ## Managing rules
