@@ -689,10 +689,10 @@ Please note that the WebShield Anti-Bot Challenge is not compatible with aggress
 ::: tip Note: Handling Non-Text Requests for Greylisted IPs
 When a source IP address is added to the Greylist, WebShield typically presents an HTML-based Anti-Bot Challenge page (splashscreen) to verify the user. However, displaying this HTML page is not appropriate for requests explicitly asking for non-text content types.
 
-For requests from greylisted IPs, if the `Accept` header is present and does not start with `text/` (this includes headers like `Accept: application/json` or `Accept: */*`), WebShield returns an **HTTP 415 Unsupported Media Type** error instead of the HTML challenge page, as the challenge is unsuitable for non-text responses.
+For requests from greylisted IPs, if the `Accept` header is present and does not start with `text/` (for example, `Accept: image/webp`), WebShield returns an **HTTP 415 Unsupported Media Type** error instead of the HTML challenge page, as the challenge is unsuitable for non-text responses. Clients that ask for JSON (`Accept: application/json`) get an **HTTP 403** error, and clients that send `Accept: */*` get the challenge page.
 
 **Workarounds:**
-If legitimate traffic is being blocked with a 415 error due to this behavior, consider the following:
+If legitimate traffic is being blocked with a 415 or 403 error due to this behavior, consider the following:
 * **Adjust the Client's Request:** Modify the application or client making the request to send a more specific `Accept` header (like `text/html`) or omit the `Accept` header entirely if appropriate for the expected response.
 * **Whitelist the Source IP:** Add the source IP address to the Imunify360 Whitelist to prevent it from being greylisted.
 :::
@@ -707,7 +707,7 @@ There are two layers in GreyList behavior:
 	
 Imunify360 correctly greylists and blocks IPs behind Cloudflare and other CDNs (see [here](/features/#supported-cdn-providers) for the full list).
 	
-Imunify360 passes all requests from CDN through <span class="notranslate">WebShield</span>, and uses <span class="notranslate">CF-Connecting-IP</span> and <span class="notranslate">X-Forwarded-For</span> headers to identify real IPs.
+Imunify360 uses <span class="notranslate">CF-Connecting-IP</span> and <span class="notranslate">X-Forwarded-For</span> headers to identify real IPs.
 	
 To enable it now, run the command:
 	

@@ -11,18 +11,14 @@
 
 UAM is distinct from the per-IP GreyList / Anti-bot Challenge: UAM decisions are keyed on the request's `(domain, path)` and are configured explicitly, rather than being driven by the state of an IP list.
 
-The server administrator turns the feature on and manages rules for any domain. If the administrator also allows it, site owners can manage rules for their own domains. Rules are managed either from the control panel — see <span class="notranslate">[WebShield](/dashboard/#under-attack-mode)</span> for the administrator interface and <span class="notranslate">[WebShield](/user_interface/#under-attack-mode)</span> for the end user one — or with the <span class="notranslate">`imunify360-wsctl uam`</span> commands described below.
+The server administrator turns the feature on and manages rules for any domain. If the administrator also allows it, site owners can manage rules for their own domains. Rules are managed either from the control panel (cPanel only) — see <span class="notranslate">[WebShield](/dashboard/#under-attack-mode)</span> for the administrator interface and <span class="notranslate">[WebShield](/user_interface/#under-attack-mode)</span> for the end user one — or with the <span class="notranslate">`imunify360-wsctl uam`</span> commands described below.
 
 :::tip When to use it
 Turn UAM on for a specific domain when it is the target of an automated flood (for example scripted checkout or login abuse during a sale) and you want to gate **all** visitors of that domain behind a challenge, regardless of their IP reputation.
 :::
 
-:::warning Availability depends on the environment
-UAM is not available on every environment WebShield supports. Before relying on it, check whether the current server supports UAM by running <span class="notranslate">`imunify360-wsctl filters`</span> and confirming the <span class="notranslate">`uam`</span> filter is listed as available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability). Where UAM is unavailable, only the GreyList / Anti-bot Challenge applies.
-:::
-
-:::warning Compatibility: Supported Setup 
-cPanel + Apache or Nginx (module loaded) only.
+:::warning Availability depends on the WebShield mode
+In WebShield proxy mode, UAM covers only part of the visitors. On Plesk, [module mode does not cover](/command_line_interface/#when-to-use-webshield-proxy-mode) files and domains that nginx serves without Apache. See [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
 ## How it works
@@ -35,9 +31,9 @@ cPanel + Apache or Nginx (module loaded) only.
 
 ## Prerequisites
 
-- WebShield version >= 1.45.0 installed and running in an environment where UAM is available (see the note above). The core rule commands and the service toggle have been available since 1.44.2; the per-rule challenge-cookie lifetime and the <span class="notranslate">`uam test`</span> command described below were added in 1.45.0.
+- WebShield version >= 1.45.0 installed and running (see the note above for the traffic that UAM covers). The core rule commands and the service toggle have been available since 1.44.2; the per-rule challenge-cookie lifetime and the <span class="notranslate">`uam test`</span> command described below were added in 1.45.0.
 - Domain wildcards and the <span class="notranslate">`wildcard`</span> path condition require WebShield 1.47.0 or later.
-- Root access to the server. The <span class="notranslate">`imunify360-wsctl uam`</span> command described below must be run as `root`. Site owners manage their own rules from the control panel instead.
+- Root access to the server. The <span class="notranslate">`imunify360-wsctl uam`</span> command described below must be run as `root`. On cPanel, site owners manage their own rules from the control panel instead.
 
 ## Enabling and disabling UAM
 
@@ -68,7 +64,7 @@ imunify360-wsctl uam settings visibility disable    # administrator-only again
 </div>
 
 :::tip Note
-<span class="notranslate">`Enable WebShield`</span> in <span class="notranslate">Settings</span> does not control UAM. It turns off the GreyList and the Anti-bot Challenge; UAM keeps its own on/off state.
+<span class="notranslate">`Enable WebShield`</span> in <span class="notranslate">Settings</span> turns the GreyList and the Anti-bot Challenge on and off. UAM has its own on/off switch, but unless the server uses the [Coraza WAF engine](/ids_integration/#coraza-waf-engine-cl-coraza), UAM rules are applied only while <span class="notranslate">`Enable WebShield`</span> is on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>).
 :::
 
 ## Managing rules

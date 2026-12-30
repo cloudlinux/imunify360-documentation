@@ -14,8 +14,8 @@ The L7 Rate Limiter is a **server-wide administrator feature**. It is distinct f
 Use the L7 Rate Limiter to cap abusive request rates without affecting normal visitors — for example to slow down scraping and brute-force attempts against a busy domain, throttle a misbehaving subnet, or put an automatic challenge in front of any client that floods the server.
 :::
 
-:::warning Availability depends on the environment
-The L7 Rate Limiter is not available on every environment WebShield supports. Before relying on it, check whether the current server supports it by running <span class="notranslate">`imunify360-wsctl filters`</span> and confirming the <span class="notranslate">`l7prot`</span> filter is listed as available — see [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
+:::warning Availability depends on the WebShield mode
+In WebShield proxy mode, the L7 Rate Limiter covers only part of the visitors. On Plesk, [module mode does not cover](/command_line_interface/#when-to-use-webshield-proxy-mode) files and domains that nginx serves without Apache. See [WebShield feature availability](/command_line_interface/#webshield-feature-availability).
 :::
 
 ## How it works
@@ -24,18 +24,20 @@ The L7 Rate Limiter is not available on every environment WebShield supports. Be
 - Rules are evaluated in the order shown by <span class="notranslate">`l7prot list`</span>, and the **first matching rule wins**. A client that stays within the matched rule's limit proceeds through the normal WebShield flow.
 - Requests from clients that match **no rule** are counted against the **default settings** — a catch-all rate limit that applies server-wide (see [Default settings](#default-settings)).
 - Requests are counted **per rule, per client IP**. All domains covered by one rule share a single counter for a given client, so a bot cannot reset its budget by spreading requests across subdomains.
+- Requests that match no rule also share **one counter per client for all domains** of the server. Static files, such as images, styles and scripts, count like any other request.
+- Behind a [CDN or proxy that WebShield knows](/command_line_interface/#webshield-feature-availability), requests are counted by the real IP address of the visitor.
 - Counters are **persistent**: editing a rule, toggling the service, or restarting WebShield does not reset a client's request count.
 - All management is **live**: every change made with the CLI applies to traffic immediately — no configuration file to edit and no service reload or restart required.
 - The feature is gated behind a single on/off toggle that is **off by default**, and all its state is stored on the server itself.
 
 ## Prerequisites
 
-- WebShield version >= 1.46.0 installed and running in an environment where the L7 Rate Limiter is available (see the note above).
-- Root access to the server. The rate limiter is managed with the <span class="notranslate">`imunify360-wsctl l7prot`</span> command, which must be run as `root`.
+- WebShield version >= 1.46.0 installed and running (see the note above for the traffic that the L7 Rate Limiter covers).
+- Root access to the server. The rate limiter is managed with the <span class="notranslate">`imunify360-wsctl l7prot`</span> command, which must be run as `root`. On cPanel, you can also use the <span class="notranslate">[WebShield](/dashboard/#rate-limiting)</span> tab.
 
 ## Enabling and disabling the rate limiter
 
-The L7 Rate Limiter is **off by default**. Enable the feature before managing rules — while it is disabled, all other <span class="notranslate">`l7prot`</span> commands fail with a `service_disabled` error (only <span class="notranslate">`l7prot service`</span> always works, so the feature can always be turned back on).
+The L7 Rate Limiter is **off by default**. Enable the feature before managing rules — while it is disabled, <span class="notranslate">`l7prot add`</span>, <span class="notranslate">`list`</span>, <span class="notranslate">`edit`</span>, <span class="notranslate">`delete`</span> and <span class="notranslate">`test`</span> fail with a `service_disabled` error. <span class="notranslate">`l7prot service`</span>, <span class="notranslate">`defaults`</span> and <span class="notranslate">`visibility`</span> always work, so you can prepare the default settings before you turn the feature on.
 
 <div class="notranslate">
 
@@ -48,6 +50,8 @@ imunify360-wsctl l7prot service disable    # turn rate limiting off
 </div>
 
 Disabling the feature stops all rate limiting immediately; your rules, default settings, and request counters are preserved and take effect again when you re-enable it.
+
+Unless the server uses the [Coraza WAF engine](/ids_integration/#coraza-waf-engine-cl-coraza), the L7 Rate Limiter works only while <span class="notranslate">_Enable WebShield_</span> is on (see <span class="notranslate">[WebShield settings](/dashboard/#webshield-settings)</span>).
 
 :::warning Note
 Enabling the service immediately puts the [default settings](#default-settings) in effect for **all** traffic: any client that exceeds the default rate — initially 300 requests per minute — is served the JavaScript challenge.
@@ -89,9 +93,15 @@ The initial defaults are 300 requests per minute with the `splash` action and ev
 | Action | What it does when the limit is exceeded |
 |-|-|
 |<span class="notranslate">`continue`</span>|Takes no action — the request proceeds through the normal WebShield flow. Combined with <span class="notranslate">`log_events`</span>, this gives a **monitor-only** mode: exceeded events are logged, nothing is blocked.|
-|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks (Under Attack Mode, the Anti-bot Challenge, and the ModSecurity rules). Use it to exempt trusted high-rate sources, such as your own monitoring.|
+|<span class="notranslate">`allow`</span>|Lets the request through, **skipping** the remaining WebShield checks, see [what <span class="notranslate">Allow</span> skips](/dashboard/#rate-limiting-actions). Use it to exempt trusted high-rate sources, such as your own monitoring.|
 |<span class="notranslate">`deny`</span>|Rejects the request with an HTTP 403 error.|
 |<span class="notranslate">`splash`</span>|Serves a lightweight **JavaScript splash challenge**. Regular browsers solve it transparently and receive a clearance cookie valid for the rule's <span class="notranslate">`timeframe`</span>; while the cookie is valid their requests flow through normally even above the limit. Simple bots that cannot run the challenge never reach the application.|
+
+<span class="notranslate">`allow`</span> also skips the Black List for visitors who come through a CDN or proxy.
+
+:::warning API clients
+API clients cannot solve a JavaScript challenge. With <span class="notranslate">`splash`</span>, which is also the initial default action, a client that asks for JSON gets an HTTP 403 error instead of the challenge once it is over the limit. For domains that serve an API, add a rule with a limit that fits the API.
+:::
 
 ## Managing rules
 
@@ -131,16 +141,16 @@ List the current rules in evaluation order (a table by default, `--json` for raw
 
 ```
 imunify360-wsctl l7prot list
-+----+--------+------------+-----------+------------------+---------------+-----------+
-| ID | Active | Rate       | Action    | IPs              | Domains       | Label     |
-+----+--------+------------+-----------+------------------+---------------+-----------+
-| 1  | true   | 60 per 30s | deny      |                  | *.example.com | api burst |
-+----+--------+------------+-----------+------------------+---------------+-----------+
-| 2  | true   | 300 per 1m | splash    | 198.51.100.0/24  |               | bad subnet|
-|    |        | (default)  |           |                  |               |           |
-+----+--------+------------+-----------+------------------+---------------+-----------+
-| 3  | true   | always     | allow     | 203.0.113.0/24   |               | office    |
-+----+--------+------------+-----------+------------------+---------------+-----------+
++----+-------+--------+------------+--------+-----------------+---------------+------------+
+| ID | Owner | Active | Rate       | Action | IPs             | Domains       | Label      |
++----+-------+--------+------------+--------+-----------------+---------------+------------+
+|  1 | admin | true   | 60 per 30s | deny   |                 | *.example.com | api burst  |
++----+-------+--------+------------+--------+-----------------+---------------+------------+
+|  2 | admin | true   | 300 per 1m | splash | 198.51.100.0/24 |               | bad subnet |
+|    |       |        | (default)  |        |                 |               |            |
++----+-------+--------+------------+--------+-----------------+---------------+------------+
+|  3 | admin | true   | always     | allow  | 203.0.113.0/24  |               | office     |
++----+-------+--------+------------+--------+-----------------+---------------+------------+
 ```
 
 </div>
@@ -179,7 +189,8 @@ Each entry of a rule's <span class="notranslate">`domains`</span> list is one of
 |<span class="notranslate">`example.com`</span>|Exactly <span class="notranslate">`example.com`</span>.|
 |<span class="notranslate">`*.example.com`</span>|Any subdomain — <span class="notranslate">`shop.example.com`</span>, <span class="notranslate">`a.b.example.com`</span> — but **not** <span class="notranslate">`example.com`</span> itself.|
 |<span class="notranslate">`.example.com`</span>|<span class="notranslate">`example.com`</span> **and** all its subdomains.|
-|<span class="notranslate">`*`</span>|Any domain.|
+
+<span class="notranslate">`*`</span> alone is not accepted. To cover all domains, use a rule with <span class="notranslate">`ips`</span> only, or the [default settings](#default-settings).
 
 Matching is case-insensitive. Remember that all domains covered by one rule share a single per-client counter: with <span class="notranslate">`"domains":["*.example.com"]`</span>, a client's requests to <span class="notranslate">`a.example.com`</span> and <span class="notranslate">`b.example.com`</span> add up against the same limit.
 
@@ -205,16 +216,17 @@ When a rule matches, the command prints that rule as JSON; otherwise it reports 
 ```
 imunify360-wsctl l7prot test 198.51.100.20 shop.example.com
 {
-  "id": 2,
+  "id": 1,
+  "owner": "admin",
   "active": true,
-  "label": "bad subnet",
-  "limit": "",
-  "timeframe": "",
-  "action": "splash",
-  "ips": [
-    "198.51.100.0/24"
-  ],
-  "domains": null
+  "label": "api burst",
+  "limit": "60",
+  "timeframe": "30s",
+  "action": "deny",
+  "ips": null,
+  "domains": [
+    "*.example.com"
+  ]
 }
 
 imunify360-wsctl l7prot test 192.0.2.1 other.example.org
