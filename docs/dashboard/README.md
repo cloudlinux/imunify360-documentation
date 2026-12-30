@@ -2165,7 +2165,7 @@ Read [CXS integration](/ids_integration/#cxs-integration) documentation carefull
   It requires [Pure-FTPd](https://www.pureftpd.org/project/pure-ftpd) to be used as FTP service.
   :::
 * <span class="notranslate">_Automatically send suspicious and malicious files for analysis_</span> – malicious and suspicious files will be sent to the Imunify360 Team for analysis automatically.
-* <span class="notranslate">_Try to restore from backup first_</span> – allows to restore file as soon as it was detected as malicious from backup if a clean copy exists. If a clean copy does not exist or it is outdated, default action will be applied. See also <span class="notranslate">[CloudLinux Backup](/dashboard/#backups)</span>.
+* <span class="notranslate">_Try to restore from backup first_</span> – allows to restore file as soon as it was detected as malicious from backup if a clean copy exists. If a clean copy does not exist or it is outdated, default action will be applied. See also <span class="notranslate">[Backups](/dashboard/#backups)</span>.
 * <span class="notranslate">_Block malicious file uploads via cPanel File Manager_</span><sup>_Experimental_</sup> – enable blocking malicious file uploads via cPanel File Manager. Also, the file operations via cPanel File Manager that turn out to be malicious are blocked. The type of operations processed are: edits and saves.
 * <span class="notranslate">_Use backups not older than (days)_</span> – allows to set the a maximum age of a clean file.
 * <span class="notranslate">_Default action on detect_</span> – configure Malware Scanner actions when detecting malicious activity:
@@ -2248,7 +2248,11 @@ Click <span class="notranslate">_Save changes_</span> at the page bottom to appl
 Imunify360 provides customers with the ability to integrate with backup providers and automatically or manually restore files from their backup if they have become infected. Only the administrator can choose a backup provider but the end-user has the ability to backup and restore files within this selected backup provider.
 
 The following integrated with Imunify360 backup providers are available:
-* Hosting panel Backup (cPanel, Plesk, or DirectAdmin)
+* Hosting panel Backup (cPanel or DirectAdmin)
+
+:::tip Note
+On Plesk, restore from backup does not restore files: Imunify360 applies the default action (cleanup) to infected files.
+:::
 
 :::tip Note
 **JetBackup**: Imunify360 does not use JetBackup as a backup provider. JetBackup is not available in the backup provider list on this page, and Imunify360 does not restore files from JetBackup backups.
@@ -2266,15 +2270,15 @@ JetBackup 5 provides its own integration with Imunify360, which is configured an
 To enable backups log in to a hosting panel as administrator, go to the Imunify360 plugin and do the following.
 * Go to <span class="notranslate">_Imunify360 → Settings → Backups_</span>. If the feature is not currently used the <span class="notranslate">_Backup and restore_</span> is <span class="notranslate">_Disabled_</span>.
 * To enable it, select the backup provider from the dropdown:
-  * <span class="notranslate">[cPanel Plesk or DirectAdmin Backup](/dashboard/#cpanel-plesk-or-directadmin-backup)</span>
+  * <span class="notranslate">[cPanel or DirectAdmin Backup](/dashboard/#cpanel-or-directadmin-backup)</span>
 
 ![](/images/settingsbackup.png)
 
 
-#### cPanel Plesk or DirectAdmin Backup
+#### cPanel or DirectAdmin Backup
 
-* Choose cPanel/Plesk/DirectAdmin backup
-* Select <span class="notranslate">_cPanel/Plesk/DirectAdmin Backup_</span>
+* Choose cPanel/DirectAdmin backup
+* Select <span class="notranslate">_cPanel/DirectAdmin Backup_</span>
 * Click <span class="notranslate">_Connect Backup_</span> button
 
 ![](/images/backuprestorecpanel.png)
