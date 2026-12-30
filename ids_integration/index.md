@@ -194,9 +194,7 @@ A command line interface to <span class="notranslate">**restore_infected**</span
 
 The library includes the following backup backend plugins:
 
-* Acronis
 * cPanel
-* Plesk
 
 #### Synopsis
 
@@ -229,14 +227,10 @@ The arguments may vary depending on the backend used. To see which arguments are
 <div class="notranslate">
 
 ```
-restore_infected acronis init
-usage: restore_infected [-h] BACKEND {init,list,restore,cleanup} ...
-restore_infected: error: init arguments required: username password
+restore_infected BACKEND init
 ```
 
 </div>
-
-To install Acronis backup agent, pass <span class="notranslate">`--provision`</span> option to <span class="notranslate">`init`</span> command. To force installation when agent is present use <span class="notranslate">`--force`</span> option.
 
 #### <span class="notranslate">list</span>
 
@@ -257,10 +251,7 @@ Example:
 <div class="notranslate">
 
 ```
-restore_infected acronis list --until "01 Aug 2017"
-2017-08-06T10:22:00
-2017-08-05T06:00:00
-2017-08-03T12:32:00
+restore_infected cpanel list --until "01 Aug 2017"
 ```
 
 </div>
@@ -282,7 +273,7 @@ Example:
 <div class="notranslate">
 
 ```
-restore_infected acronis restore "/root/file1" "/root/file2" --until "01 Aug 2017"
+restore_infected cpanel restore "/home/user/public_html/file1" "/home/user/public_html/file2" --until "01 Aug 2017"
 ```
 
 </div>
@@ -296,19 +287,10 @@ Example:
 <div class="notranslate">
 
 ```
-restore_infected plesk cleanup
+restore_infected BACKEND cleanup
 ```
 
 </div>
-
-<span class="notranslate">**extra**</span>
-
-This is for acrivity not connected to restoring from backups.
-
-Currently supported options are
-* <span class="notranslate">`login_url`</span> (for Acronis backend). This option returns url to log in to Acronis cloud web interface.
-* <span class="notranslate">`refresh_token`</span> (for Acronis backend). This option refreshes authentication token to keep it valid.
-
 
 ### Using as Library
 
@@ -340,7 +322,7 @@ from restore_infected import backup_backends
 from restore_infected.restore import restore_infected
 from restore_infected.helpers import DateTime
  
-plesk = backup_backends.backend('plesk')
+cpanel = backup_backends.backend('cpanel')
  
 def my_scan(files):
   infected = []
@@ -348,8 +330,8 @@ def my_scan(files):
   return infected
  
 restore_infected(
-plesk,
-"/var/www/vhosts/u1.pl7.cloudlinux.com/httpdocs/index.php",
+cpanel,
+"/home/user/public_html/index.php",
 until=DateTime("9 Aug 2017"),
 scan_func=my_scan)
 ```
@@ -359,29 +341,15 @@ scan_func=my_scan)
 
 A backend plugin can be imported directly from <span class="notranslate">`restore_infected.backup_backends`</span>. Every plugin has a function called <span class="notranslate">`backups`</span> which returns the list of objects each of which is representing a backup, and might have optional functions <span class="notranslate">`init`</span> and/or <span class="notranslate">`cleanup`</span> which initialize and cleanup the plugin respectively.
 
-In the following example let’s print out all backups. For <span class="notranslate">`plesk`</span> in the following example the <span class="notranslate">`init`</span> function is not needed so we can call backups right away:
+In the following example let’s print out all backups:
 
 <div class="notranslate">
 
 ```
 from restore_infected import backup_backends
-plesk = backup_backends.backend('plesk')
-for backup in plesk.backups():
+cpanel = backup_backends.backend('cpanel')
+for backup in cpanel.backups():
        print(backup)
-```
-
-</div>
-
-This will give us the following list of backups:
-
-<div class="notranslate">
-
-```
-/var/lib/psa/dumps/clients/u3/domains/u3.pl7.cloudlinux.com/backup_info_1708080701_1708090501.xml
-/var/lib/psa/dumps/clients/u1/domains/u1.pl7.cloudlinux.com/backup_info_1708090500.xml
-<...>
-/var/lib/psa/dumps/clients/u1/domains/u1.pl7.cloudlinux.com/backup_info_1707070347_1707070353.xml
-/var/lib/psa/dumps/clients/u1/domains/u1.pl7.cloudlinux.com/backup_info_1707070347.xml
 ```
 
 </div>
@@ -392,9 +360,9 @@ This will give us the following list of backups:
 
 ```
 from restore_infected import backup_backends
-plesk = backup_backends.backend('plesk')
+cpanel = backup_backends.backend('cpanel')
 from restore_infected.helpers import DateTime
-for backup in plesk.backups(DateTime("9 Aug 2017")):
+for backup in cpanel.backups(DateTime("9 Aug 2017")):
        print(backup)
 ```
 
@@ -409,14 +377,10 @@ Example:
 <div class="notranslate">
 
 ```
-backups = plesk.backups()
+backups = cpanel.backups()
 print(backups[4].created)
 print(backups[5].created)
 print(backups[4] > backups[5])
-Which gives us:
-2017-08-08 07:01:00
-2017-08-08 07:00:00
-True
 ```
 
 </div>
@@ -428,27 +392,12 @@ A method <span class="notranslate">`file_data`</span> returns a representation o
 <div class="notranslate">
 
 ```
-print(backup.file_data('/var/www/vhosts/u1.pl7.cloudlinux.com/httpdocs/index.php'))
+print(backup.file_data('/home/user/public_html/index.php'))
 ```
 
 </div>
 
-Output:
-
-<div class="notranslate">
-
-```
-<FileData(
-fileobj=<ExFileObject name='/var/lib/psa/dumps/clients/u1/domains/u1.pl7.cloudlinux.com/backup_user-data_1708080700.tgz'>,
-filename='/var/www/vhosts/u1.pl7.cloudlinux.com/httpdocs/index.php',
-size=418,
-mtime=datetime.datetime(2013, 9, 24, 20, 18, 11)
-> 
-```
-
-</div>
-
-where <span class="notranslate">`mtime`</span> is the time of the last modification of a file.
+The returned object contains the file name, the file size, and <span class="notranslate">`mtime`</span>, which is the time of the last modification of the file.
 
 Besides these fields, FileData also has a method <span class="notranslate">`restore`</span>. If <span class="notranslate">`destination`</span> is passed as a parameter then the file is restored and saved in specified folder saving the directory hierarchy. The default <span class="notranslate">`destination`</span> is `/` which means that the file is restored to the place of its origin.
 
@@ -458,89 +407,16 @@ Example:
 
 ```
 from restore_infected import backup_backends
-plesk = backup_backends.backend('plesk')
-backups = plesk.backups()
+cpanel = backup_backends.backend('cpanel')
+backups = cpanel.backups()
 filedata = \
-backups[5].file_data('/var/www/vhosts/u1.pl7.cloudlinux.com/httpdocs/index.php')
+backups[5].file_data('/home/user/public_html/index.php')
 filedata.restore('/home/user/restored_files')
 ```
 
 </div>
 
-It gives no output if zero errors occurred and creates <span class="notranslate">`'var/...'`</span> directories in <span class="notranslate">`'/home/user/restored_files'`</span> with a restored file.
-
-From now on Acronis backend supports <span class="notranslate">`provision=True/False`</span> (by default <span class="notranslate">`False`</span>) and <span class="notranslate">`force=True/False`</span> (by default <span class="notranslate">`False`</span>) options for <span class="notranslate">`init`</span> action, to install Acronis backend agent. Use <span class="notranslate">`force`</span> to reinstall agent if it is already present.
-
-As of version 1.2-1, Acronis <span class="notranslate">`init`</span> takes optional argument <span class="notranslate">`tmp_dir`</span> to specify temporal directory for installing Acronis backup client.
-
-Example:
-
-<div class="notranslate">
-
-```
-from restore_infected import backup_backends
-acronis = backup_backends.backend('acronis')
-acronis.init(name, password, provision=True, force=True, tmp_dir=None)
-```
-
-</div>
-
-* <span class="notranslate">`login_url`</span> action for return URL to log in to Acronis web interface.
-
-   Example:
-
-   <div class="notranslate">
-
-   ```
-   from restore_infected import backup_backends
-    acronis = backup_backends.backend('acronis')
-    token = acronis.login_url()
-    ```
-
-    </div>
-
-* <span class="notranslate">`login_url`</span> action for refreshing authentication token.
-
-   Example:
-
-   <div class="notranslate">
-
-   ```
-    from restore_infected import backup_backends
-     acronis = backup_backends.backend('acronis')
-    acronis.refresh_token()
-   ```
-
-   </div>
-
-* <span class="notranslate">`info`</span> action to return region, schedule and used storage space in JSON format.
-
-   Example:
-
-   <div class="notranslate">
-
-   ```
-    from restore_infected import backup_backends
-    acronis = backup_backends.backend('acronis')
-    info = acronis.info()
-    {'schedule': {...}, 'usage': 17890969600, 'region': 'eu2'}
-   ```
-
-   </div>
-
-* <span class="notranslate">`make_initial_backup`</span> makes initial backup after Acronis backup client is installed. By default it does not wait for the backup completion. To wait for the backup to be completed use option <span class="notranslate">`trace=True`</span> . When such an option is on, current completion percentage is being outputted to log file (by default <span class="notranslate">_/var/restore_infected/acronis_backup.log_</span>. Returns <span class="notranslate">`True`</span> if backup is successful and <span class="notranslate">`False`</span> otherwise.
-
-   Example:
-
-   <div class="notranslate">
-
-   ```
-    from restore_infected import backup_backends
-    acronis = backup_backends.backend('acronis')
-    acronis.make_initial_backup(trace=False)
-   ```
-
-   </div>
+It gives no output if zero errors occurred and creates <span class="notranslate">`'home/...'`</span> directories in <span class="notranslate">`'/home/user/restored_files'`</span> with a restored file.
 
 ### Creating Custom Backup Backend Plugin
 
@@ -643,12 +519,6 @@ class DummyDumper:
 ```
 
 </div>
-
-For Acronis backup two restore modes are available:
-* **<span class="notranslate">Download</span> mode** – a file to be restored is simply pulled by HTTP from backup server
-* **<span class="notranslate">Recovery</span> mode**  – <span class="notranslate">`restore_infected`</span> just sends command to backup server and then waits for the file to be restored is actually placed to expected folder. Its size is equal to expected one.
-  
-Recovery mode is used by default because it restores file owner and permissions, too. Though downloading mode can be enabled with passing <span class="notranslate">`use_download`</span> option to <span class="notranslate">`restore_infected`</span> function. The second optional parameter - <span class="notranslate">`timeout`</span> can be passed to <span class="notranslate">`restore_infected`</span> function to change the default waiting time (time to wait while a file to be restored is being pulled by recovery agent). By default timeout is 600 seconds.
 
 ---
 title: Hosting Panels Firewall Rulesets Specific Settings & ModSec
